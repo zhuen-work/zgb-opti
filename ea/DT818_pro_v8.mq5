@@ -16,9 +16,11 @@
 //|       once aggregate P&L >= bal_start * pct/100 (0 = disabled).    |
 //|     - _GlobalDailyLossPct:   lock ENTIRE portfolio once aggregate |
 //|       P&L <= -bal_start * pct/100 (0 = disabled).                 |
-//|     - On fire: close ALL EA positions, cancel ALL EA pendings,    |
-//|       and OnTick early-returns (no streams, no hedges) until the  |
-//|       next broker-day rollover resets the lock.                   |
+//|     - On fire: cancel PARENT pendings (block new entries) only.   |
+//|       Open parents ride to their own SL/TP and the STOP-ext       |
+//|       HEDGES KEEP RUNNING (recovery layer). Fixed 2026-05-29 after |
+//|       the cap suppressed hedges AND force-closed runners on a      |
+//|       simultaneous stop-out, making a -8% day strictly worse.      |
 //|     - Distinct from the v7 PER-STREAM _ORB_S{N}_Daily{Target,Loss}|
 //|       Pct caps, which still exist and work independently. Global  |
 //|       is evaluated FIRST; if it locks, per-stream is moot.        |
@@ -161,7 +163,7 @@
 //| per-setup exposure = _RiskPct × 6 when all streams enter together.|
 //+------------------------------------------------------------------+
 #property copyright "ZGB Trading"
-#property version   "8.00"
+#property version   "8.10"
 #property strict
 
 #include <Trade/Trade.mqh>
@@ -183,7 +185,8 @@ input int     _MaxSpreadPts            = 50;     // Skip new orders if quoted sp
 // early-returns until the next day. 0 = disabled. Independent of (and evaluated
 // BEFORE) the per-stream _ORB_S{N}_Daily{Target,Loss}Pct caps.
 input double  _GlobalDailyTargetPct    = 0.0;    // LOCKED OFF: profit target truncates trend edge (degrades NDD)
-input double  _GlobalDailyLossPct      = 0.0;    // EA default OFF; setfiles enable it (9pct=4.5, 6pct=3.0). Circuit-breaker.
+input double  _GlobalDailyLossPct      = 0.0;    // WHOLE-DAY OUTER backstop. EA default OFF; setfiles enable (9pct=9.0, 6pct=6.0).
+input double  _SessionCapLossPct       = 0.0;    // PER-SESSION cap (LDN+NY each), resets at session start. EA default OFF; setfiles enable (9pct=4.5, 6pct=3.0).
 
 //====================================================================
 // ORB shared params (sessions + entry TF + broker offset + range filter)
@@ -464,7 +467,12 @@ datetime g_s6_day = 0;   double g_s6_bal_start = 0.0;   bool g_s6_lock = false;
 // v8: GLOBAL (portfolio-level) daily-cap state + the set of EA magics whose P&L
 // is aggregated. g_ea_magics is filled in OnInit from the parent + hedge magic
 // inputs so it always matches the configured (possibly non-standard) magics.
+// Whole-day OUTER cap state (renamed semantics; vars kept for minimal churn).
 datetime g_global_day = 0;   double g_global_bal_start = 0.0;   bool g_global_lock = false;
+// Per-session cap states. bal_start captured at first tick inside each session window
+// for the day; *_day tracks which broker day the baseline belongs to.
+datetime g_ldn_cap_day = 0;  double g_ldn_cap_bal_start = 0.0;  bool g_ldn_cap_lock = false;
+datetime g_ny_cap_day  = 0;  double g_ny_cap_bal_start  = 0.0;  bool g_ny_cap_lock  = false;
 int      g_ea_magics[12];     int g_ea_magic_count = 0;
 
 // Hedge sub-stream config struct (built from inputs in OnInit)
@@ -715,6 +723,14 @@ bool IsEAMagic(int magic)
    return false;
 }
 
+// First 6 entries of g_ea_magics are the parent stream magics (set in OnInit).
+bool IsParentMagic(int magic)
+{
+   for(int i = 0; i < 6 && i < g_ea_magic_count; i++)
+      if(g_ea_magics[i] == magic) return true;
+   return false;
+}
+
 double SumRealizedTodayAllEA(datetime dayStart)
 {
    double total = 0.0;
@@ -733,77 +749,101 @@ double SumRealizedTodayAllEA(datetime dayStart)
    return total;
 }
 
-void CloseAllEAPositions()
-{
-   for(int i = PositionsTotal() - 1; i >= 0; i--)
-   {
-      ulong t = PositionGetTicket(i);
-      if(t == 0 || !PositionSelectByTicket(t)) continue;
-      if(PositionGetString(POSITION_SYMBOL) != _Symbol) continue;
-      if(!IsEAMagic((int)PositionGetInteger(POSITION_MAGIC))) continue;
-      g_trade.PositionClose(t);
-   }
-}
-
-void CancelAllEAPendings()
+// Cap fire cancels PARENT pendings ONLY (blocks NEW parent entries). It does
+// NOT close open positions: open parents ride to their own SL/TP (realized-only
+// philosophy — never MTM-close a position that might recover), and the STOP-ext
+// HEDGES keep firing on the SLs that tripped the cap (the recovery layer — see
+// 2026-05-29 incident where suppressing hedges made a trend day strictly worse).
+void CancelParentPendings()
 {
    for(int i = OrdersTotal() - 1; i >= 0; i--)
    {
       ulong t = OrderGetTicket(i);
       if(t == 0 || !OrderSelect(t)) continue;
       if(OrderGetString(ORDER_SYMBOL) != _Symbol) continue;
-      if(!IsEAMagic((int)OrderGetInteger(ORDER_MAGIC))) continue;
+      if(!IsParentMagic((int)OrderGetInteger(ORDER_MAGIC))) continue;
       g_trade.OrderDelete(t);
    }
 }
 
 //====================================================================
-// Global portfolio daily cap check. Returns true when the WHOLE portfolio
-// is locked for the day. Aggregates REALIZED-only (booked, closed-deal) P&L
-// today across all EA magics (parents + hedges) — open positions ride to
-// their own SL/TP; the cap triggers on booked P&L, NOT floating MTM. On fire:
-// close any still-open EA positions, cancel EA pendings, lock the day. Caller
-// (OnTick) early-returns so no streams/hedges process.
+// Global portfolio daily cap check. Returns true when the parent layer is
+// locked for the day. Aggregates REALIZED-only (booked, closed-deal) P&L today
+// across all EA magics (parents + hedges) — open positions ride to their own
+// SL/TP; the cap triggers on booked P&L, NOT floating MTM.
+//
+// On fire: cancel PARENT pendings (block new entries) + lock the day. It does
+// NOT close open positions — open parents ride to their own SL/TP (realized-only:
+// never MTM-close a position that might recover), and the STOP-ext HEDGES keep
+// firing on the SLs that tripped the cap (recovery layer). OnTick skips new parent
+// entries while locked but still runs ProcessHedgeStream. (Fixed 2026-05-29: the
+// prior version early-returned before hedges AND force-closed open parents — on a
+// simultaneous stop-out that killed the hedge recovery and closed profitable
+// runners, making a -8% trend day strictly worse. See incident note.)
 //
 // Realized-only chosen 2026-05-28 (user pref): avoids whipsaw-closing a
-// floating-loss position that would have recovered to TP. Trade-off: a single
-// intraday excursion is NOT bounded by the cap % (only booked losses are) —
-// the cap acts once enough trades have CLOSED to cross the threshold.
+// floating-loss position that would have recovered to TP. Known limit: a single
+// SIMULTANEOUS multi-stream stop-out is NOT bounded by the cap % (all SLs book
+// in one tick before the cap can act); the cap only halts SEQUENTIAL bleed.
 //====================================================================
-bool GlobalDailyCapCheck()
+// Updates all three cap states (LDN, NY, Day). Sets g_*_lock globals; OnTick reads
+// them. Realized-only: day cap uses booked EA P&L since broker midnight; session caps
+// use BALANCE-CHANGE since their captured session-start baseline (= realized-only on an
+// EA-only account, and avoids HistorySelect/timezone conversion). On lock-fire it cancels
+// PARENT pendings (blocks new parent entries); open parents ride to own SL/TP; hedges
+// always fire (see 2026-05-29 incident).
+void UpdateCapStates()
 {
-   datetime today = DayStart(TimeCurrent());
+   datetime today = DayStart(TimeCurrent());           // broker-midnight (unchanged day convention)
+   double   bal   = AccountInfoDouble(ACCOUNT_BALANCE);
+
+   // ---- whole-day OUTER cap ----
    if(today != g_global_day)
+   { g_global_day = today; g_global_bal_start = bal; g_global_lock = false; }
+   if(!g_global_lock && g_global_bal_start > 0)
    {
-      g_global_day      = today;
-      g_global_bal_start= AccountInfoDouble(ACCOUNT_BALANCE);
-      g_global_lock     = false;
+      double day_pnl = SumRealizedTodayAllEA(today);    // realized since broker midnight
+      if(_GlobalDailyTargetPct > 0 && day_pnl >= g_global_bal_start * _GlobalDailyTargetPct / 100.0)
+      {
+         CancelParentPendings(); g_global_lock = true;
+         PrintFormat("[DT818_pro_v8] DAY-OUTER TARGET hit $%.2f (+%.2f%%) — all parent entries blocked.",
+                     day_pnl, day_pnl / g_global_bal_start * 100.0);
+      }
+      else if(_GlobalDailyLossPct > 0 && day_pnl <= -g_global_bal_start * _GlobalDailyLossPct / 100.0)
+      {
+         CancelParentPendings(); g_global_lock = true;
+         PrintFormat("[DT818_pro_v8] DAY-OUTER LOSS hit $%.2f (%.2f%%) — all parent entries blocked.",
+                     day_pnl, day_pnl / g_global_bal_start * 100.0);
+      }
    }
-   if(g_global_lock) return true;
-   if(_GlobalDailyTargetPct <= 0 && _GlobalDailyLossPct <= 0) return false;
-   if(g_global_bal_start <= 0) return false;
 
-   double pnl = SumRealizedTodayAllEA(today);   // REALIZED-only (booked); no unrealized MTM
+   // ---- per-session caps (real-UTC session windows via TimeGMT) ----
+   MqlDateTime g; TimeToStruct(TimeGMT(), g);
+   bool in_ldn = (g.hour >= _ORB_LDN_StartHour && g.hour < _ORB_NY_StartHour);
+   bool in_ny  = (g.hour >= _ORB_NY_StartHour);
 
-   if(_GlobalDailyTargetPct > 0 && pnl >= g_global_bal_start * _GlobalDailyTargetPct / 100.0)
+   if(in_ldn && today != g_ldn_cap_day)
+   { g_ldn_cap_day = today; g_ldn_cap_bal_start = bal; g_ldn_cap_lock = false; }
+   if(in_ny && today != g_ny_cap_day)
+   { g_ny_cap_day = today; g_ny_cap_bal_start = bal; g_ny_cap_lock = false; }
+
+   if(_SessionCapLossPct > 0)
    {
-      CloseAllEAPositions();
-      CancelAllEAPendings();
-      g_global_lock = true;
-      PrintFormat("[DT818_pro_v8] GLOBAL daily TARGET hit at $%.2f (+%.2f%%) — "
-                  "portfolio locked for the day.", pnl, pnl / g_global_bal_start * 100.0);
-      return true;
+      if(in_ldn && !g_ldn_cap_lock && g_ldn_cap_bal_start > 0 &&
+         (bal - g_ldn_cap_bal_start) <= -g_ldn_cap_bal_start * _SessionCapLossPct / 100.0)
+      {
+         CancelParentPendings(); g_ldn_cap_lock = true;
+         PrintFormat("[DT818_pro_v8] LDN SESSION cap hit $%.2f (%.2f%%) — new LDN parent entries blocked.",
+                     bal - g_ldn_cap_bal_start, (bal - g_ldn_cap_bal_start) / g_ldn_cap_bal_start * 100.0);
+      }
+      if(in_ny && !g_ny_cap_lock && g_ny_cap_bal_start > 0 &&
+         (bal - g_ny_cap_bal_start) <= -g_ny_cap_bal_start * _SessionCapLossPct / 100.0)
+      {
+         CancelParentPendings(); g_ny_cap_lock = true;
+         PrintFormat("[DT818_pro_v8] NY SESSION cap hit $%.2f (%.2f%%) — new NY parent entries blocked.",
+                     bal - g_ny_cap_bal_start, (bal - g_ny_cap_bal_start) / g_ny_cap_bal_start * 100.0);
+      }
    }
-   if(_GlobalDailyLossPct > 0 && pnl <= -g_global_bal_start * _GlobalDailyLossPct / 100.0)
-   {
-      CloseAllEAPositions();
-      CancelAllEAPendings();
-      g_global_lock = true;
-      PrintFormat("[DT818_pro_v8] GLOBAL daily LOSS hit at $%.2f (%.2f%%) — "
-                  "portfolio locked for the day.", pnl, pnl / g_global_bal_start * 100.0);
-      return true;
-   }
-   return false;
 }
 
 //====================================================================
@@ -1018,28 +1058,26 @@ void UpdateORBSession(ORBSession &s, const ORBStreamCfg &cfg, datetime now)
 }
 
 void ProcessORBStream(const ORBStreamCfg &cfg,
-                       ORBSession &ldn_state, ORBSession &ny_state)
+                       ORBSession &ldn_state, ORBSession &ny_state,
+                       bool ldn_blocked, bool ny_blocked)
 {
    if(!cfg.enabled) return;
    if(!SpreadOK()) return;
    // Use TimeGMT() so session timing is broker-tz-independent.
    // _ORB_LDN_StartHour / _ORB_NY_StartHour are UTC; no offset applied.
-   // _BrokerGMTOffsetHours is retained as input for backward setfile
-   // compatibility but is no longer used for session detection.
-   // Bug fix 2026-05-07: previously TimeCurrent() (broker time) was used
-   // with offset added; this caused 3hr-late firing whenever broker server
-   // ran on UTC instead of GMT+3.
+   // ldn_blocked / ny_blocked: per-session cap gate (cap fired this session, or day
+   // outer fired) — block NEW entries for that session; open positions ride.
    datetime now = TimeGMT();
    MqlDateTime mt; TimeToStruct(now, mt);
 
-   if(_ORB_LDN_Enabled)
+   if(_ORB_LDN_Enabled && !ldn_blocked)
    {
       int ldn_hour = _ORB_LDN_StartHour;
       if(!ldn_state.active && mt.hour == ldn_hour && mt.min < 5)
          InitORBSession(ldn_state, cfg, ldn_hour, now);
       UpdateORBSession(ldn_state, cfg, now);
    }
-   if(_ORB_NY_Enabled)
+   if(_ORB_NY_Enabled && !ny_blocked)
    {
       int ny_hour = _ORB_NY_StartHour;
       if(!ny_state.active && mt.hour == ny_hour && mt.min < 5)
@@ -1514,11 +1552,11 @@ int OnInit()
                _HEDGE_S4_Comment, _HEDGE_S4_ExtPts, _HEDGE_S4_TPMult, _HEDGE_S4_SLMult, _HEDGE_S4_MaxSecondsAfterEntry, _HEDGE_S4_ExpireMinutes,
                _HEDGE_S5_Comment, _HEDGE_S5_ExtPts, _HEDGE_S5_TPMult, _HEDGE_S5_SLMult, _HEDGE_S5_MaxSecondsAfterEntry, _HEDGE_S5_ExpireMinutes,
                _HEDGE_S6_Comment, _HEDGE_S6_ExtPts, _HEDGE_S6_TPMult, _HEDGE_S6_SLMult, _HEDGE_S6_MaxSecondsAfterEntry, _HEDGE_S6_ExpireMinutes);
-   // v8: GLOBAL daily-cap config (portfolio-level, summing all EA magics)
-   PrintFormat("[DT818_pro_v8] GLOBAL daily caps: TargetPct=%.2f%% LossPct=%.2f%% "
-               "(0=disabled)  bal_start_anchor=$%.2f  ea_magics=%d  "
-               "[per-stream _ORB_S{N}_Daily{Target,Loss}Pct still active independently]",
-               _GlobalDailyTargetPct, _GlobalDailyLossPct, g_global_bal_start, g_ea_magic_count);
+   // v8.10: hybrid cap config — per-session (LDN+NY) + whole-day outer
+   PrintFormat("[DT818_pro_v8] v8.10 cap: SESSION=%.1f%% (LDN+NY) DAY-OUTER=%.1f%% TARGET=%.1f%% "
+               "bal_start=$%.2f magics=%d  [per-stream _ORB_S{N}_Daily{Target,Loss}Pct still active]",
+               _SessionCapLossPct, _GlobalDailyLossPct, _GlobalDailyTargetPct,
+               g_global_bal_start, g_ea_magic_count);
    return INIT_SUCCEEDED;
 }
 
@@ -1646,10 +1684,13 @@ void OnTick()
       AccountInfoDouble(ACCOUNT_EQUITY) < _CapitalProtectionAmount)
       return;
 
-   // v8: GLOBAL (portfolio-level) daily cap — evaluated FIRST. When locked,
-   // the whole portfolio is flat + halted for the day (no streams, no hedges).
-   if(GlobalDailyCapCheck())
-      return;
+   // v8: GLOBAL cap gates the PARENT layer only. When locked it skips new parent
+   // entries + runner cross-exit, but the STOP-ext hedges below STILL run — they
+   // are the recovery layer and must fire on the SLs that tripped the cap.
+   UpdateCapStates();
+   bool day_locked  = g_global_lock;
+   bool ldn_blocked = day_locked || g_ldn_cap_lock;
+   bool ny_blocked  = day_locked || g_ny_cap_lock;
 
    // Per-stream daily-cap checks (each magic tracked independently)
    bool s1_locked = StreamDailyCapsCheck(_ORB_S1_Magic, _ORB_S1_DailyTargetPct,
@@ -1671,17 +1712,18 @@ void OnTick()
                                           _ORB_S6_DailyLossPct,
                                           g_s6_day, g_s6_bal_start, g_s6_lock);
 
-   // Each stream processes both LDN and NY sessions internally.
-   if(!s1_locked) ProcessORBStream(g_cfg_s1, g_s1_ldn, g_s1_ny);
-   if(!s2_locked) ProcessORBStream(g_cfg_s2, g_s2_ldn, g_s2_ny);
-   if(!s3_locked) ProcessORBStream(g_cfg_s3, g_s3_ldn, g_s3_ny);
-   if(!s4_locked) ProcessORBStream(g_cfg_s4, g_s4_ldn, g_s4_ny);
-   if(!s5_locked) ProcessORBStream(g_cfg_s5, g_s5_ldn, g_s5_ny);
-   if(!s6_locked) ProcessORBStream(g_cfg_s6, g_s6_ldn, g_s6_ny);
+   // Each stream processes both LDN and NY sessions internally. Skipped entirely
+   // when the global cap is locked (no new parent entries for the rest of day).
+   if(!s1_locked) ProcessORBStream(g_cfg_s1, g_s1_ldn, g_s1_ny, ldn_blocked, ny_blocked);
+   if(!s2_locked) ProcessORBStream(g_cfg_s2, g_s2_ldn, g_s2_ny, ldn_blocked, ny_blocked);
+   if(!s3_locked) ProcessORBStream(g_cfg_s3, g_s3_ldn, g_s3_ny, ldn_blocked, ny_blocked);
+   if(!s4_locked) ProcessORBStream(g_cfg_s4, g_s4_ldn, g_s4_ny, ldn_blocked, ny_blocked);
+   if(!s5_locked) ProcessORBStream(g_cfg_s5, g_s5_ldn, g_s5_ny, ldn_blocked, ny_blocked);
+   if(!s6_locked) ProcessORBStream(g_cfg_s6, g_s6_ldn, g_s6_ny, ldn_blocked, ny_blocked);
 
    // v7: SMA(fast) x SMA(slow) cross-exit on M5 closes — fires at most once
    // per closed M5 bar for each magic with HalfTP_Ratio > 0 (post-HTP runners).
-   CheckSMACrossExitOnNewM5Bar();
+   if(!day_locked) CheckSMACrossExitOnNewM5Bar();   // runner-exit runs unless the whole day is locked
 
    // Hedge sub-streams: each watches its parent magic for SL exits and
    // fires opposite-direction LIMIT orders for reversion-continuation.
