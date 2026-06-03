@@ -124,10 +124,10 @@ STREAM_NAMES = {1111: "ORB_S1", 2222: "ORB_S2", 3333: "ORB_S3",
 # Parent magics vs hedge magics — used for parent-vs-hedge split in summaries
 PARENT_MAGICS = {1111, 2222, 3333, 4444, 5555, 6666}
 HEDGE_MAGICS  = {8111, 8222, 8333, 8444, 8555, 8666}  # v3-v6 hedge
-# Active stream-source mapping. Per [[feedback_no_rotation_use_top6]] (2026-05-24):
-# NO MORE ROTATION — all 6 streams come from the latest single WFO.
-# Last rotation: 2026-05-24 (v6 -- WFO expire-extend top-6 + rank#7 substitution for S6).
-# Hedge: v6 STOP-on-extension (uniform across all 6 streams: ext=100, tp=3.0, sl=1.0).
+# FALLBACK-ONLY stream-source mapping. The live mapping is now parsed from the
+# DEPLOYED setfile at runtime via resolve_live_setfile()/load_stream_source() (2026-06-01
+# fix — this static table had drifted to stale v6 params while live ran v8 jun06_may30).
+# Kept only for the rare case where the setfile can't be resolved.
 STREAM_SOURCE = {1111: "v6 rank#1 SL=550 RR=4.0 HTP=0.2 Exp=720",
                  2222: "v6 rank#2 SL=400 RR=3.5 HTP=0.4 Exp=240",
                  3333: "v6 rank#3 SL=550 RR=4.0 HTP=0.2 Exp=480",
@@ -143,6 +143,54 @@ STREAM_SOURCE = {1111: "v6 rank#1 SL=550 RR=4.0 HTP=0.2 Exp=720",
 # XAUUSD.sc reports trade_contract_size=1.0 in symbol_info but realized P&L
 # reconciles only with 100 oz/lot. Verified via order history 2026-05-03.
 CONTRACT_SIZE = 100
+
+
+def load_stream_source(setfile_text: str) -> tuple[dict, dict]:
+    """Parse a DT818 setfile into {magic: human-readable source desc} maps.
+
+    Returns (parent_map, hedge_map): parents = magics 1111..6666 from _ORB_S{i}_*,
+    hedges = 8111..8666 from _HEDGE_S{i}_*. Replaces the old hardcoded v6 STREAM_SOURCE
+    so the stream-source mapping always reflects the actually-deployed setfile
+    (2026-06-01 fix — the static table had drifted to stale v6 params).
+    """
+    import re
+
+    def _field(pat: str) -> str:
+        m = re.search(pat, setfile_text)
+        return m.group(1).strip() if m else "?"
+
+    parents, hedges = {}, {}
+    for i in range(1, 7):
+        cmt = _field(rf"_ORB_S{i}_Comment=([^|\n;]+)")
+        rng = _field(rf"_ORB_S{i}_RangeMinutes=([^|\n;]+)")
+        sl = _field(rf"_ORB_S{i}_FixedSL_Pts=([^|\n;]+)")
+        rr = _field(rf"_ORB_S{i}_RR_Ratio=([^|\n;]+)")
+        htp = _field(rf"_ORB_S{i}_HalfTP_Ratio=([^|\n;]+)")
+        exp = _field(rf"_ORB_S{i}_PendingExpireMinutes=([^|\n;]+)")
+        parents[i * 1111] = f"{cmt}  R={rng} SL={sl} RR={rr} HTP={htp} Exp={exp}"
+        hcmt = _field(rf"_HEDGE_S{i}_Comment=([^|\n;]+)")
+        tp = _field(rf"_HEDGE_S{i}_TPMult=([^|\n;]+)")
+        slm = _field(rf"_HEDGE_S{i}_SLMult=([^|\n;]+)")
+        hedges[8000 + i * 111] = f"{hcmt}  STOP-ext TPMult={tp} SLMult={slm}"
+    return parents, hedges
+
+
+def resolve_live_setfile() -> Path | None:
+    """Path of the currently-deployed setfile, per forward_projection.json['setfile'];
+    falls back to the newest dt818_pro_v8_*_hybrid.set. Returns Path or None."""
+    import os
+    name = None
+    try:
+        name = json.loads(PROJECTION_PATH.read_text()).get("setfile")
+    except Exception:
+        name = None
+    if name:
+        p = ROOT / "configs" / "sets" / name
+        if p.exists():
+            return p
+    cands = sorted((ROOT / "configs" / "sets").glob("dt818_pro_v8_*_hybrid.set"),
+                   key=os.path.getmtime)
+    return cands[-1] if cands else None
 
 
 def read_last_check() -> tuple[datetime, float | None]:
@@ -217,6 +265,41 @@ def reconcile_balance(prior_balance: float | None, current_balance: float,
         "reconciled": (gap is not None and abs(gap) < 1.0),
         "breakdown": breakdown,
     }
+
+
+def fetch_deals_with_sync_retry(fetch_fn, reconcile_fn, prior_balance,
+                                 max_retries: int = 6, sleep_s: float = 1.5,
+                                 sleep_fn=None, log_fn=None):
+    """Fetch deals, retrying while the balance moved but the deals don't explain it.
+
+    Root cause guarded (found 2026-06-01): init_account() kills + re-initializes the
+    MT5 terminal, and history_deals_get can return 0 (or partial) deals before the
+    terminal finishes downloading deal history asynchronously. Symptom: balance changed
+    vs the marker yet "No deals in window" + a false UNRECONCILED gap. We detect that
+    state via the reconciliation invariant (balance moved, deals don't account for it)
+    and retry until it reconciles or retries run out.
+
+    fetch_fn() -> list[deal]; reconcile_fn(deals) -> reconcile_balance(...) dict.
+    Returns (deals, rec, attempts_used).
+    """
+    import time as _time
+    sleep_fn = sleep_fn or _time.sleep
+    deals, rec = [], None
+    for attempt in range(1, max_retries + 1):
+        deals = fetch_fn()
+        rec = reconcile_fn(deals)
+        delta = rec.get("delta_actual")
+        # Accept when: reconciled, OR no prior marker to reconcile against, OR the
+        # balance did not actually move (nothing for deals to explain).
+        if rec.get("reconciled") or prior_balance is None or delta is None or abs(delta) <= 1.0:
+            return deals, rec, attempt
+        if attempt < max_retries:
+            if log_fn:
+                log_fn(f"  [sync] balance moved ${delta:+,.2f} but deal-sum leaves gap "
+                       f"${rec.get('gap'):+,.2f} -- MT5 history not synced yet; "
+                       f"retrying {attempt}/{max_retries - 1}...")
+            sleep_fn(sleep_s)
+    return deals, rec, max_retries
 
 
 def print_reconciliation(rec: dict) -> None:
@@ -325,24 +408,39 @@ def main() -> int:
         recon_start = start + broker_offset
         recon_end_real = max(end, datetime.now(timezone.utc))
         recon_end = recon_end_real + broker_offset
-        recon_deals = mt5.history_deals_get(recon_start, recon_end) or ()
-        # Filter out deals that fall outside the REAL-UTC window we asked about.
-        # MT5 returns deals with d.time as broker-time-as-epoch; convert each to
-        # real-UTC and drop those outside [start, recon_end_real].
-        filtered = []
+        # d.time is broker-time-as-epoch; keep only deals inside the requested window.
         start_broker_epoch = int((start + broker_offset).timestamp())
         end_broker_epoch = int(recon_end.timestamp())
-        for d in recon_deals:
-            if start_broker_epoch <= d.time <= end_broker_epoch:
-                filtered.append(d)
-        recon_deals = filtered
-        rec = reconcile_balance(prior_balance, ai.balance, recon_deals, args.symbol)
+
+        def _fetch_recon_deals():
+            raw = mt5.history_deals_get(recon_start, recon_end) or ()
+            return [d for d in raw if start_broker_epoch <= d.time <= end_broker_epoch]
+
+        # Retry while the balance moved but the deals don't reconcile -- guards the
+        # async MT5 history-sync lag right after init_account() that produced a false
+        # "0 deals / UNRECONCILED" on 2026-06-01 (deals existed; terminal hadn't synced).
+        recon_deals, rec, _sync_tries = fetch_deals_with_sync_retry(
+            _fetch_recon_deals,
+            lambda deals: reconcile_balance(prior_balance, ai.balance, deals, args.symbol),
+            prior_balance, log_fn=print)
+        if _sync_tries > 1:
+            print(f"  [sync] history reconciled after {_sync_tries} fetch attempt(s) "
+                  f"(MT5 post-init sync lag).")
         print_reconciliation(rec)
-        print(f"  v6 stream-source mapping (parent S1-6 magics 1xxx-6xxx + STOP-ext hedge magics 8xxx):")
+        # Stream-source mapping from the ACTUAL deployed setfile (not the old static
+        # v6 table, which had drifted stale). Resolved via forward_projection.json.
+        _sf_path = resolve_live_setfile()
+        if _sf_path is not None:
+            _parents, _hedges = load_stream_source(_sf_path.read_text(encoding="utf-8"))
+            _srcmap = {**_parents, **_hedges}
+            print(f"  Stream-source mapping (live setfile: {_sf_path.name}):")
+        else:
+            _srcmap = STREAM_SOURCE
+            print(f"  [!] could not resolve live setfile -- showing static fallback mapping:")
         for mag in (1111, 2222, 3333, 4444, 5555, 6666,
                     8111, 8222, 8333, 8444, 8555, 8666):
             name = STREAM_NAMES.get(mag, f"m{mag}")
-            print(f"    {name:<8} ({mag}) -> {STREAM_SOURCE.get(mag, '?')}")
+            print(f"    {name:<8} ({mag}) -> {_srcmap.get(mag, '?')}")
         print("=" * 78)
 
         def aggregate(window_start, window_end, collect_events: bool):
@@ -702,12 +800,20 @@ def main() -> int:
 
         # Persist
         append_journal(events_to_journal)
-        if not args.no_update_marker:
+        # Don't advance the marker on an unresolved reconciliation gap: that would
+        # swallow the missing deals (consumes the window without recording them).
+        # Let the next run re-query the same window instead. (2026-06-01 fix.)
+        marker_safe = bool(rec.get("reconciled") or rec.get("prior") is None)
+        if args.no_update_marker:
+            print(f"\n  (last-check marker unchanged; ad-hoc query)")
+        elif not marker_safe:
+            print(f"\n  [!] marker NOT advanced -- reconciliation gap "
+                  f"${rec.get('gap'):+,.2f} unresolved after sync retries. Next run will "
+                  f"re-query this window so the deals aren't lost. Investigate first.")
+        else:
             write_last_check(end, ai.balance)
             print(f"\n  Last-check marker advanced to {end.isoformat()} "
                   f"(balance ${ai.balance:,.2f} stored for next-run reconciliation)")
-        else:
-            print(f"\n  (last-check marker unchanged; ad-hoc query)")
         print(f"  Journal: {JOURNAL}")
     finally:
         mt5.shutdown()
