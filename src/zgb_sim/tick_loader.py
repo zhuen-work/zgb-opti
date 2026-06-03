@@ -169,10 +169,14 @@ def load_ticks(symbol: str, start: datetime, end: datetime,
         cached_max = pd.Timestamp(df["ts"].max())
         if cached_max.tz is None:
             cached_max = cached_max.tz_localize("UTC")
-        # For a fully-past month we expect cache through month-end (or close).
-        # For the current month we expect cache through "yesterday" at minimum.
+        # We only need coverage through the REQUESTED window end (or month-end /
+        # yesterday, whichever is earliest). Bounding by end_utc_check stops a cache
+        # that already covers the request from being flagged stale just because its
+        # last tick is a few minutes short of month-end (end-of-month-Friday data:
+        # markets close ~23:56, never reaching 23:59:59). That false-stale triggered
+        # a destructive re-pull that needs a live MT5 terminal. (Fixed 2026-06-02.)
         month_end = _month_end_utc(yy, mm)
-        target = min(month_end, today_utc - timedelta(days=1))
+        target = min(month_end, end_utc_check, today_utc - timedelta(days=1))
         # Allow 2-day grace for weekends/holidays where forex was closed
         return cached_max < target - timedelta(days=2)
 
