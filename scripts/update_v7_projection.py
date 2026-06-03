@@ -374,10 +374,10 @@ def main():
         "sma_fast_period": sma_fast,
         "sma_slow_period": sma_slow,
     }
-    proj["ea"] = "DT818_pro_v7.mq5"
-    proj["ea_version"] = (f"v7 = v6 parents + SMA({sma_fast},{sma_slow}) cross-exit "
-                          f"on post-HTP runners (M5) + V2 fractal-confirm + STOP-ext hedge "
-                          f"(WFO 2026-05-26 may23 windows, widened grid)")
+    proj["ea"] = "DT818_pro_v8.mq5"
+    proj["ea_version"] = ("v8 = v7 + GLOBAL realized-only daily-loss cap 4.5% (9pct) / "
+                          "3.0% (6pct), target off. Parents/hedges unchanged from v7 "
+                          "(v6 parents + SMA cross-exit + V2 fractal + STOP-ext hedge).")
     proj["weekly_live"] = weekly_live
     proj["daily_live"] = daily_live
     proj["monthly_live"] = monthly_live

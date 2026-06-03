@@ -47,3 +47,7 @@ jobs/generated/
 # Screenshots + browser-tool scratch (not source)
 /*.png
 .playwright-mcp/
+
+# Obsidian vault config + memory junction (local navigation, not source)
+.obsidian/
+/_memory/

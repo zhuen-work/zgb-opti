@@ -1,74 +1,74 @@
 {
-  "saved_at": "2026-05-26T17:00:04+00:00",
-  "setfile": "dt818_pro_v7_9pct_may30_may23.set",
-  "method": "view_c_decay_adjusted_v7_smacross_plus_stopext",
+  "saved_at": "2026-05-30T14:53:41+00:00",
+  "setfile": "dt818_pro_v8_9pct_jun06_may30_hybrid.set",
+  "method": "view_c_decay_adjusted_v8_cap_smacross_plus_stopext",
   "deposit_sim": 10000.0,
-  "baseline_balance": 71539.25,
+  "baseline_balance": 56282.18,
   "balance_multiplier": 1.0,
   "spread_pts": 30,
-  "decay_factor": 0.8,
+  "decay_factor": 0.65,
   "live_haircut_np": 0.94,
-  "combined_haircut": 0.752,
-  "avg_oos_slope_pct": -25.771454568997296,
+  "combined_haircut": 0.611,
+  "avg_oos_slope_pct": -75.40991617843842,
   "per_stream_slopes_pct": {
-    "ORB_S1": -32.9923938759966,
-    "ORB_S2": -5.794208361892393,
-    "ORB_S3": -31.486706856463893,
-    "ORB_S4": -34.72658645058655,
-    "ORB_S5": -61.262408190518784,
-    "ORB_S6": 11.633576321474447
+    "ORB_S1": -31.47941066533634,
+    "ORB_S2": -75.81780155886348,
+    "ORB_S3": -84.05761781750743,
+    "ORB_S4": -92.07908343194796,
+    "ORB_S5": -84.05761781750743,
+    "ORB_S6": -84.96796577946787
   },
   "sanity_window": {
     "start": "2026-02-14",
-    "end": "2026-05-23",
-    "iso_weeks": 14
+    "end": "2026-05-29",
+    "iso_weeks": 15
   },
   "raw_sim": {
-    "portfolio_np": 77843.41,
-    "dd_pct": 14.1046,
-    "dd_abs": 13092.0,
-    "ndd": 5.9459,
-    "pf": 1.3851,
-    "trades": 3287,
-    "wr": 53.5747
+    "portfolio_np": 68475.51,
+    "dd_pct": 15.9298,
+    "dd_abs": 14041.76,
+    "ndd": 4.8766,
+    "pf": 1.4053,
+    "trades": 2508,
+    "wr": 50.6778
   },
   "weekly_live": {
-    "mean_np": 9033,
-    "median_np": 6766,
-    "p10_np": -3296,
-    "p90_np": 21730,
-    "worst_np": -5084,
-    "best_np": 25954,
-    "std_np": 9277,
-    "green_week_prob": 0.79,
-    "expected_roi_pct": 12.63,
-    "n_sample_weeks": 14,
-    "view_c_planning_range_low": 4968,
-    "view_c_planning_range_high": 9936,
-    "view_c_tolerance_red_usd": -6684,
-    "parent_contribution_mean_np": 8146,
-    "hedge_contribution_mean_np": 887,
-    "hedge_share_pct": 9.8,
-    "target_balance_floor": 68244,
-    "target_balance_mean": 80572,
-    "target_balance_stretch": 93269
+    "mean_np": 5115,
+    "median_np": 2603,
+    "p10_np": -2501,
+    "p90_np": 15074,
+    "worst_np": -3515,
+    "best_np": 16191,
+    "std_np": 7000,
+    "green_week_prob": 0.6,
+    "expected_roi_pct": 9.09,
+    "n_sample_weeks": 15,
+    "view_c_planning_range_low": 2813,
+    "view_c_planning_range_high": 5627,
+    "view_c_tolerance_red_usd": -3785,
+    "parent_contribution_mean_np": 4701,
+    "hedge_contribution_mean_np": 414,
+    "hedge_share_pct": 8.1,
+    "target_balance_floor": 53781,
+    "target_balance_mean": 61397,
+    "target_balance_stretch": 71356
   },
   "daily_live": {
-    "mean_np": 1807,
-    "p10_np": -659,
-    "p90_np": 4346,
-    "expected_roi_pct": 2.53,
-    "parent_contribution_mean": 1629,
-    "hedge_contribution_mean": 177,
-    "target_balance_floor": 70880,
-    "target_balance_mean": 73346,
-    "target_balance_stretch": 75885
+    "mean_np": 1023,
+    "p10_np": -500,
+    "p90_np": 3015,
+    "expected_roi_pct": 1.82,
+    "parent_contribution_mean": 940,
+    "hedge_contribution_mean": 83,
+    "target_balance_floor": 55782,
+    "target_balance_mean": 57305,
+    "target_balance_stretch": 59297
   },
   "tolerance": {
-    "single_week_red_usd": -9521.21,
+    "single_week_red_usd": -8885.62,
     "consecutive_red_weeks": 2,
-    "daily_outlier_red_usd": -1904.24,
-    "four_week_trailing_mean_floor": 3161.52,
+    "daily_outlier_red_usd": -1777.12,
+    "four_week_trailing_mean_floor": 1790.25,
     "investigation_triggers": [
       "single week NP < single_week_red_usd",
       "2+ consecutive red weeks",
@@ -77,7 +77,6 @@
     ]
   },
   "notes": [
-    "2026-05-23 14:50 UTC: corrupted projection (baseline=4.33 after cron overwrite at 06:15) recovered; baseline reset to live $71,539.25 prior to MAY23 reopt update.",
     "2026-05-23 MAY23 reopt: setfile v4_9pct_may23_may16 (S1-3=MAY16 R2-R4, S4-6=MAY23 R1-R3). Parent boundary-accepted (SL=400 RR=2.0 grid floor). Hedge P0 FAIL (slope -108%, best-of-failed). Tolerance triggers rescaled to live $71,539 baseline.",
     "2026-05-23: added target_balance_{floor,mean,stretch} to weekly_live + daily_live + new monthly_live block (4w compound).",
     "2026-05-23: promoted target_balance_{floor,mean,stretch} to top-level (multiple naming variants) so dashboard ingest flatten-whitelist picks them up.",
@@ -85,129 +84,33 @@
     "2026-05-24: v5 setfile (no rotation, fractal_confirm=true, hedges DISABLED). Parents from WFO expire-extend top-6 + rank#7 substitution for S6. v5 hedge WFO failed decay-filter on recent tape; ship parents-only. Projection sim 98d at 1.5%/stream 30pt: NP=$+263,547 NP/DD$=18.46. Method: view_c_decay_adjusted_v5_parents_only.",
     "2026-05-24 PT2: v6 setfile (parents v5 + STOP-on-extension hedge). STOP-ext params: ext_pts=100, tp_mult=3.0, sl_mult=1.0 (uniform across S1-S6). Sim 98d at 1.5%/stream 30pt: parent NP=$+263,547 + hedge NP=$+28,125 = combined $+291,672 NP/DD$=17.76. Hedge contributes 9.6% of total. Method: view_c_decay_adjusted_v6_parents_plus_stopext.",
     "2026-05-26 16:44 UTC: v7 setfile (v6 parents widened-WFO + SMA(8,21) cross-exit + STOP-ext hedge). Sim 98d at 1.5%/stream 30pt: parent NP=$+70,197 + hedge NP=$+7,646 = combined $+77,843 NP/DD$=5.95. Method: view_c_decay_adjusted_v7_smacross_plus_stopext.",
-    "2026-05-26 17:00 UTC: v7 setfile (v6 parents widened-WFO + SMA(8,21) cross-exit + STOP-ext hedge). Sim 98d at 1.5%/stream 30pt: parent NP=$+70,197 + hedge NP=$+7,646 = combined $+77,843 NP/DD$=5.95. Method: view_c_decay_adjusted_v7_smacross_plus_stopext."
+    "2026-05-26 17:00 UTC: v7 setfile (v6 parents widened-WFO + SMA(8,21) cross-exit + STOP-ext hedge). Sim 98d at 1.5%/stream 30pt: parent NP=$+70,197 + hedge NP=$+7,646 = combined $+77,843 NP/DD$=5.95. Method: view_c_decay_adjusted_v7_smacross_plus_stopext.",
+    "2026-05-28 15:47 UTC: v8 deployed live \u2014 added GLOBAL realized-only daily-loss cap 4.5% (9pct)/3.0% (6pct), target off. Parents/hedges unchanged from v7 so projection numbers carry over; cap only tightens downside.",
+    "2026-05-30 14:53 UTC: v8 hybrid setfile (jun06_may30; v6 parents + SMA(8,21) cross-exit + STOP-ext hedge + GLOBAL daily-loss cap 4.5%). Sim 104d at 1.5%/stream 30pt: parent NP=$+62,932 + hedge NP=$+5,544 = combined $+68,476 NP/DD$=4.88. Method: view_c_decay_adjusted_v7_smacross_plus_stopext."
   ],
-  "ea": "DT818_pro_v7.mq5",
-  "ea_version": "v7 = v6 parents + SMA(8,21) cross-exit on post-HTP runners (M5) + V2 fractal-confirm + STOP-ext hedge (WFO 2026-05-26 may23 windows, widened grid)",
-  "wfo_log_source": "C:\\Users\\Zhu-En\\zgb-opti\\output\\wfo_orb_v7_smacross_may23\\oos_rank.csv",
+  "ea": "DT818_pro_v8.mq5",
+  "ea_version": "v8 = v7 + GLOBAL realized-only daily-loss cap 4.5% (9pct) / 3.0% (6pct), target off. Parents/hedges unchanged from v7 (v6 parents + SMA cross-exit + V2 fractal + STOP-ext hedge).",
+  "wfo_log_source": "C:\\Users\\Zhu-En\\zgb-opti\\output\\wfo_orb_v2_may30_spread30\\oos_rank.csv",
   "monthly_live": {
     "horizon_weeks": 4,
-    "compound_mean_roi_pct": 60.9,
-    "target_balance_floor": 59239.71,
-    "target_balance_mean": 115108.38,
-    "target_balance_stretch": 206689.0
+    "compound_mean_roi_pct": 41.62,
+    "target_balance_floor": 46923.95,
+    "target_balance_mean": 79704.16,
+    "target_balance_stretch": 145415.03
   },
-  "weekly_target_balance_floor": 68244,
-  "weekly_target_balance_mean": 80572,
-  "weekly_target_balance_stretch": 93269,
-  "daily_target_balance_floor": 70880,
-  "daily_target_balance_mean": 73346,
-  "daily_target_balance_stretch": 75885,
-  "monthly_target_balance_floor": 59239.71,
-  "monthly_target_balance_mean": 115108.38,
-  "monthly_target_balance_stretch": 206689.0,
-  "monthly_compound_mean_roi_pct": 60.9,
-  "target_balance_floor": 68244,
-  "target_balance_mean": 80572,
-  "target_balance_stretch": 93269,
-  "raw_sim_98d": {
-    "v7_combined_np": 77843.0,
-    "v7_parent_np": 70197.0,
-    "v7_hedge_np": 7646.0,
-    "v7_hedge_share_pct": 9.8,
-    "v7_dd_pct": 14.1,
-    "v7_ndd": 5.95,
-    "v7_pf": 1.39,
-    "v7_trades": 3287,
-    "v7_hedge_n": 1001,
-    "compound_weekly_rate_v7": 0.1679057517084157
-  },
-  "per_stream_sim_contribution_98d_71539usd": {
-    "S1": {
-      "parent_np": 8411.0,
-      "hedge_np": 130.0,
-      "combined": 8541.0,
-      "hedge_n": 148,
-      "hedge_wr": 64.9,
-      "params": {
-        "range_minutes": 90,
-        "fixed_sl_pts": 550,
-        "rr_ratio": 2.0,
-        "half_tp_ratio": 0.4,
-        "pending_expire_minutes": 720
-      }
-    },
-    "S2": {
-      "parent_np": 15873.0,
-      "hedge_np": 2261.0,
-      "combined": 18134.0,
-      "hedge_n": 190,
-      "hedge_wr": 61.1,
-      "params": {
-        "range_minutes": 90,
-        "fixed_sl_pts": 400,
-        "rr_ratio": 3.5,
-        "half_tp_ratio": 0.4,
-        "pending_expire_minutes": 720
-      }
-    },
-    "S3": {
-      "parent_np": 14917.0,
-      "hedge_np": 1100.0,
-      "combined": 16017.0,
-      "hedge_n": 163,
-      "hedge_wr": 67.5,
-      "params": {
-        "range_minutes": 90,
-        "fixed_sl_pts": 400,
-        "rr_ratio": 3.5,
-        "half_tp_ratio": 0.4,
-        "pending_expire_minutes": 480
-      }
-    },
-    "S4": {
-      "parent_np": 13256.0,
-      "hedge_np": 990.0,
-      "combined": 14246.0,
-      "hedge_n": 177,
-      "hedge_wr": 66.7,
-      "params": {
-        "range_minutes": 90,
-        "fixed_sl_pts": 400,
-        "rr_ratio": 4.0,
-        "half_tp_ratio": 0.2,
-        "pending_expire_minutes": 720
-      }
-    },
-    "S5": {
-      "parent_np": 9330.0,
-      "hedge_np": 21.0,
-      "combined": 9350.0,
-      "hedge_n": 175,
-      "hedge_wr": 65.1,
-      "params": {
-        "range_minutes": 90,
-        "fixed_sl_pts": 400,
-        "rr_ratio": 2.5,
-        "half_tp_ratio": 0.4,
-        "pending_expire_minutes": 720
-      }
-    },
-    "S6": {
-      "parent_np": 8411.0,
-      "hedge_np": 3144.0,
-      "combined": 11555.0,
-      "hedge_n": 148,
-      "hedge_wr": 70.3,
-      "params": {
-        "range_minutes": 90,
-        "fixed_sl_pts": 550,
-        "rr_ratio": 2.0,
-        "half_tp_ratio": 0.4,
-        "pending_expire_minutes": 720
-      }
-    }
-  },
+  "weekly_target_balance_floor": 53781,
+  "weekly_target_balance_mean": 61397,
+  "weekly_target_balance_stretch": 71356,
+  "daily_target_balance_floor": 55782,
+  "daily_target_balance_mean": 57305,
+  "daily_target_balance_stretch": 59297,
+  "monthly_target_balance_floor": 46923.95,
+  "monthly_target_balance_mean": 79704.16,
+  "monthly_target_balance_stretch": 145415.03,
+  "monthly_compound_mean_roi_pct": 41.62,
+  "target_balance_floor": 53781,
+  "target_balance_mean": 61397,
+  "target_balance_stretch": 71356,
   "per_stream_hedge_cfg": {
     "S1": {
       "type": "stop-extension",
@@ -260,5 +163,103 @@
     "sma_cross_exit": true,
     "sma_fast_period": 8,
     "sma_slow_period": 21
+  },
+  "raw_sim_104d": {
+    "v7_combined_np": 68476.0,
+    "v7_parent_np": 62932.0,
+    "v7_hedge_np": 5544.0,
+    "v7_hedge_share_pct": 8.1,
+    "v7_dd_pct": 15.93,
+    "v7_ndd": 4.88,
+    "v7_pf": 1.41,
+    "v7_trades": 2508,
+    "v7_hedge_n": 752,
+    "compound_weekly_rate_v7": 0.14874197548635326
+  },
+  "per_stream_sim_contribution_104d_56282usd": {
+    "S1": {
+      "parent_np": 12959.0,
+      "hedge_np": 2783.0,
+      "combined": 15742.0,
+      "hedge_n": 149,
+      "hedge_wr": 71.8,
+      "params": {
+        "range_minutes": 60,
+        "fixed_sl_pts": 400,
+        "rr_ratio": 4.0,
+        "half_tp_ratio": 0.4,
+        "pending_expire_minutes": 240
+      }
+    },
+    "S2": {
+      "parent_np": 13550.0,
+      "hedge_np": 1696.0,
+      "combined": 15246.0,
+      "hedge_n": 135,
+      "hedge_wr": 63.0,
+      "params": {
+        "range_minutes": 90,
+        "fixed_sl_pts": 400,
+        "rr_ratio": 4.0,
+        "half_tp_ratio": 0.4,
+        "pending_expire_minutes": 240
+      }
+    },
+    "S3": {
+      "parent_np": 8763.0,
+      "hedge_np": -59.0,
+      "combined": 8704.0,
+      "hedge_n": 103,
+      "hedge_wr": 66.0,
+      "params": {
+        "range_minutes": 90,
+        "fixed_sl_pts": 550,
+        "rr_ratio": 3.0,
+        "half_tp_ratio": 0.4,
+        "pending_expire_minutes": 240
+      }
+    },
+    "S4": {
+      "parent_np": 13550.0,
+      "hedge_np": 365.0,
+      "combined": 13915.0,
+      "hedge_n": 135,
+      "hedge_wr": 67.4,
+      "params": {
+        "range_minutes": 90,
+        "fixed_sl_pts": 400,
+        "rr_ratio": 4.0,
+        "half_tp_ratio": 0.4,
+        "pending_expire_minutes": 240
+      }
+    },
+    "S5": {
+      "parent_np": 8763.0,
+      "hedge_np": -59.0,
+      "combined": 8704.0,
+      "hedge_n": 103,
+      "hedge_wr": 66.0,
+      "params": {
+        "range_minutes": 90,
+        "fixed_sl_pts": 550,
+        "rr_ratio": 3.0,
+        "half_tp_ratio": 0.4,
+        "pending_expire_minutes": 240
+      }
+    },
+    "S6": {
+      "parent_np": 5347.0,
+      "hedge_np": 817.0,
+      "combined": 6164.0,
+      "hedge_n": 127,
+      "hedge_wr": 61.4,
+      "params": {
+        "range_minutes": 90,
+        "fixed_sl_pts": 400,
+        "rr_ratio": 2.5,
+        "half_tp_ratio": 0.4,
+        "pending_expire_minutes": 240
+      }
+    }
   }
 }

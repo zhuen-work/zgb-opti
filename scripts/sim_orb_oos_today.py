@@ -28,7 +28,12 @@ from zgb_sim.orb_fast import simulate_fast as orb_simulate
 SYMBOL = "XAUUSD"
 LIVE_SYMBOL = None
 DEPOSIT = 10_000.0
-LIVE_SETFILE = ROOT / "configs" / "sets" / "dt818_pro_v7_9pct_may30_may23.set"
+LIVE_SETFILE = ROOT / "configs" / "sets" / "dt818_pro_v8_9pct_jun06_may30_hybrid.set"
+# NOTE (v8): parents are identical to v7, so the parent-only friction NUMBER is
+# unchanged. But v8 adds the GLOBAL daily-loss cap (4.5%), which this sim does
+# NOT model. On a day the live cap fires, live has fewer trades / smaller loss
+# than this (uncapped) sim → apparent friction will read live "better"; that's
+# the cap working, not execution. Slippage (SL-fill only) is unaffected.
 # Per feedback_default_test_conditions.md (2026-05-16: "all live = 30pt moving
 # forward"). Was 23pt previously; 30pt is the calibration-tight conservative
 # pick vs Vantage gold spreads (median ~25pt, max ~32pt).
@@ -208,11 +213,22 @@ def main() -> int:
                     help="Which MT5 account to pull tick data from. 'sim' = 18912087 / XAUUSD "
                          "(default, matches existing parquet cache). 'live' = 23836999 / XAUUSD.sc "
                          "(matches the symbol the EA actually trades on — fixes direction divergence).")
+    ap.add_argument("--date", default=None,
+                    help="YYYY-MM-DD (UTC) to backfill a single past day (default: today->now).")
+    ap.add_argument("--setfile", default=None,
+                    help="Setfile filename under configs/sets to parse params from "
+                         "(default: module LIVE_SETFILE). Use the setfile that was LIVE on --date.")
     args = ap.parse_args()
     # `end` is the requested window upper bound in real UTC. fetch_window()
     # now handles the broker-tz shift internally; just pass real UTC.
-    end = datetime.now(timezone.utc)
-    days = (end - OOS_START).days
+    if args.date:
+        oos_start = datetime.strptime(args.date, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+        end = oos_start + timedelta(days=1)
+    else:
+        oos_start = OOS_START
+        end = datetime.now(timezone.utc)
+    days = (end - oos_start).days
+    setfile_path = (ROOT / "configs" / "sets" / args.setfile) if args.setfile else LIVE_SETFILE
 
     def parse_setfile(path: Path):
         """Parse _ORB_S{i}_{Param}=val||... lines + global fractal/SMA exit
@@ -258,20 +274,20 @@ def main() -> int:
             })
         return rows
 
-    rows = parse_setfile(LIVE_SETFILE)
+    rows = parse_setfile(setfile_path)
     labels = ["S1", "S2", "S3", "S4", "S5", "S6"]
     # Read per-stream comment tags for source attribution (v7 setfile encodes them).
     import re as _re
-    _txt = LIVE_SETFILE.read_text()
+    _txt = setfile_path.read_text()
     sources = []
     for i in range(1, 7):
         m = _re.search(rf"_ORB_S{i}_Comment=([^|\n]+)", _txt)
         sources.append(m.group(1).strip() if m else f"S{i}")
 
     print("=" * 100)
-    print(f"  v7 6-stream OOS  |  {OOS_START.date()} -> {end.strftime('%Y-%m-%d %H:%M UTC')}  ({days}d)")
+    print(f"  v7 6-stream OOS  |  {oos_start.date()} -> {end.strftime('%Y-%m-%d %H:%M UTC')}  ({days}d)")
     print(f"  Spread {SPREAD_LIVE}pt (live), $10k, total risk split N=6 (per_stream = total/6)")
-    print(f"  Setfile: {LIVE_SETFILE.name}")
+    print(f"  Setfile: {setfile_path.name}")
     for lbl, src, r in zip(labels, sources, rows):
         print(f"    {lbl} ({src}): Range={r['range_minutes']} SL={r['fixed_sl_pts']} "
               f"RR={r['rr_ratio']} HTP={r['half_tp_ratio']}")
@@ -283,7 +299,7 @@ def main() -> int:
                           tick_value=m["tick_value"], stops_level_pts=m["stops_level"],
                           volume_min=m["volume_min"], volume_max=m["volume_max"],
                           volume_step=m["volume_step"])
-        sym_used, ticks, m1, m5 = fetch_window(sym_used, OOS_START, end, SPREAD_LIVE,
+        sym_used, ticks, m1, m5 = fetch_window(sym_used, oos_start, end, SPREAD_LIVE,
                                                 account=args.account)
         print(f"  Account: {args.account}  Symbol: {sym_used}")
         print(f"  Ticks: {len(ticks):,} rows  range={ticks.ts.min()} -> {ticks.ts.max()}")
