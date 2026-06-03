@@ -25,13 +25,16 @@ from zgb_sim.scalper_v1 import SymbolMeta
 from zgb_sim.orb import ORBConfig
 from zgb_sim.sweep_orb import run_sweep
 from zgb_sim.wfo_helpers import (WINDOWS_MAY2, WINDOWS_MAY9,
-                                  WINDOWS_MAY16, WINDOWS_MAY23, rank_with_p0)
+                                  WINDOWS_MAY16, WINDOWS_MAY23, WINDOWS_MAY30,
+                                  WINDOWS_JUN06, rank_with_p0)
 
 WINDOWS_BY_KEY = {
     "may2":  WINDOWS_MAY2,
     "may9":  WINDOWS_MAY9,
     "may16": WINDOWS_MAY16,
     "may23": WINDOWS_MAY23,
+    "may30": WINDOWS_MAY30,
+    "jun06": WINDOWS_JUN06,
 }
 
 SYMBOL = "XAUUSD"
@@ -45,7 +48,9 @@ def _to_utc(d):
     return datetime(d.year, d.month, d.day, tzinfo=timezone.utc)
 
 
-def build_grid() -> list[ORBConfig]:
+def build_grid(session: str = "both") -> list[ORBConfig]:
+    ldn_on = session in ("both", "ldn")
+    ny_on = session in ("both", "ny")
     grid = []
     fractal_opts = [(False, 5), (True, 3), (True, 5)]
     for range_min in (60, 90):
@@ -66,8 +71,8 @@ def build_grid() -> list[ORBConfig]:
                                 pending_expire_minutes=expire_min,
                                 daily_target_pct=0.0,
                                 daily_loss_pct=0.0,
-                                ldn_enabled=True, ldn_start_hour=7,
-                                ny_enabled=True, ny_start_hour=13,
+                                ldn_enabled=ldn_on, ldn_start_hour=7,
+                                ny_enabled=ny_on, ny_start_hour=13,
                                 fractal_confirm=fc, fractal_width=fw,
                                 comment="ORB",
                             ))
@@ -135,14 +140,17 @@ def select_robust(per_window, top_n=30, max_candidates=20):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--window-key", required=True, choices=list(WINDOWS_BY_KEY))
+    ap.add_argument("--session", choices=["both", "ldn", "ny"], default="both",
+                    help="Session isolation: both (default), ldn-only, or ny-only.")
     args = ap.parse_args()
     WINDOWS = WINDOWS_BY_KEY[args.window_key]
     spread_env = os.environ.get("ZGB_SPREAD_PTS_OVERRIDE", "60")
-    out_name = f"wfo_orb_v2_{args.window_key}_spread{spread_env}"
+    _sfx = "" if args.session == "both" else f"_{args.session}"
+    out_name = f"wfo_orb_v2_{args.window_key}_spread{spread_env}{_sfx}"
     OUT_DIR = ROOT / "output" / out_name
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    print(f"[BOOT] V2-fractal {args.window_key} SPREAD={spread_env}pt on "
+    print(f"[BOOT] V2-fractal {args.window_key} SPREAD={spread_env}pt SESSION={args.session} on "
           f"{WINDOWS[0][0]}..{WINDOWS[-1][0]}", flush=True)
     m = symbol_meta(SYMBOL)
     meta = SymbolMeta(point=m["point"], digits=m["digits"], tick_size=m["tick_size"],
@@ -150,7 +158,7 @@ def main():
                       volume_min=m["volume_min"], volume_max=m["volume_max"],
                       volume_step=m["volume_step"])
 
-    configs = build_grid()
+    configs = build_grid(args.session)
     print(f"[GRID] {len(configs)} configs per window ({len(WINDOWS)} windows)", flush=True)
 
     is_per = {}

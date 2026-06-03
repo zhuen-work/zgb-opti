@@ -53,6 +53,25 @@ WINDOWS_MAY23 = [
     ("W4", date(2026, 4, 18), date(2026, 5, 16), date(2026, 5, 16), date(2026, 5, 23)),
 ]
 
+# May 30 reopt — 1 week rolled forward from MAY23. Last OOS = May 23 -> May 30
+# captures the May 25-29 trading week (first v8 live week incl. the 05-29 -8% day).
+# For Sat 2026-05-30 reopt.
+WINDOWS_MAY30 = [
+    ("W1", date(2026, 3, 14), date(2026, 4, 11), date(2026, 4, 11), date(2026, 4, 25)),
+    ("W2", date(2026, 3, 28), date(2026, 4, 25), date(2026, 4, 25), date(2026, 5,  9)),
+    ("W3", date(2026, 4, 11), date(2026, 5,  9), date(2026, 5,  9), date(2026, 5, 23)),
+    ("W4", date(2026, 4, 25), date(2026, 5, 23), date(2026, 5, 23), date(2026, 5, 30)),
+]
+
+# Jun 6 reopt — 1 week rolled forward from MAY30. Last OOS = May 30 -> Jun 6
+# captures the Jun 1-5 trading week. For Sat 2026-06-06 reopt.
+WINDOWS_JUN06 = [
+    ("W1", date(2026, 3, 21), date(2026, 4, 18), date(2026, 4, 18), date(2026, 5,  2)),
+    ("W2", date(2026, 4,  4), date(2026, 5,  2), date(2026, 5,  2), date(2026, 5, 16)),
+    ("W3", date(2026, 4, 18), date(2026, 5, 16), date(2026, 5, 16), date(2026, 5, 30)),
+    ("W4", date(2026, 5,  2), date(2026, 5, 30), date(2026, 5, 30), date(2026, 6,  6)),
+]
+
 
 def to_utc(d):
     return datetime(d.year, d.month, d.day, tzinfo=timezone.utc)

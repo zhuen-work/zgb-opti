@@ -13,8 +13,8 @@ from zgb_sim.tick_loader import load_bars, kill_mt5_terminal
 from zgb_sim.mt5_accounts import init_account
 init_account("sim")  # sim acct exposes XAUUSD (live uses XAUUSD.sc)
 
-START = datetime(2026, 2, 10, tzinfo=timezone.utc)  # cover MAY9 W1 IS start (Feb 21) - 2-day pad
-END   = datetime(2026, 5, 23, tzinfo=timezone.utc)
+START = datetime(2026, 2, 10, tzinfo=timezone.utc)  # cover MAY9/16/23/30 W1 IS starts - 2-day pad
+END   = datetime(2026, 5, 30, tzinfo=timezone.utc)  # MAY30 reopt: W4 OOS ends 5-30 (rerun Sat AM for full 5-29 close)
 
 for tf in ("M1", "M5"):
     print(f"Loading {tf} bars XAUUSD {START.date()} -> {END.date()}...")
