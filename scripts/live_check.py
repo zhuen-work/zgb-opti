@@ -108,50 +108,33 @@ LAST_CHECK = MT5_FILES_DIR / "last_check.txt"
 
 DEFAULT_SYMBOL = "XAUUSD"
 PROJECTION_PATH = ROOT / "output" / "forward_projection.json"
-# Production streams only. FBO (1000), LSFVG (3000), EMP (4000), legacy ORB (2000/2100)
-# were removed from the EA before May 4 2026 — any deals in their magics are historical
-# and will fall through to the "m<magic>" fallback labelling.
-STREAM_NAMES = {1111: "ORB_S1", 2222: "ORB_S2", 3333: "ORB_S3",
-                4444: "ORB_S4", 5555: "ORB_S5", 6666: "ORB_S6",
-                # v2.1_h retry-hedge magics (legacy 7xxx, retired 2026-05-16)
-                7111: "ORB_S1h", 7222: "ORB_S2h", 7333: "ORB_S3h",
-                7444: "ORB_S4h", 7555: "ORB_S5h", 7666: "ORB_S6h",
-                # Hedge magics 8xxx (same across v3/v4/v5/v6 deployments)
-                # v3=reverse single-TP, v4/v5=smart-TP LIMIT, v6=STOP-on-extension
-                8111: "ORB_S1r", 8222: "ORB_S2r", 8333: "ORB_S3r",
-                8444: "ORB_S4r", 8555: "ORB_S5r", 8666: "ORB_S6r",
-                5111: "HEDGE_S1", 5222: "HEDGE_S2", 5333: "HEDGE_S3"}
-# Parent magics vs hedge magics — used for parent-vs-hedge split in summaries
-PARENT_MAGICS = {1111, 2222, 3333, 4444, 5555, 6666}
-HEDGE_MAGICS  = {8111, 8222, 8333, 8444, 8555, 8666}  # v3-v6 hedge
-# FALLBACK-ONLY stream-source mapping. The live mapping is now parsed from the
-# DEPLOYED setfile at runtime via resolve_live_setfile()/load_stream_source() (2026-06-01
-# fix — this static table had drifted to stale v6 params while live ran v8 jun06_may30).
+# FB_v1 (Fractal Breakout) production streams — magics 41001..41006, NO hedge.
+# Replaced the v8/ORB parent (1111..6666) + reverse-hedge (8111..8666) mapping
+# when the live account switched to FB_v1 (2026-06-08). Legacy v8 deals fall
+# through to "m<magic>" labelling.
+STREAM_NAMES = {41001: "FB_S1", 41002: "FB_S2", 41003: "FB_S3",
+                41004: "FB_S4", 41005: "FB_S5", 41006: "FB_S6"}
+# Parent magics vs hedge magics — FB_v1 has NO hedge, so HEDGE_MAGICS is empty
+# (the parent-vs-hedge split collapses to all-parent, which is correct).
+PARENT_MAGICS = {41001, 41002, 41003, 41004, 41005, 41006}
+HEDGE_MAGICS  = set()  # FB_v1 has no hedge layer
+# FALLBACK-ONLY stream-source mapping. The live mapping is parsed from the
+# DEPLOYED setfile at runtime via resolve_live_setfile()/load_stream_source().
 # Kept only for the rare case where the setfile can't be resolved.
-STREAM_SOURCE = {1111: "v6 rank#1 SL=550 RR=4.0 HTP=0.2 Exp=720",
-                 2222: "v6 rank#2 SL=400 RR=3.5 HTP=0.4 Exp=240",
-                 3333: "v6 rank#3 SL=550 RR=4.0 HTP=0.2 Exp=480",
-                 4444: "v6 rank#4 SL=550 RR=4.0 HTP=0.2 Exp=240",
-                 5555: "v6 rank#5 SL=550 RR=2.0 HTP=0.4 Exp=720",
-                 6666: "v6 rank#7 SL=400 RR=3.5 HTP=0.4 Exp=720",
-                 8111: "v6 STOP-ext ext=100 tp=3.0 sl=1.0",
-                 8222: "v6 STOP-ext ext=100 tp=3.0 sl=1.0",
-                 8333: "v6 STOP-ext ext=100 tp=3.0 sl=1.0",
-                 8444: "v6 STOP-ext ext=100 tp=3.0 sl=1.0",
-                 8555: "v6 STOP-ext ext=100 tp=3.0 sl=1.0",
-                 8666: "v6 STOP-ext ext=100 tp=3.0 sl=1.0"}
+STREAM_SOURCE = {41001: "FB_v1 S1 (fractal breakout)",
+                 41002: "FB_v1 S2", 41003: "FB_v1 S3",
+                 41004: "FB_v1 S4", 41005: "FB_v1 S5", 41006: "FB_v1 S6"}
 # XAUUSD.sc reports trade_contract_size=1.0 in symbol_info but realized P&L
 # reconciles only with 100 oz/lot. Verified via order history 2026-05-03.
 CONTRACT_SIZE = 100
 
 
 def load_stream_source(setfile_text: str) -> tuple[dict, dict]:
-    """Parse a DT818 setfile into {magic: human-readable source desc} maps.
+    """Parse an FB_v1 setfile into {magic: human-readable source desc} maps.
 
-    Returns (parent_map, hedge_map): parents = magics 1111..6666 from _ORB_S{i}_*,
-    hedges = 8111..8666 from _HEDGE_S{i}_*. Replaces the old hardcoded v6 STREAM_SOURCE
-    so the stream-source mapping always reflects the actually-deployed setfile
-    (2026-06-01 fix — the static table had drifted to stale v6 params).
+    Returns (parent_map, hedge_map): parents = magics 41001..41006 from _S{i}_*
+    (SwingN/SLATR/RR/HTPratio); hedges = {} (FB_v1 has no hedge). Reflects the
+    actually-deployed setfile so the console's stream-source labels stay in sync.
     """
     import re
 
@@ -161,34 +144,29 @@ def load_stream_source(setfile_text: str) -> tuple[dict, dict]:
 
     parents, hedges = {}, {}
     for i in range(1, 7):
-        cmt = _field(rf"_ORB_S{i}_Comment=([^|\n;]+)")
-        rng = _field(rf"_ORB_S{i}_RangeMinutes=([^|\n;]+)")
-        sl = _field(rf"_ORB_S{i}_FixedSL_Pts=([^|\n;]+)")
-        rr = _field(rf"_ORB_S{i}_RR_Ratio=([^|\n;]+)")
-        htp = _field(rf"_ORB_S{i}_HalfTP_Ratio=([^|\n;]+)")
-        exp = _field(rf"_ORB_S{i}_PendingExpireMinutes=([^|\n;]+)")
-        parents[i * 1111] = f"{cmt}  R={rng} SL={sl} RR={rr} HTP={htp} Exp={exp}"
-        hcmt = _field(rf"_HEDGE_S{i}_Comment=([^|\n;]+)")
-        tp = _field(rf"_HEDGE_S{i}_TPMult=([^|\n;]+)")
-        slm = _field(rf"_HEDGE_S{i}_SLMult=([^|\n;]+)")
-        hedges[8000 + i * 111] = f"{hcmt}  STOP-ext TPMult={tp} SLMult={slm}"
-    return parents, hedges
+        cmt = _field(rf"_S{i}_Comment=([^|\n;]+)")
+        n = _field(rf"_S{i}_SwingN=([^|\n;]+)")
+        sl = _field(rf"_S{i}_SLATR=([^|\n;]+)")
+        rr = _field(rf"_S{i}_RR=([^|\n;]+)")
+        htp = _field(rf"_S{i}_HTPratio=([^|\n;]+)")
+        parents[41000 + i] = f"{cmt}  N={n} SL={sl}xATR RR={rr} HTP={htp}"
+    return parents, hedges  # hedges empty — FB_v1 has no hedge layer
 
 
 def resolve_live_setfile() -> Path | None:
     """Path of the currently-deployed setfile, per forward_projection.json['setfile'];
-    falls back to the newest dt818_pro_v8_*_hybrid.set. Returns Path or None."""
+    falls back to the newest fb_v1_*.set. Returns Path or None."""
     import os
     name = None
     try:
         name = json.loads(PROJECTION_PATH.read_text()).get("setfile")
     except Exception:
         name = None
-    if name:
+    if name and name.startswith("fb_v1"):
         p = ROOT / "configs" / "sets" / name
         if p.exists():
             return p
-    cands = sorted((ROOT / "configs" / "sets").glob("dt818_pro_v8_*_hybrid.set"),
+    cands = sorted((ROOT / "configs" / "sets").glob("fb_v1_*.set"),
                    key=os.path.getmtime)
     return cands[-1] if cands else None
 
@@ -437,8 +415,11 @@ def main() -> int:
         else:
             _srcmap = STREAM_SOURCE
             print(f"  [!] could not resolve live setfile -- showing static fallback mapping:")
-        for mag in (1111, 2222, 3333, 4444, 5555, 6666,
-                    8111, 8222, 8333, 8444, 8555, 8666):
+        # Iterate the magics the resolved setfile actually defines (FB: 41001-6;
+        # legacy v8 fallback: whatever STREAM_SOURCE holds). Previously hardcoded
+        # the v8 parent+hedge magics (1111-6666/8111-8666), which printed
+        # "m1111 -> ?" once the account switched to FB_v1 (2026-06-08).
+        for mag in sorted(_srcmap):
             name = STREAM_NAMES.get(mag, f"m{mag}")
             print(f"    {name:<8} ({mag}) -> {_srcmap.get(mag, '?')}")
         print("=" * 78)

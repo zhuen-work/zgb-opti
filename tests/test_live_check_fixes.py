@@ -78,31 +78,37 @@ def test_sync_retry_no_prior_balance_accepts_immediately():
     assert tries == 1
 
 
+# FB_v1 setfile format (load_stream_source rewired 2026-06-08): per-stream
+# _S{i}_SwingN/SLATR/RR/HTPratio, magics 41001-6, NO hedge layer.
 SAMPLE_SETFILE = """
-_ORB_S1_Comment=ORB_S1_v8sp30_may30
-_ORB_S1_RangeMinutes=60||60||1||60||60||N
-_ORB_S1_FixedSL_Pts=400||400||1||400||400||N
-_ORB_S1_RR_Ratio=4.0||4.0||1||4.0||4.0||N
-_ORB_S1_HalfTP_Ratio=0.4||0.4||1||0.4||0.4||N
-_ORB_S1_PendingExpireMinutes=240||240||1||240||240||N
-_HEDGE_S1_Magic=8111||8111||1||8111||8111||N
-_HEDGE_S1_Comment=ORB_S1r_v8sp30_may30
-_HEDGE_S1_SLMult=1.0||1.0||1||1.0||1.0||N
-_HEDGE_S1_TPMult=3.0||3.0||0.1||3.0||3.0||N  ; v6: TP = ExtPts x TPMult
+_S1_Comment=FB_S1_N5_H0
+_S1_SwingN=5
+_S1_SLATR=4.0
+_S1_RR=2.0
+_S1_HTPratio=0.0
+_S1_Risk=1.50
+_S6_Comment=FB_S6_N5_H0.4
+_S6_SwingN=5
+_S6_SLATR=5.0
+_S6_RR=4.0
+_S6_HTPratio=0.4
+_S6_Risk=1.50
 """
 
 
 def test_load_stream_source_parses_parent_and_hedge():
     parents, hedges = lc.load_stream_source(SAMPLE_SETFILE)
-    assert 1111 in parents
-    assert "ORB_S1_v8sp30_may30" in parents[1111]
-    assert "R=60" in parents[1111]
-    assert "SL=400" in parents[1111]
-    assert "RR=4.0" in parents[1111]
-    assert "HTP=0.4" in parents[1111]
-    assert 8111 in hedges
-    assert "ORB_S1r_v8sp30_may30" in hedges[8111]
-    assert "TPMult=3.0" in hedges[8111]
-    assert "SLMult=1.0" in hedges[8111]
-    # must NOT echo the stale hardcoded v6 params
-    assert "v6 rank" not in parents[1111]
+    # FB parents are keyed 41001-6 (NOT the old v8 1111-6666).
+    assert 41001 in parents
+    assert "FB_S1_N5_H0" in parents[41001]
+    assert "N=5" in parents[41001]
+    assert "SL=4.0" in parents[41001]
+    assert "RR=2.0" in parents[41001]
+    assert "HTP=0.0" in parents[41001]
+    assert 41006 in parents
+    assert "RR=4.0" in parents[41006]
+    assert "HTP=0.4" in parents[41006]
+    # FB_v1 has NO hedge layer -> hedges map is empty.
+    assert hedges == {}
+    # must NOT carry any stale v8/ORB params.
+    assert "ORB" not in parents[41001]
