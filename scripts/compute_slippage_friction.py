@@ -26,8 +26,11 @@ import MetaTrader5 as mt5
 from zgb_sim.mt5_accounts import init_account
 from zgb_sim.tick_loader import kill_mt5_terminal
 
-PARENT_MAGICS = {1111: "S1", 2222: "S2", 3333: "S3",
-                  4444: "S4", 5555: "S5", 6666: "S6"}
+# FB_v1 parent magics (41001..41006). Updated from the old v8 set (1111..6666)
+# when the live account switched to FB_v1 on 2026-06-08. FB SL exits still carry
+# the "[sl ...]" comment, so the SL-exit detection below is unchanged.
+PARENT_MAGICS = {41001: "S1", 41002: "S2", 41003: "S3",
+                  41004: "S4", 41005: "S5", 41006: "S6"}
 POINT = 0.01
 PT_VALUE = 1.0  # XAUUSD on Vantage: 1 lot × 1 pt = $1
 
@@ -76,8 +79,19 @@ def compute_for_date(target_date: date):
         orig_order = order_by_ticket.get(int(in_d.order))
         if orig_order is None: continue
 
-        orig_entry = float(orig_order.price_open)
+        # Entry fill price (actual).
+        orig_entry = float(in_d.price)
+        # Intended SL level. v8 set SL on the ENTRY order (orig_order.sl > 0).
+        # FB_v1 sets the SL on the POSITION, so the entry order's sl is 0 — in
+        # that case the SL-EXIT stop order's trigger price (price_open) is the
+        # intended SL level. Without this fall-back, sl_dist = entry/POINT blows
+        # up and slippage reads a meaningless ~-99%.
         orig_sl = float(orig_order.sl)
+        if orig_sl <= 0:
+            exit_order = order_by_ticket.get(int(d.order))
+            if exit_order is None or float(exit_order.price_open) <= 0:
+                continue
+            orig_sl = float(exit_order.price_open)
         sl_dist_pts = abs(orig_entry - orig_sl) / POINT
         lots = float(d.volume)
         expected = lots * sl_dist_pts * PT_VALUE
