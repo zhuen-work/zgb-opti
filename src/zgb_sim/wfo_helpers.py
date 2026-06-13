@@ -72,6 +72,16 @@ WINDOWS_JUN06 = [
     ("W4", date(2026, 5,  2), date(2026, 5, 30), date(2026, 5, 30), date(2026, 6,  6)),
 ]
 
+# Jun 13 reopt — 1 week rolled forward from JUN06. Last OOS = Jun 6 -> Jun 13
+# captures the Jun 8-12 trading week = the FIRST FB_v1 live week. For Sat
+# 2026-06-13 reopt (first weekly reopt since FB_v1 went live 2026-06-08).
+WINDOWS_JUN13 = [
+    ("W1", date(2026, 3, 28), date(2026, 4, 25), date(2026, 4, 25), date(2026, 5,  9)),
+    ("W2", date(2026, 4, 11), date(2026, 5,  9), date(2026, 5,  9), date(2026, 5, 23)),
+    ("W3", date(2026, 4, 25), date(2026, 5, 23), date(2026, 5, 23), date(2026, 6,  6)),
+    ("W4", date(2026, 5,  9), date(2026, 6,  6), date(2026, 6,  6), date(2026, 6, 13)),
+]
+
 
 def to_utc(d):
     return datetime(d.year, d.month, d.day, tzinfo=timezone.utc)
