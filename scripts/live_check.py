@@ -411,6 +411,61 @@ def print_sim_vs_live_today(mt5, symbol, start, end, setfile_path, live_by_magic
         print(f"\n  [SIM vs LIVE] skipped: {type(e).__name__}: {e}")
 
 
+def print_exit_composition_and_slippage(mt5, symbol, start, end, broker_offset, parent_magics):
+    """Window exit-type breakdown (TP / SL / flip) + slippage friction for any SL-exit
+    dates, PUBLISHED to the dashboard slippage trend. Baked in so it runs every check.
+
+    Explains the (usually sparse) slippage trend: slippage friction is defined ONLY on
+    hard-SL fills, and FB exits mostly via TP or opposite-breakout flips (blank comment),
+    rarely a hard SL — so most days add no point. Auto-publishes the days that DO have
+    SL exits so the trend stays current without manual compute_slippage_friction runs.
+    Fails OPEN.
+    """
+    try:
+        import io
+        import contextlib
+        ws_b = start + broker_offset
+        we_b = max(end, datetime.now(timezone.utc)) + broker_offset
+        raw = mt5.history_deals_get(ws_b, we_b) or ()
+        outs = [d for d in raw if d.symbol == symbol and d.entry == 1
+                and int(d.magic) in parent_magics]
+        n_tp = sum(1 for d in outs if str(d.comment or "").startswith("[tp"))
+        n_sl = sum(1 for d in outs if str(d.comment or "").startswith("[sl"))
+        n_flip = len(outs) - n_tp - n_sl
+        print("\n" + "=" * 78)
+        print("  EXIT COMPOSITION + SLIPPAGE  (parent streams, daily window)")
+        print("-" * 78)
+        print(f"  Exits: {len(outs)} total  ->  {n_tp} TP  /  {n_sl} SL  /  {n_flip} flip-or-other")
+        print("  (slippage friction is defined ONLY on hard-SL fills; TP/flip exits don't count)")
+        # Per-date slippage for any SL-exit dates -> publish to dashboard.
+        from compute_slippage_friction import compute_for_date
+        from zgb_sim.cf_publish import publish_slippage
+        ndays = (end.date() - start.date()).days
+        dates = [start.date() + timedelta(days=i) for i in range(max(ndays, 0) + 1)]
+        pub = []
+        for d in dates:
+            with contextlib.redirect_stdout(io.StringIO()):
+                r = compute_for_date(d)
+            if r:
+                ok = publish_slippage(date=r["date"], slippage_pct=r["slippage_pct"],
+                                      sl_trades=r["trades"], expected_loss_usd=r["expected"],
+                                      actual_loss_usd=r["actual"],
+                                      notes=f"live_check {r['trades']} SLs")
+                pub.append((r["date"], r["slippage_pct"], r["trades"], ok))
+        if pub:
+            print("  SL-exit days published to dashboard slippage trend:")
+            for dt, slp, n, ok in pub:
+                print(f"    {dt}  slippage {slp:+.2f}%  ({n} SL exits)  "
+                      f"{'published' if ok else 'PUBLISH FAILED'}")
+        else:
+            print("  No hard-SL exits in window -> nothing new for the slippage trend.")
+            print("  (THIS is why the trend is sparse: FB exits via TP / opposite-breakout")
+            print("   flips, not hard stops. The trend only gains points on real SL-hit days.)")
+        print("=" * 78)
+    except Exception as e:
+        print(f"\n  [exit/slippage] skipped: {type(e).__name__}: {e}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default=None,
@@ -625,6 +680,12 @@ def main() -> int:
         # the same window and shows it next to live, both normalized to $10k.
         print_sim_vs_live_today(mt5, args.symbol, start, end, _sf_path, by_magic,
                                 ai.balance, PARENT_MAGICS | HEDGE_MAGICS)
+
+        # ===== EXIT COMPOSITION + SLIPPAGE (mandatory every run) =====
+        # Shows TP/SL/flip mix + auto-publishes slippage for SL-exit days so the
+        # dashboard trend stays fed (no manual compute_slippage_friction runs).
+        print_exit_composition_and_slippage(mt5, args.symbol, start, end,
+                                            broker_offset, PARENT_MAGICS)
 
         hist_parent = hist_hedge = None
         if args.history_days > 0:
