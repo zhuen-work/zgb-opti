@@ -325,6 +325,92 @@ def append_journal(events: list[dict]) -> None:
             f.write(json.dumps(e, default=str) + "\n")
 
 
+def print_sim_vs_live_today(mt5, symbol, start, end, setfile_path, live_by_magic,
+                            current_balance, prod_magics) -> None:
+    """SIM vs LIVE for the daily window, both normalized to a $10k deposit.
+
+    STANDING user requirement (feedback_show_sim_vs_live_today, 2026-06-08): every
+    live_check shows today's sim result next to actual live, per stream. Baked in
+    here (not a manual step) so it can never be skipped.
+
+    Sim = fb_sim_bracket over the window at the DEPLOYED setfile's per-stream Risk
+    (the 9pct book) on bal0=$10k. Live = closed-deal NP x 10000/day_start_balance,
+    where day_start_balance = current_balance - daily_live_np (robust vs the marker;
+    works under --since too). Fails OPEN so it can never break the rest of the check.
+    """
+    try:
+        import re
+        import pandas as pd
+        from zgb_sim.fractal_breakout import sig_fb, fb_sim_bracket
+        if setfile_path is None:
+            print("\n  [SIM vs LIVE] skipped: live setfile unresolved.")
+            return
+        day_np = sum(a.get("net", 0.0) for m, a in live_by_magic.items() if m in prod_magics)
+        day_start = current_balance - day_np
+        if day_start <= 0:
+            print("\n  [SIM vs LIVE] skipped: non-positive day-start balance.")
+            return
+        text = setfile_path.read_text(encoding="utf-8")
+
+        def fld(i, k, cast=float):
+            m = re.search(rf"_S{i}_{k}=([^\n;|]+)", text)
+            return cast(m.group(1).strip()) if m else None
+
+        streams = []
+        for i in range(1, 7):
+            N, sl, rr, htp, risk = (fld(i, "SwingN", int), fld(i, "SLATR"), fld(i, "RR"),
+                                    fld(i, "HTPratio"), fld(i, "Risk"))
+            if None in (N, sl, rr, risk):
+                continue
+            streams.append({"slot": i, "magic": 41000 + i, "N": N, "sl": sl, "rr": rr,
+                            "htp": htp or 0.0, "risk": risk})
+        if not streams:
+            print("\n  [SIM vs LIVE] skipped: could not parse setfile streams.")
+            return
+        warm = start - timedelta(days=30)
+        raw = mt5.copy_rates_range(symbol, mt5.TIMEFRAME_M15, warm, end)
+        if raw is None or len(raw) == 0:
+            print(f"\n  [SIM vs LIVE] skipped: no M15 bars ({mt5.last_error()}).")
+            return
+        b = pd.DataFrame(raw)
+        b["ts"] = pd.to_datetime(b["time"], unit="s", utc=True)
+        b = b.sort_values("ts").reset_index(drop=True)
+        mask = ((b["ts"] >= pd.Timestamp(start)) & (b["ts"] < pd.Timestamp(end))).values
+        if int(mask.sum()) < 5:
+            print("\n  [SIM vs LIVE] skipped: <5 M15 bars in window.")
+            return
+        sub = b[mask].reset_index(drop=True)
+        sigs = {}
+        for s in streams:
+            sigs.setdefault(s["N"], sig_fb(b["high"].values, b["low"].values,
+                                           b["close"].values, s["N"]))
+        scale = 10000.0 / day_start
+        COST = 30
+        print("\n" + "=" * 78)
+        print("  SIM vs LIVE  (daily window, both normalized to $10k deposit)")
+        print(f"  Sim: fb_sim_bracket @ setfile Risk (9pct) on $10k, spread {COST}pt")
+        print(f"  Live: closed NP x {scale:.4f}  (day-start ${day_start:,.0f})   "
+              f"setfile {setfile_path.name}")
+        print("-" * 78)
+        print(f"  {'Stream':<8} {'Sim $10k':>12} {'Live $10k':>12} {'Diff(L-S)':>12}")
+        sim_tot = live_tot = 0.0
+        for s in streams:
+            r = fb_sim_bracket(sub, sigs[s["N"]][mask], s["sl"], s["rr"], s["htp"],
+                               s["risk"], 10000.0, cost_pts=COST)
+            sim_np = float(r["np"])
+            live_np = live_by_magic.get(s["magic"], {}).get("net", 0.0) * scale
+            sim_tot += sim_np
+            live_tot += live_np
+            print(f"  FB_S{s['slot']:<4} {sim_np:>+12.0f} {live_np:>+12.0f} {live_np - sim_np:>+12.0f}")
+        print("-" * 78)
+        print(f"  {'TOTAL':<8} {sim_tot:>+12.0f} {live_tot:>+12.0f} {live_tot - sim_tot:>+12.0f}")
+        print("  (approx at window edges: positions opened before / still open at window-end")
+        print("   differ between sim and live closed-NP.)")
+        print("=" * 78)
+    except Exception as e:
+        print(f"\n  [SIM vs LIVE] skipped: {type(e).__name__}: {e}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default=None,
@@ -533,6 +619,12 @@ def main() -> int:
 
         by_magic, events_to_journal = aggregate(start, end, collect_events=True)
         day_parent, day_hedge = print_summary(by_magic, "Daily window (since last check)")
+
+        # ===== SIM vs LIVE (mandatory every run, feedback_show_sim_vs_live_today) =====
+        # Baked into the flow so it is never skipped. Sims the DEPLOYED setfile over
+        # the same window and shows it next to live, both normalized to $10k.
+        print_sim_vs_live_today(mt5, args.symbol, start, end, _sf_path, by_magic,
+                                ai.balance, PARENT_MAGICS | HEDGE_MAGICS)
 
         hist_parent = hist_hedge = None
         if args.history_days > 0:
