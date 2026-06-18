@@ -466,6 +466,30 @@ def print_exit_composition_and_slippage(mt5, symbol, start, end, broker_offset, 
         print(f"\n  [exit/slippage] skipped: {type(e).__name__}: {e}")
 
 
+def publish_sim_vs_live_divergence(mt5, setfile_path, broker_offset, current_balance, days=14):
+    """Compute + publish the cumulative sim-vs-live divergence (apparent friction)
+    over the trailing window, feeding the dashboard 'Sim vs Live' trend card.
+    >0 = sim optimistic (live captured less than sim projected). Baked in so the
+    card stays fed every run. Fails OPEN."""
+    try:
+        if setfile_path is None:
+            print("\n  [sim-vs-live divergence] skipped: live setfile unresolved.")
+            return
+        from sim_vs_live_divergence import compute
+        from zgb_sim.cf_publish import publish_friction
+        rows, anchor = compute(mt5, setfile_path, days, broker_offset, current_balance)
+        n = sum(1 for r in rows
+                if publish_friction(date=r["date"], sim_np=r["sim_scaled"], live_np=r["live_cum"],
+                                    notes="live_check sim-vs-live divergence"))
+        latest = rows[-1]["friction_pct"] if rows else None
+        msg = f"\n  [sim-vs-live divergence] published {n}/{len(rows)} dates -> dashboard trend"
+        if latest is not None:
+            msg += f"; latest apparent friction {latest:+.0f}% (>0 = sim optimistic)"
+        print(msg)
+    except Exception as e:
+        print(f"\n  [sim-vs-live divergence] skipped: {type(e).__name__}: {e}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default=None,
@@ -686,6 +710,7 @@ def main() -> int:
         # dashboard trend stays fed (no manual compute_slippage_friction runs).
         print_exit_composition_and_slippage(mt5, args.symbol, start, end,
                                             broker_offset, PARENT_MAGICS)
+        publish_sim_vs_live_divergence(mt5, _sf_path, broker_offset, ai.balance)
 
         hist_parent = hist_hedge = None
         if args.history_days > 0:
