@@ -20,15 +20,15 @@ from zgb_sim.fractal_breakout import sig_fb, fb_sim_bracket
 SYM, COST, DEP = "XAUUSD.sc", 30, 10000.0
 HAIRCUT = 0.94
 BOOKS = {
-    "jun06 (deployed)": ROOT / "configs/sets/fb_v1_htp_jun06.set",
-    "jun13 (pure)": ROOT / "configs/sets/fb_v1_htp_jun13.set",
-    "jun13 hybrid": ROOT / "configs/sets/fb_v1_htp_jun13_hybrid.set",
+    "jun13 hybrid (deployed)": ROOT / "configs/sets/fb_v1_htp_jun13_hybrid.set",
+    "jun20 pure": ROOT / "configs/sets/fb_v1_htp_jun20.set",
+    "jun20 hybrid": ROOT / "configs/sets/fb_v1_htp_jun20_hybrid.set",
 }
 WINDOWS = [
-    ("full-2026",  "2026-01-01", "2026-06-13"),
-    ("apr-jun13 (tester window)", "2026-04-01", "2026-06-13"),
-    ("last-4wk",   "2026-05-16", "2026-06-13"),
-    ("live-wk (OOS W4)", "2026-06-06", "2026-06-13"),
+    ("full-2026",  "2026-01-01", "2026-06-20"),
+    ("apr-jun20 (tester window)", "2026-04-01", "2026-06-20"),
+    ("last-4wk",   "2026-05-23", "2026-06-20"),
+    ("live-wk (OOS W4)", "2026-06-13", "2026-06-20"),
 ]
 
 
@@ -46,6 +46,8 @@ def parse_streams(p: Path):
 def run_book(b, sigs, streams, a, z):
     mask = ((b.ts >= pd.Timestamp(a, tz="UTC")) & (b.ts < pd.Timestamp(z, tz="UTC"))).values
     sub = b[mask].reset_index(drop=True)
+    if len(sub) < 20:
+        return None
     curves, deals = [], []
     for (N, SL, RR, HTP, risk) in streams:
         r = fb_sim_bracket(sub, sigs[N][mask], SL, RR, HTP, risk, DEP, cost_pts=COST)
@@ -66,7 +68,7 @@ def run_book(b, sigs, streams, a, z):
 def main():
     mt5.initialize(); mt5.symbol_select(SYM, True)
     raw = mt5.copy_rates_range(SYM, mt5.TIMEFRAME_M15, datetime(2025, 10, 1, tzinfo=timezone.utc),
-                               datetime(2026, 6, 14, tzinfo=timezone.utc))
+                               datetime(2026, 6, 21, tzinfo=timezone.utc))
     mt5.shutdown()
     try: subprocess.run(['taskkill', '/F', '/IM', 'terminal64.exe'], capture_output=True)
     except Exception: pass
@@ -82,6 +84,9 @@ def main():
         print(f"  {'book':<20}{'NP$':>9}{'NP%':>7}{'DD%':>7}{'DD$':>9}{'NDD':>6}{'PF':>6}{'trd':>6}{'NP_hc':>9}")
         for nm, streams in books.items():
             r = run_book(b, sigs, streams, a, z)
+            if r is None:
+                print(f"  {nm:<20}  (insufficient bars in window)")
+                continue
             print(f"  {nm:<20}{r['np']:>+9.0f}{r['np']/DEP*100:>+6.0f}%{r['dd_pct']:>6.1f}%"
                   f"{r['dd_abs']:>9.0f}{r['ndd']:>6.2f}{r['pf']:>6.2f}{r['trades']:>6}"
                   f"{r['np']*HAIRCUT:>+9.0f}")

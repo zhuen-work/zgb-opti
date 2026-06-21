@@ -1,4 +1,4 @@
-"""FB HTP-inclusive WFO (ATR SL + HTP grid) — proper OOS (WINDOWS_JUN13 +
+"""FB HTP-inclusive WFO (ATR SL + HTP grid) — proper OOS (WINDOWS_JUN20 +
 rank_with_p0 plateau). Re-evaluates HTP. Bars from live mt5 (XAUUSD.sc). Top-6
 -> setfile, to be tester-verified on the FIXED (v1.20) EA.
 Run: python scripts/sim_wfo_fb_htp.py
@@ -13,7 +13,7 @@ import numpy as np, pandas as pd, MetaTrader5 as mt5
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from zgb_sim.fractal_breakout import sig_fb, fb_sim_bracket
-from zgb_sim.wfo_helpers import WINDOWS_JUN13, rank_with_p0, to_utc
+from zgb_sim.wfo_helpers import WINDOWS_JUN20, rank_with_p0, to_utc
 
 SYM, COST, DEP = "XAUUSD.sc", 30, 10000.0
 GRID_N   = [5, 8, 10, 12]
@@ -46,15 +46,15 @@ def runcfg(b, sigN, cfg, s, e):
 def main():
     mt5.initialize(); mt5.symbol_select(SYM, True)
     raw = mt5.copy_rates_range(SYM, mt5.TIMEFRAME_M15, datetime(2025, 11, 1, tzinfo=timezone.utc),
-                               datetime(2026, 6, 14, tzinfo=timezone.utc))
+                               datetime(2026, 6, 21, tzinfo=timezone.utc))
     mt5.shutdown()
     try: subprocess.run(['taskkill', '/F', '/IM', 'terminal64.exe'], capture_output=True)
     except Exception: pass
     b = pd.DataFrame(raw); b["ts"] = pd.to_datetime(b["time"], unit="s", utc=True); b = b.sort_values("ts").reset_index(drop=True)
-    print(f"[BOOT] FB HTP WFO {SYM} jun13  bars={len(b)}  grid={len(CFGS)}", flush=True)
+    print(f"[BOOT] FB HTP WFO {SYM} jun20  bars={len(b)}  grid={len(CFGS)}", flush=True)
     sigs = {N: sig_fb(b.high.values, b.low.values, b.close.values, N) for N in GRID_N}
     is_per, oos_per = {}, {}
-    for (label, is_s, is_e, oos_s, oos_e) in WINDOWS_JUN13:
+    for (label, is_s, is_e, oos_s, oos_e) in WINDOWS_JUN20:
         ir, orr = [], []
         for c in CFGS:
             ir.append(runcfg(b, sigs[c.swing_n], c, to_utc(is_s), to_utc(is_e)))
@@ -62,9 +62,9 @@ def main():
         is_per[label] = pd.DataFrame(ir, columns=["net_profit", "drawdown_pct"])
         oos_per[label] = pd.DataFrame(orr, columns=["net_profit", "drawdown_pct"])
         print(f"  {label}: OOS prof {int((oos_per[label]['net_profit']>0).sum())}/{len(CFGS)}", flush=True)
-    ranked = rank_with_p0(CFGS, oos_per, WINDOWS_JUN13, grid_configs=CFGS, is_per_window=is_per)
+    ranked = rank_with_p0(CFGS, oos_per, WINDOWS_JUN20, grid_configs=CFGS, is_per_window=is_per)
 
-    print("\n=== PHASE D: FB HTP WFO jun13 (top 18) ===")
+    print("\n=== PHASE D: FB HTP WFO jun20 (top 18) ===")
     print(f"  {'Rk':>3}{'N':>4}{'SL':>5}{'RR':>5}{'HTP':>5}{'Prof':>5}{'totNP':>8}{'NP/DD':>7}{'Plat$':>7}")
     for rk, row in enumerate(ranked[:18], 1):
         c = row["cfg"]; pl = row.get("plateau_score"); pls = f"{pl:.0f}" if pl is not None else "n/a"
@@ -82,7 +82,7 @@ def main():
     for i, row in enumerate(dist, 1):
         c = row["cfg"]
         print(f"  S{i}: N={c.swing_n} SL={c.sl_atr} RR={c.rr} HTP={c.htp}  prof={row['prof_count']}/4 NP/DD={row['np_dd_ratio']:.1f}")
-    write_setfile(dist, ROOT / "configs" / "sets" / "fb_v1_htp_jun13.set", 1.5)
+    write_setfile(dist, ROOT / "configs" / "sets" / "fb_v1_htp_jun20.set", 1.5)
     return 0
 
 
