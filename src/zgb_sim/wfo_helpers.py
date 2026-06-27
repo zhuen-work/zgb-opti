@@ -92,6 +92,16 @@ WINDOWS_JUN20 = [
     ("W4", date(2026, 5, 16), date(2026, 6, 13), date(2026, 6, 13), date(2026, 6, 20)),
 ]
 
+# Jun 27 reopt — 1 week rolled forward from JUN20. Last OOS = Jun 20 -> Jun 27
+# captures the Jun 22-26 trading week (the post-reversal choppy recovery, first
+# full week on the jun20-hybrid book). For Sat 2026-06-27 reopt.
+WINDOWS_JUN27 = [
+    ("W1", date(2026, 4, 11), date(2026, 5,  9), date(2026, 5,  9), date(2026, 5, 23)),
+    ("W2", date(2026, 4, 25), date(2026, 5, 23), date(2026, 5, 23), date(2026, 6,  6)),
+    ("W3", date(2026, 5,  9), date(2026, 6,  6), date(2026, 6,  6), date(2026, 6, 20)),
+    ("W4", date(2026, 5, 23), date(2026, 6, 20), date(2026, 6, 20), date(2026, 6, 27)),
+]
+
 
 def to_utc(d):
     return datetime(d.year, d.month, d.day, tzinfo=timezone.utc)
