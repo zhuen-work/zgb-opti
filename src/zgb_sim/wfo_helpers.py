@@ -102,6 +102,16 @@ WINDOWS_JUN27 = [
     ("W4", date(2026, 5, 23), date(2026, 6, 20), date(2026, 6, 20), date(2026, 6, 27)),
 ]
 
+# Jul 4 reopt — 1 week rolled forward from JUN27. Last OOS = Jun 27 -> Jul 4
+# captures the Jun 29 - Jul 3 trading week (a quiet, tight-range week — only ~2
+# live trades). For Sat 2026-07-04 reopt. Deployed = jun20-hybrid (jun27 kept).
+WINDOWS_JUL04 = [
+    ("W1", date(2026, 4, 18), date(2026, 5, 16), date(2026, 5, 16), date(2026, 5, 30)),
+    ("W2", date(2026, 5,  2), date(2026, 5, 30), date(2026, 5, 30), date(2026, 6, 13)),
+    ("W3", date(2026, 5, 16), date(2026, 6, 13), date(2026, 6, 13), date(2026, 6, 27)),
+    ("W4", date(2026, 5, 30), date(2026, 6, 27), date(2026, 6, 27), date(2026, 7,  4)),
+]
+
 
 def to_utc(d):
     return datetime(d.year, d.month, d.day, tzinfo=timezone.utc)
