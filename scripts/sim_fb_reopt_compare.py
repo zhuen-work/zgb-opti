@@ -21,14 +21,14 @@ SYM, COST, DEP = "XAUUSD.sc", 30, 10000.0
 HAIRCUT = 0.94
 BOOKS = {
     "jun20 hybrid (deployed)": ROOT / "configs/sets/fb_v1_htp_jun20_hybrid.set",
-    "jul04 pure": ROOT / "configs/sets/fb_v1_htp_jul04.set",
-    "jul04 hybrid": ROOT / "configs/sets/fb_v1_htp_jul04_hybrid.set",
+    "jul04 hybrid (HTP)": ROOT / "configs/sets/fb_v1_htp_jul04_hybrid.set",
+    "jul04 pure (HTP)": ROOT / "configs/sets/fb_v1_htp_jul04.set",
 }
 WINDOWS = [
-    ("full-2026",  "2026-01-01", "2026-07-04"),
+    ("full-2026",  "2026-01-01", "2026-07-08"),
     ("apr-jul04 (tester window)", "2026-04-01", "2026-07-04"),
-    ("last-4wk",   "2026-06-06", "2026-07-04"),
-    ("live-wk (OOS W4)", "2026-06-27", "2026-07-04"),
+    ("last-4wk",   "2026-06-10", "2026-07-08"),
+    ("CRASH-wk (07-06/07 chop)", "2026-07-04", "2026-07-08"),
 ]
 
 
@@ -68,7 +68,7 @@ def run_book(b, sigs, streams, a, z):
 def main():
     mt5.initialize(); mt5.symbol_select(SYM, True)
     raw = mt5.copy_rates_range(SYM, mt5.TIMEFRAME_M15, datetime(2025, 10, 1, tzinfo=timezone.utc),
-                               datetime(2026, 7, 5, tzinfo=timezone.utc))
+                               datetime(2026, 7, 9, tzinfo=timezone.utc))
     mt5.shutdown()
     try: subprocess.run(['taskkill', '/F', '/IM', 'terminal64.exe'], capture_output=True)
     except Exception: pass

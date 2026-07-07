@@ -19,7 +19,11 @@ SYM, COST, DEP = "XAUUSD.sc", 30, 10000.0
 GRID_N   = [5, 8, 10, 12]
 GRID_SL  = [4.0, 5.0, 6.0]
 GRID_RR  = [1.5, 2.0, 3.0, 4.0]
-GRID_HTP = [0.0, 0.3, 0.4, 0.5]
+# HTP>0 REQUIRED (2026-07-07): no-HTP books look great in the bar-sim (wins on
+# TP-wicks) but blow up live in chop (jul04-pure lost -$11k/-26%, 0 TPs in 30
+# trades, live 20x worse than sim). HTP half-off banks partial profit and is the
+# realizability lever. Dropped HTP=0.0 from the grid. See project_fb_v1.
+GRID_HTP = [0.3, 0.4, 0.5]
 
 
 @dataclass(frozen=True)
