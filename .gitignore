@@ -51,3 +51,5 @@ jobs/generated/
 # Obsidian vault config + memory junction (local navigation, not source)
 .obsidian/
 /_memory/
+
+dashboard.html
