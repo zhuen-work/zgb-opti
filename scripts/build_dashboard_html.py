@@ -22,10 +22,14 @@ from pathlib import Path
 from string import Template
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
 OUT = ROOT / "dashboard.html"
 BASE = "https://dt818-console-api.zhuen-work.workers.dev"
 TOKEN = "61052a85f3ed97c6d6029b0ead8a65ab9494a888f6aea347801c6bb00cabc020"
 MYT = timezone(timedelta(hours=8))
+
+
+FB_MAGICS = set(range(41001, 41007))
 
 
 def fetch(path):
@@ -34,6 +38,48 @@ def fetch(path):
         "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) dashboard-snapshot"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read().decode())
+
+
+def query_fb_deals():
+    """Pull ALL FB parent exit deals YTD straight from the live account so every
+    period window (today / WTD / MTD / YTD / 7d / 30d) is REAL — the console's
+    /api/today only returns today+WTD deals and its period_summary is stale
+    (filters the retired v8 magics), so MTD/YTD there are wrong. Returns a list
+    of {ts, magic, profit, side} or None if MT5 is unreachable (fallback to API).
+    side = the POSITION side: closing SELL => was long (buy), closing BUY => short.
+    """
+    try:
+        import MetaTrader5 as mt5
+    except Exception:
+        return None
+    if not mt5.initialize():
+        return None
+    try:
+        start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        end = datetime.now(timezone.utc) + timedelta(days=1)
+        raw = mt5.history_deals_get(start, end)
+    finally:
+        mt5.shutdown()
+        try:
+            from zgb_sim.tick_loader import kill_mt5_terminal
+            kill_mt5_terminal()
+        except Exception:
+            import subprocess
+            subprocess.run(["taskkill", "/F", "/IM", "terminal64.exe"], capture_output=True)
+    if raw is None:
+        return None
+    out = []
+    for dl in raw:
+        if dl.magic not in FB_MAGICS or dl.entry != 1:  # DEAL_ENTRY_OUT == realized
+            continue
+        out.append({
+            "ts": datetime.fromtimestamp(dl.time, tz=timezone.utc).isoformat(),
+            "magic": dl.magic,
+            "profit": dl.profit + dl.commission + dl.swap,
+            "side": "buy" if dl.type == 1 else "sell",   # exit SELL(1) closed a long
+        })
+    out.sort(key=lambda x: x["ts"])
+    return out
 
 
 # ────────────────────────────────────────────────────────────────────────────
@@ -381,16 +427,20 @@ function verdict(np,mean,p10,p90,has){ if(!has)return null;
   if(np>=p90)return{l:"TOP DECILE",c:"vb-good"}; if(np>=mean)return{l:"ABOVE MEAN",c:"vb-good"};
   if(np>=p10)return{l:"IN RANGE",c:"vb-watch"}; return{l:"BELOW p10",c:"vb-bad"}; }
 
-const fbToday=D.today_deals.filter(d=>PARENT.includes(d.magic));
-const fbWtd=D.wtd_deals.filter(d=>PARENT.includes(d.magic));
-const sToday=summarize(fbToday), sWtd=summarize(fbWtd);
+const ALL=D.alldeals, B=D.bounds;
+const since=iso=>ALL.filter(d=>d.ts>=iso);
+const WIN={today:since(B.today),wtd:since(B.wtd),mtd:since(B.mtd),ytd:ALL.slice(),
+           "7d":since(B.last7),"30d":since(B.last30)};
+const sToday=summarize(WIN.today), sWtd=summarize(WIN.wtd),
+      sMtd=D.mt5_ok?summarize(WIN.mtd):null, sYtd=D.mt5_ok?summarize(WIN.ytd):null;
 const bal=D.account?D.account.balance:0;
 const P=D.projection, scl=P?bal/P.baseline_balance:1;
 
 function renderMatrix(sel){
-  const rows=[["today","Today",sToday],["wtd","Week-to-date",sWtd],["mtd","Month-to-date",sWtd],["ytd","Year-to-date",sWtd]];
+  const rows=[["today","Today",sToday],["wtd","Week-to-date",sWtd],["mtd","Month-to-date",sMtd],["ytd","Year-to-date",sYtd]];
   let h='<thead><tr><th>Period</th><th>P&L</th><th>ROI</th><th>Win%</th><th>Trades</th><th>Long · Short</th></tr></thead><tbody>';
   for(const [k,lab,s] of rows){
+    if(!s){ h+=`<tr class="${k==="mtd"?"mtdsep":""}"><td><span style="font-size:14px" class="t1">${lab}</span></td><td class="tm">n/a</td><td class="tm">—</td><td class="tm">—</td><td class="tm">—</td><td class="tm">—</td></tr>`; continue; }
     const has=s.trades>0;
     let v=null;
     if(P&&k==="today")v=verdict(s.np,P.daily_mean_np*scl,P.weekly_p10_np*scl/5,P.weekly_p90_np*scl/5,has);
@@ -467,7 +517,7 @@ function renderReport(deals,winLab){
 }
 function setWindow(w){
   document.querySelectorAll(".winbtn").forEach(b=>b.classList.toggle("sel",b.dataset.w===w));
-  const deals=w==="today"?fbToday:fbWtd;
+  const deals=WIN[w]||WIN.wtd;
   renderMatrix(w==="7d"||w==="30d"?"wtd":w);
   renderHotCold(deals); renderReport(deals,w);
 }
@@ -662,10 +712,34 @@ def main():
     gen_myt = now.strftime("%Y-%m-%d %H:%M MYT")
 
     PARENT = {41001, 41002, 41003, 41004, 41005, 41006}
-    today_deals = [x for x in (d.get("today_deals") or []) if x["magic"] in PARENT]
-    wtd_deals = [x for x in (d.get("wtd_deals") or []) if x["magic"] in PARENT]
-    today_np = sum(x["profit"] for x in today_deals)
-    wtd_np = sum(x["profit"] for x in wtd_deals)
+    # Prefer REAL deals from the live account (all periods correct). Fall back to
+    # the API's today+WTD deals if MT5 is unreachable (MTD/YTD then show "—").
+    all_deals = query_fb_deals()
+    nu = datetime.now(timezone.utc)
+    mon = (nu - timedelta(days=nu.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+    bounds = {
+        "today": nu.replace(hour=0, minute=0, second=0, microsecond=0).isoformat(),
+        "wtd": mon.isoformat(),
+        "mtd": nu.replace(day=1, hour=0, minute=0, second=0, microsecond=0).isoformat(),
+        "ytd": datetime(nu.year, 1, 1, tzinfo=timezone.utc).isoformat(),
+        "last7": (nu - timedelta(days=7)).isoformat(),
+        "last30": (nu - timedelta(days=30)).isoformat(),
+    }
+    mt5_ok = all_deals is not None
+    if not mt5_ok:
+        # Fallback: API deals only cover today + WTD.
+        api_today = [x for x in (d.get("today_deals") or []) if x["magic"] in PARENT]
+        api_wtd = [x for x in (d.get("wtd_deals") or []) if x["magic"] in PARENT]
+        all_deals = [{"ts": x.get("ts") or bounds["wtd"], "magic": x["magic"],
+                      "profit": x["profit"], "side": x.get("side", "")} for x in api_wtd]
+
+    def bucket(since):
+        return [x for x in all_deals if x["ts"] >= since]
+    today_bucket = bucket(bounds["today"])
+    wtd_bucket = bucket(bounds["wtd"])
+    today_np = sum(x["profit"] for x in today_bucket)
+    wtd_np = sum(x["profit"] for x in wtd_bucket)
+    today_deals, wtd_deals = today_bucket, wtd_bucket  # for projection hasData checks
     balance, equity = acc.get("balance", 0), acc.get("equity", 0)
     unreal = acc.get("unrealized", 0)
     day_pct = today_np / (balance - today_np) * 100 if balance > 0 else 0
@@ -845,8 +919,7 @@ def main():
 
     payload = {
         "account": acc, "projection": proj,
-        "today_deals": [{k: x.get(k) for k in ("ts", "magic", "profit", "side")} for x in today_deals],
-        "wtd_deals": [{k: x.get(k) for k in ("ts", "magic", "profit")} for x in wtd_deals],
+        "alldeals": all_deals, "bounds": bounds, "mt5_ok": mt5_ok,
     }
 
     # safe_substitute: the embedded JS uses `${...}` template literals which are
