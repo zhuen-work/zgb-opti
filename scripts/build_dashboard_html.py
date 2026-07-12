@@ -324,12 +324,6 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border-subtle
         <div class="strip">$strip_cells</div>
       </div>
 
-      <!-- SYSTEM STATUS -->
-      <section class="section" style="border-bottom:0;margin-bottom:40px">
-        <div class="sh"><h3>System status</h3><span class="eyebrow-mut">v0.1 · 2026-05-16 · static snapshot $gen_myt</span></div>
-        <div class="cards">$status_cards</div>
-      </section>
-
       <!-- ALERTS -->
       <section class="section" id="alerts">
         <div class="sh"><h3>Alert feed</h3><span class="meta">$alerts_meta</span></div>
@@ -362,7 +356,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border-subtle
       </section>
 
       <!-- CHARTS -->
-      <section class="section">
+      <section class="section last">
         <div class="charts">
           <div style="min-width:0">
             <div class="sh"><h2>Equity · 14 days</h2><span class="meta">$eq_meta</span></div>
@@ -373,12 +367,6 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border-subtle
             <div style="height:220px">$svl_svg</div>
           </div>
         </div>
-      </section>
-
-      <!-- MODULES -->
-      <section class="section last" style="margin-top:8px">
-        <div class="sh"><h3>Modules</h3><span class="meta">Roadmap surfaces beyond the Today view</span></div>
-        <div class="mods">$modules_html</div>
       </section>
 
       <footer>
@@ -487,12 +475,19 @@ function renderReport(deals,winLab){
     <td class="t3">${z||pnp===0?"—":(r.np/pnp*100>=0?"+":"")+Math.round(r.np/pnp*100)+"%"}</td></tr>`;}
   t+="</tbody></table></div>";
   // session split
-  const bands=[["LDN morning","07-09 UTC · breakout cluster",7,9],["LDN reversal","09-12 UTC · whipsaw window",9,12],["NY","12-19 UTC · NY range + post-open",12,19]];
+  // Mutually-exclusive + exhaustive 24h bands (UTC) so every trade is counted
+  // and the split reconciles to the window NP. FB trades round-the-clock, so the
+  // overnight/Asia band matters (the Jul-6 crash fired ~01:37 UTC).
+  const bands=[["Asia / off-session","19-07 UTC · overnight",h=>h<7||h>=19],
+               ["LDN morning","07-09 UTC · breakout cluster",h=>h>=7&&h<9],
+               ["LDN reversal","09-12 UTC · whipsaw window",h=>h>=9&&h<12],
+               ["NY","12-19 UTC · NY range + post-open",h=>h>=12&&h<19]];
   const acc=bands.map(()=>({np:0,n:0}));
   for(const d of deals){ if(!d.ts)continue; const h=new Date(d.ts).getUTCHours();
-    bands.forEach((b,i)=>{if(h>=b[2]&&h<b[3]){acc[i].np+=d.profit;acc[i].n++;}});}
+    for(let i=0;i<bands.length;i++){ if(bands[i][2](h)){acc[i].np+=d.profit;acc[i].n++;break;} } }
   const mx=Math.max(1,...acc.map(a=>Math.abs(a.np)));
-  t+=`<div class="h3" style="font-family:var(--mono);margin:32px 0 12px">Session split</div>`;
+  const ssum=acc.reduce((s,a)=>s+a.np,0);
+  t+=`<div class="sh" style="margin:32px 0 12px"><h3 style="font-family:var(--mono)">Session split (UTC)</h3><span class="meta mono" style="font-size:12px">Σ ${fmt(ssum,1)} · ${deals.length}t</span></div>`;
   bands.forEach((b,i)=>{const a=acc[i],z=a.n===0;
     t+=`<div class="sess"><div class="sess-top"><div><span class="t2">${b[0]}</span>
     <span class="tm" style="font-size:11px;text-transform:uppercase;letter-spacing:0.08em;margin-left:8px">${b[1]}</span></div>
@@ -794,19 +789,7 @@ def main():
         strip_cell("Friction", fr_html),
     ])
 
-    # system status cards (Data card ages via the embedded ts at load — keep static text here)
-    ts_str = (acc.get("ts") or "")[:16].replace("T", " ")
-    cards = "".join([
-        status_card(IC["wifi"], "Console", "Snapshot", f"Static file · regenerate via refresh_dashboard.bat", "warn", "Static"),
-        status_card(IC["user"], "Live account", "Connected", "Zee's Live Account · Aggressive", "live", "Configured"),
-        status_card(IC["db"], "Data", f"As of {ts_str} UTC", "Data embedded at generation time", "warn", "Snapshot"),
-        status_card(IC["shield"], "Alerts",
-                    "All clear" if not [a for a in alerts if not a.get("ack_at")] else f"{len([a for a in alerts if not a.get('ack_at')])} active",
-                    "No active triggers from the ingest worker" if not [a for a in alerts if not a.get("ack_at")] else "Review below",
-                    "live" if not [a for a in alerts if not a.get("ack_at")] else "down",
-                    "Healthy" if not [a for a in alerts if not a.get("ack_at")] else "Active"),
-    ])
-
+    ts_str = (acc.get("ts") or "")[:16].replace("T", " ")   # topbar "as of" label
     open_alerts = [a for a in alerts if not a.get("ack_at")]
     if not open_alerts:
         alerts_meta = "<span class='up mono' style='display:inline-flex;align-items:center;gap:6px'><span class='dot dot-live'></span>All systems clear</span>"
@@ -904,19 +887,6 @@ def main():
     eq_svg, eq_meta = equity_svg(series)
     sv, svl_meta, svl_color = svl_svg(d.get("friction_history") or [])
 
-    mods = [
-        (IC["act"], "Streams", "Per-stream NP, PF, hit rate, equity since rotation", "neutral", "Soon", "View planned scope"),
-        (IC["git"], "WFO history", "Saturday reopt timeline, P0 verdicts, rotation diffs", "neutral", "Soon", "View planned scope"),
-        (IC["beak"], "Calibration", "Sim-vs-live friction history &amp; haircut tuning", "warn", "WIP", "View progress"),
-        (IC["comp"], "Explorer", "Ad-hoc deal slice &amp; setfile sweep workspace", "neutral", "Soon", "View planned scope"),
-        (IC["bell"], "Alerts", "Live trigger feed with history coming next", "live", "Live", "Open alerts"),
-    ]
-    modules_html = "".join(
-        f"<div class='mod'><div class='mod-top'><div class='mod-t'><span class='t3'>{ic}</span>{t}</div>"
-        f"<span class='badge badge-{tone}'><span class='dot dot-{ {'live':'live','warn':'warn','neutral':'stale'}[tone] }'></span>{bd}</span></div>"
-        f"<p>{ds}</p><div class='mod-cta'><span>{cta}</span>{IC['arrow']}</div></div>"
-        for ic, t, ds, tone, bd, cta in mods)
-
     payload = {
         "account": acc, "projection": proj,
         "alldeals": all_deals, "bounds": bounds, "mt5_ok": mt5_ok,
@@ -930,11 +900,10 @@ def main():
         today_np=fmt_usd(today_np, True, exact=True), today_pct=fmt_pct(day_pct),
         today_cls="up" if today_np > 0 else "down" if today_np < 0 else "t2",
         unrl_html=(f"<span class='hero-unr'>{fmt_usd(unreal, True, exact=True)} unrealized</span>" if unreal else ""),
-        strip_cells=strip, status_cards=cards, gen_myt=gen_myt,
+        strip_cells=strip, gen_myt=gen_myt,
         alerts_meta=alerts_meta, alerts_html=alerts_html,
         projection_html=projection_html, proj_meta=proj_meta,
         equity_svg=eq_svg, eq_meta=eq_meta, svl_svg=sv, svl_meta=svl_meta, svl_color=svl_color,
-        modules_html=modules_html,
         data_json=json.dumps(payload).replace("</", "<\\/"),
         ic_dash=IC["dash"], ic_act=IC["act"], ic_git=IC["git"], ic_beak=IC["beak"],
         ic_comp=IC["comp"], ic_bell=IC["bell"],
