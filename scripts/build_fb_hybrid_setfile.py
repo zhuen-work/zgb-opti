@@ -13,10 +13,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SETS = ROOT / "configs" / "sets"
-LATEST = SETS / "fb_v1_htp_jul04.set"   # latest WFO -> S1-S3
-PREV   = SETS / "fb_v1_htp_jun20.set"   # deployed book's fresh source -> S4-S6
-OUT    = SETS / "fb_v1_htp_jul04_hybrid.set"
-OUT6   = SETS / "fb_v1_htp_jul04_hybrid_6pct.set"
+LATEST = SETS / "fb_v1_htp_jul11.set"   # latest WFO -> S1-S3
+PREV   = SETS / "fb_v1_htp_jul04.set"   # deployed book's fresh source -> S4-S6
+# Labeling rule (user, 2026-07-12): ALWAYS emit explicit _9pct + _6pct suffixes;
+# never a bare hybrid filename.
+OUT    = SETS / "fb_v1_htp_jul11_hybrid_9pct.set"
+OUT6   = SETS / "fb_v1_htp_jul11_hybrid_6pct.set"
 
 HEADER = ["_CapitalProtectionAmount=0.0", "_LotMode=1", "LotStep=0.01", "_MaxSpreadPts=100",
           "_SignalTF=15", "_ATRPeriod=14", "_SwingScan=500", "_HTPfrac=0.5"]

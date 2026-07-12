@@ -140,10 +140,27 @@ def main() -> int:
         # Init the SIM account so load_bars can pull/refresh the M15 cache.
         # (Do NOT init live here — that strands the sim cache; see
         # feedback_init_account_live_breaks_sim. Balance is passed via --balance.)
-        from zgb_sim.mt5_accounts import init_account
-        init_account("sim")
-        b = load_bars(SYMBOL, TF, datetime.fromisoformat(args.warmup_start).replace(tzinfo=timezone.utc),
-                      datetime.fromisoformat(args.end).replace(tzinfo=timezone.utc)).copy()
+        # FALLBACK (2026-07-12): if the terminal has lost the sim login, pull
+        # XAUUSD.sc directly from whatever account comes up (the live terminal)
+        # WITHOUT touching the sim parquet cache. The FB book trades .sc, so
+        # .sc bars are an acceptable (arguably better) source for the sim.
+        ws = datetime.fromisoformat(args.warmup_start).replace(tzinfo=timezone.utc)
+        we = datetime.fromisoformat(args.end).replace(tzinfo=timezone.utc)
+        try:
+            from zgb_sim.mt5_accounts import init_account
+            init_account("sim")
+            b = load_bars(SYMBOL, TF, ws, we).copy()
+        except RuntimeError as e:
+            print(f"  [warn] sim account unavailable ({e}); falling back to "
+                  f"direct XAUUSD.sc pull from the default (live) terminal.")
+            import MetaTrader5 as mt5
+            if not mt5.initialize():
+                raise RuntimeError(f"MT5 init failed: {mt5.last_error()}")
+            mt5.symbol_select("XAUUSD.sc", True)
+            raw = mt5.copy_rates_range("XAUUSD.sc", mt5.TIMEFRAME_M15, ws, we)
+            mt5.shutdown()
+            b = pd.DataFrame(raw)
+            b["ts"] = pd.to_datetime(b["time"], unit="s", utc=True)
         b["ts"] = pd.to_datetime(b["ts"], utc=True)
         b = b.sort_values("ts").reset_index(drop=True)
         kill_mt5_terminal()

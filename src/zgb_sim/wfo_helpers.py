@@ -112,6 +112,17 @@ WINDOWS_JUL04 = [
     ("W4", date(2026, 5, 30), date(2026, 6, 27), date(2026, 6, 27), date(2026, 7,  4)),
 ]
 
+# Jul 11 reopt — 1 week rolled from JUL04. Last OOS = Jul 4 -> Jul 11 captures
+# the crash-chop (07-06/07) + recovery (07-08/09) week. W3 OOS widened to 2wk
+# (jun20->jul4) to keep 4 windows without overlap drift. Deployed = jul04-hybrid
+# (HTP), reloaded live ~07-08 after the jul04-pure disaster.
+WINDOWS_JUL11 = [
+    ("W1", date(2026, 4, 25), date(2026, 5, 23), date(2026, 5, 23), date(2026, 6,  6)),
+    ("W2", date(2026, 5,  9), date(2026, 6,  6), date(2026, 6,  6), date(2026, 6, 20)),
+    ("W3", date(2026, 5, 23), date(2026, 6, 20), date(2026, 6, 20), date(2026, 7,  4)),
+    ("W4", date(2026, 6,  6), date(2026, 7,  4), date(2026, 7,  4), date(2026, 7, 11)),
+]
+
 
 def to_utc(d):
     return datetime(d.year, d.month, d.day, tzinfo=timezone.utc)
