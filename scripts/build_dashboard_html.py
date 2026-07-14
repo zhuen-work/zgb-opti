@@ -330,6 +330,12 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--border-subtle
         $alerts_html
       </section>
 
+      <!-- NEWS RADAR -->
+      <section class="section" id="news">
+        <div class="sh"><h3>News radar · XAUUSD movers (USD)</h3><span class="meta">$news_meta</span></div>
+        $news_html
+      </section>
+
       <!-- PERFORMANCE OVERVIEW -->
       <section class="section">
         <div class="sh"><h2>Performance overview</h2>
@@ -810,6 +816,41 @@ def main():
                       f"<div style='margin-top:6px;white-space:pre-wrap;word-break:break-word'>{a['message']}</div></li>")
         alerts_html = f"<ul class='alertlist'>{items}</ul>"
 
+    # news radar (ForexFactory feed via fb_news_advisor; degrade gracefully offline)
+    try:
+        from fb_news_advisor import get_radar
+        nowu = datetime.now(timezone.utc)
+        radar = get_radar(hours_back=3, hours_ahead=72, now=nowu)
+        today_evs = [e for e in radar if e["ts_utc"].date() == nowu.date()]
+        if today_evs:
+            news_meta = (f"<span class='mono' style='color:var(--accent)'>HIGH-IMPACT DAY · "
+                         f"{len(today_evs)} events today</span>")
+        else:
+            news_meta = "<span class='mono t3'>next 72h · no USD movers today</span>"
+        if radar:
+            rows = ""
+            for e in radar[:10]:
+                past = e["mins"] < 0
+                imp = e["impact"][:1].upper()
+                badge = ("<span class='badge badge-down'>HIGH</span>" if imp == "H"
+                         else "<span class='badge badge-warn'>MED</span>")
+                fc = f"f={e['forecast'] or '—'} · p={e['previous'] or '—'}"
+                rows += (f"<li style='{'opacity:.45;' if past else ''}display:flex;flex-wrap:wrap;"
+                         f"align-items:baseline;gap:4px 14px;padding:7px 0;"
+                         f"border-bottom:1px solid var(--border-subtle)'>"
+                         f"<span class='mono t3' style='font-size:13px;min-width:150px'>"
+                         f"{e['ts_utc']:%a %m-%d %H:%M} UTC · {e['ts_utc'].astimezone(MYT):%H:%M} MYT</span>"
+                         f"{badge}<span class='t1' style='font-size:14px'>{e['title']}</span>"
+                         f"<span class='mono t3' style='font-size:12px'>{fc}</span>"
+                         f"<span class='mono {'t3' if past else 'acc'}' style='font-size:12px;"
+                         f"margin-left:auto'>{e['when']}</span></li>")
+            news_html = f"<ul style='list-style:none;margin:0;padding:0'>{rows}</ul>"
+        else:
+            news_html = "<p class='mono t3' style='font-size:14px'>— no gold-relevant USD events in the next 72h</p>"
+    except Exception as ex:
+        news_meta = "<span class='mono t3'>feed unavailable</span>"
+        news_html = f"<p class='mono t3' style='font-size:13px'>— ForexFactory feed failed at generation ({ex})</p>"
+
     # projection section
     if proj:
         scl = balance / proj["baseline_balance"] if proj["baseline_balance"] else 1
@@ -902,6 +943,7 @@ def main():
         unrl_html=(f"<span class='hero-unr'>{fmt_usd(unreal, True, exact=True)} unrealized</span>" if unreal else ""),
         strip_cells=strip, gen_myt=gen_myt,
         alerts_meta=alerts_meta, alerts_html=alerts_html,
+        news_meta=news_meta, news_html=news_html,
         projection_html=projection_html, proj_meta=proj_meta,
         equity_svg=eq_svg, eq_meta=eq_meta, svl_svg=sv, svl_meta=svl_meta, svl_color=svl_color,
         data_json=json.dumps(payload).replace("</", "<\\/"),
