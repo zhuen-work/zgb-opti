@@ -79,6 +79,7 @@ def main():
     sigs = {N: sig_fb(b.high.values, b.low.values, b.close.values, N) for N in needed}
     print(f"[BOOT] reopt compare  bars={len(b)}  books={list(books)}\n")
 
+    results = {}
     for wnm, a, z in WINDOWS:
         print(f"===== {wnm}  ({a} -> {z}) @ 9% (1.5%/stream) =====")
         print(f"  {'book':<20}{'NP$':>9}{'NP%':>7}{'DD%':>7}{'DD$':>9}{'NDD':>6}{'PF':>6}{'trd':>6}{'NP_hc':>9}")
@@ -87,10 +88,38 @@ def main():
             if r is None:
                 print(f"  {nm:<20}  (insufficient bars in window)")
                 continue
+            results[(wnm, nm)] = r
             print(f"  {nm:<20}{r['np']:>+9.0f}{r['np']/DEP*100:>+6.0f}%{r['dd_pct']:>6.1f}%"
                   f"{r['dd_abs']:>9.0f}{r['ndd']:>6.2f}{r['pf']:>6.2f}{r['trades']:>6}"
                   f"{r['np']*HAIRCUT:>+9.0f}")
         print()
+
+    # ---- ROTATION GATE (policy 2026-07-19, from the WFO gap audit) ----
+    # The gap audit (scripts/audit_wfo_gap.py) showed the ACTUAL weekly-rotation
+    # sequence lost -4.5% wfOOS while HOLDING any deployed book made +17..+30%:
+    # week-scale rank mean-reverts, so calendar rotation churns value away.
+    # New default = HOLD. Rotate ONLY if ALL THREE gates pass:
+    #   G1 the live weekly red trigger was breached (regime/book genuinely off), and
+    #   G2 the candidate beats the DEPLOYED book on the HELD-OUT week — a week
+    #      EXCLUDED from the candidate's WFO selection windows (roll the WFO's
+    #      last OOS window back one week so the final week stays untouched), and
+    #   G3 the candidate wins the MT5 tester (existing standard).
+    gate_w = [w for w in WINDOWS if "GATE" in w[0].upper() or "live-wk" in w[0]]
+    if gate_w:
+        wnm = gate_w[0][0]
+        dep = next((nm for nm in books if "deploy" in nm), list(books)[0])
+        print(f"===== ROTATION GATE (held-out week = '{wnm}'; deployed = '{dep}') =====")
+        print("  Default = HOLD (audit 2026-07-19: calendar rotation churned -21..-35pp vs holding).")
+        rd = results.get((wnm, dep))
+        for nm in books:
+            if nm == dep: continue
+            rc = results.get((wnm, nm))
+            if rd is None or rc is None: continue
+            beats = rc["np"] > rd["np"]
+            print(f"  G2 {nm:<20} held-out NP {rc['np']:>+8.0f} vs deployed {rd['np']:>+8.0f}"
+                  f"  -> {'PASS' if beats else 'FAIL (HOLD)'}")
+        print("  G1 (weekly red trigger breached?) + G3 (tester win) checked manually in the workflow.")
+        print("  ROTATE only on G1 AND G2 AND G3; else KEEP the deployed book.")
     return 0
 
 

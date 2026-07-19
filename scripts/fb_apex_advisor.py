@@ -44,7 +44,7 @@ PLAN = COMMON / "fb_risk_plan.csv"
 
 
 def live_state():
-    """Balance + 7d FB NP from the live account. None if MT5 unreachable."""
+    """Balance + 7d FB NP + D1 trend-efficiency. None if MT5 unreachable."""
     try:
         import MetaTrader5 as mt5
     except Exception:
@@ -55,6 +55,8 @@ def live_state():
         ai = mt5.account_info()
         now = datetime.now(timezone.utc)
         deals = mt5.history_deals_get(now - timedelta(days=7), now + timedelta(days=1))
+        mt5.symbol_select("XAUUSD.sc", True)
+        d1 = mt5.copy_rates_from_pos("XAUUSD.sc", mt5.TIMEFRAME_D1, 1, 21)
     finally:
         mt5.shutdown()
         subprocess.run(["taskkill", "/F", "/IM", "terminal64.exe"], capture_output=True)
@@ -62,7 +64,12 @@ def live_state():
         return None
     np7 = sum(d.profit + d.commission + d.swap for d in (deals or [])
               if d.magic in FB_MAGICS and d.entry == 1)
-    return dict(balance=float(ai.balance), np7=np7)
+    eff = None
+    if d1 is not None and len(d1) >= 21:
+        c = [x["close"] for x in d1]
+        chop = sum(abs(c[i + 1] - c[i]) for i in range(len(c) - 1))
+        eff = abs(c[-1] - c[0]) / chop if chop > 0 else 0.0
+    return dict(balance=float(ai.balance), np7=np7, trend_eff=eff)
 
 
 def projection_bands(balance):
@@ -80,6 +87,8 @@ def main():
     ap.add_argument("--mult", type=float, default=None, help="explicit base multiplier (overrides profile)")
     ap.add_argument("--no-guard", action="store_true")
     ap.add_argument("--news-damp", action="store_true", help="0.75x on high-impact days (research: default OFF)")
+    ap.add_argument("--regime-heat", action="store_true",
+                    help="0.67x when 20d trend-efficiency < 0.30 (chop; FB edge is trend-regime — WFO gap audit 2026-07-19)")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     now = datetime.now(timezone.utc)
@@ -90,11 +99,18 @@ def main():
           f"({base*9:.0f}% book heat, {base*1.5:.2f}%/stream)")
 
     # live state + expectation guard
-    guard = 1.0
+    guard = 1.0; regime_mult = 1.0
     st = live_state()
     if st is None:
         print("  [warn] MT5 unreachable -> guard skipped, using base mult")
     else:
+        if st.get("trend_eff") is not None:
+            eff = st["trend_eff"]
+            regime = "TREND" if eff >= 0.30 else "CHOP"
+            print(f"  regime: {regime} (20d trend-efficiency {eff:.2f}; FB edge lives in trend)")
+            if a.regime_heat and eff < 0.30:
+                regime_mult = 0.67
+                print("  regime-heat ON -> 0.67x (chop)")
         bands = projection_bands(st["balance"])
         print(f"  live: balance ${st['balance']:,.0f}  7d FB NP ${st['np7']:+,.0f}"
               f"   bands(mean {bands['mean']:+,.0f} / p10 {bands['p10']:+,.0f}"
@@ -127,7 +143,7 @@ def main():
     except Exception as ex:
         print(f"  [warn] news feed unavailable ({ex})")
 
-    final = round(base * guard * news_mult, 2)
+    final = round(base * guard * news_mult * regime_mult, 2)
     body = f"mult={final}\nexpires={now:%Y-%m-%d}\n"
     print(f"\n  PLAN: mult={final}  (expires end of {now:%Y-%m-%d} UTC — EA reverts to 1.0x if not refreshed)")
     if a.dry:
