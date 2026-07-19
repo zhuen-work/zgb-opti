@@ -27,7 +27,10 @@ sys.path.insert(0, str(ROOT / "src"))
 from zgb_sim.tick_loader import load_bars, kill_mt5_terminal
 from zgb_sim.tsmom import simulate_tsmom
 
-SYMBOL = "XAUUSD"
+# .sc = the traded symbol (2026-07-19: pulled direct from the live terminal —
+# the sim-account login is gone from the terminal and the plain-XAUUSD cache is
+# stale; validating on the traded symbol is more correct anyway).
+SYMBOL = "XAUUSD.sc"
 RANK_RISK = 2.0          # neutral risk for ranking (order is ~risk-invariant)
 DEP = 10_000.0
 
@@ -37,17 +40,20 @@ SLOW_N = [18, 21, 24, 27, 30]
 SL_GRID = [2.0, 2.5, 3.0, 3.5, 4.0]
 
 # Walk-forward windows: (IS_start, OOS_start, OOS_end). Same as the research WFO.
+# W6 added 2026-07-19: covers the Jun-Jul chop era that broke the M15 books —
+# the stability test for the GoldBook picks.
 WIN = [
     (date(2025, 1, 1), date(2025, 8, 1),  date(2025, 10, 1)),
     (date(2025, 3, 1), date(2025, 10, 1), date(2025, 12, 1)),
     (date(2025, 5, 1), date(2025, 12, 1), date(2026, 2, 1)),
     (date(2025, 7, 1), date(2026, 2, 1),  date(2026, 4, 1)),
     (date(2025, 9, 1), date(2026, 4, 1),  date(2026, 6, 6)),
+    (date(2025, 11, 1), date(2026, 6, 6), date(2026, 7, 18)),
 ]
 
 # H4 history needed: a little before the earliest IS start for warmup.
 HIST_START = datetime(2024, 11, 1, tzinfo=timezone.utc)
-HIST_END = datetime(2026, 6, 6, tzinfo=timezone.utc)
+HIST_END = datetime(2026, 7, 18, tzinfo=timezone.utc)
 
 
 def _sub(b, s, e):
@@ -84,8 +90,8 @@ def score_config(B, N, sl):
 
 
 def rank_family(rows, label):
-    """Robust pick: require prof>=3 and total_np>0; rank by ndd (NP/DD$). Relax if empty."""
-    elig = [r for r in rows if r["prof"] >= 3 and r["total_np"] > 0 and r["slope"] > -0.5]
+    """Robust pick: require prof>=4 (of 6) and total_np>0; rank by ndd. Relax if empty."""
+    elig = [r for r in rows if r["prof"] >= 4 and r["total_np"] > 0 and r["slope"] > -0.5]
     pool = elig if elig else rows
     pool = sorted(pool, key=lambda r: (-r["prof"], -r["ndd"]))
     print(f"\n  [{label}] eligible={len(elig)}/{len(rows)} (prof>=3, np>0, slope>-0.5). Top 5:")
@@ -98,7 +104,14 @@ def rank_family(rows, label):
 
 def main():
     print(f"[BOOT] TSMOM-H4 ranking WFO  fastN={FAST_N} slowN={SLOW_N} sl={SL_GRID}", flush=True)
-    B = load_bars(SYMBOL, "H4", HIST_START, HIST_END).copy()
+    import MetaTrader5 as mt5
+    if not mt5.initialize():
+        raise RuntimeError(f"MT5 init failed: {mt5.last_error()}")
+    mt5.symbol_select(SYMBOL, True)
+    raw = mt5.copy_rates_range(SYMBOL, mt5.TIMEFRAME_H4, HIST_START, HIST_END)
+    mt5.shutdown()
+    B = pd.DataFrame(raw)
+    B["ts"] = pd.to_datetime(B["time"], unit="s", utc=True)
     kill_mt5_terminal()
     B["ts"] = pd.to_datetime(B["ts"], utc=True)
     B = B.sort_values("ts").reset_index(drop=True)
