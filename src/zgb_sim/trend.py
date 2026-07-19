@@ -76,6 +76,48 @@ def simulate_trend(bars, signal, sl_atr, risk_pct=2.0, bal0=10_000.0,
                 equity_ts=np.array(eq_ts), equity=np.array(eq_val))
 
 
+def simulate_trend_open(bars, signal, sl_atr, risk_pct=2.0, bal0=10_000.0,
+                        atr_period=14, cost_pts=30.0):
+    """EA-REALITY variant of simulate_trend: the signal fires at bar i's CLOSE
+    but the ENTRY fills at bar i+1's OPEN — which is what an EA actually gets
+    (incl. W1 weekend gaps and H4 boundary gaps). The close-entry engine
+    overstates gold TSMOM NP by ~30-50% (GoldBook pre-live audit 2026-07-19:
+    W1 leg +26% close-entry vs +9% open-entry vs +7.5% realistic tester).
+    USE THIS for any go-live validation; keep simulate_trend for ranking only
+    (ordering is similar, levels are not)."""
+    c = bars["close"].values; h = bars["high"].values; l = bars["low"].values
+    o = bars["open"].values; ts = bars["ts"].values
+    a = atr(h, l, c, atr_period)
+    cost_px = cost_pts * 0.01
+    bal = bal0; d = 0; entry = sl = lots = 0.0
+    pend = 0; pend_sl = 0.0
+    deals = []; eq_ts = []; eq_val = []
+    for i in range(max(atr_period + 1, 1), len(c)):
+        if pend != 0:                                     # fill at THIS bar's open
+            if d != 0:
+                pnl = d * (o[i] - entry) * lots * PVAL - cost_px * lots * PVAL
+                bal += pnl; deals.append((ts[i], pnl))
+            entry = o[i]; sl = entry - pend * pend_sl
+            lots = risk_pct / 100.0 * bal / (pend_sl * PVAL)
+            d = pend; pend = 0
+        if d != 0 and ((d == 1 and l[i] <= sl) or (d == -1 and h[i] >= sl)):
+            pnl = d * (sl - entry) * lots * PVAL - cost_px * lots * PVAL
+            bal += pnl; deals.append((ts[i], pnl)); d = 0
+        tgt = int(signal[i]) if not np.isnan(signal[i]) else 0
+        if tgt != 0 and tgt != d and not np.isnan(a[i]) and a[i] > 0:
+            pend = tgt; pend_sl = sl_atr * a[i]
+        eq_ts.append(ts[i])
+        eq_val.append(bal + (d * (c[i] - entry) * lots * PVAL if d != 0 else 0.0))
+    if d != 0:
+        pnl = d * (c[-1] - entry) * lots * PVAL
+        bal += pnl; deals.append((ts[-1], pnl))
+    npv = bal - bal0
+    g = sum(p for _, p in deals if p > 0); ls = -sum(p for _, p in deals if p < 0)
+    return dict(np=npv, pf=(g / ls if ls > 0 else float("inf")), n=len(deals),
+                deals=deals, final=bal,
+                equity_ts=np.array(eq_ts), equity=np.array(eq_val))
+
+
 # ---------- signal library (return +1/-1/0 array aligned to bar i close) ----------
 def sig_tsmom(close, N):
     """Time-series momentum: sign(close[i] - close[i-N])."""
