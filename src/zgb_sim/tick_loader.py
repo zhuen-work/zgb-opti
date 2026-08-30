@@ -101,7 +101,10 @@ def _pull_bars(symbol: str, tf: str, start: datetime, end: datetime) -> pd.DataF
         "M30": mt5.TIMEFRAME_M30,
         "H1": mt5.TIMEFRAME_H1,
         "H4": mt5.TIMEFRAME_H4,
+        "D1": mt5.TIMEFRAME_D1,
+        "W1": mt5.TIMEFRAME_W1,
     }
+    mt5.symbol_select(symbol, True)   # must be in Market Watch before history pulls (FX etc.)
     # Prime via copy_rates_from_pos — MT5 needs to page in bars before range queries
     # work reliably, especially for the most recent days. 20000 bars handles M1 up to
     # ~2 weeks back. Without this, copy_rates_range can silently return 0 bars.
@@ -218,6 +221,8 @@ def load_ticks(symbol: str, start: datetime, end: datetime,
                     continue
                 print(f"  Pulling ticks {symbol} {y}-{m:02d}...")
                 df = _pull_ticks_month(symbol, y, m)
+                from .holdout_guard import enforce_frame as _ef
+                _ef(df, source=f"load_ticks:pre-persist({symbol},{y}-{m:02d})")  # gauntlet P1-3
                 df.to_parquet(p, index=False)
                 parts.append(df)
         finally:
@@ -237,7 +242,8 @@ def load_ticks(symbol: str, start: datetime, end: datetime,
     point = SYMBOL_POINT.get(symbol)
     if eff_spread > 0 and point is not None:
         ticks = _apply_spread_override(ticks, eff_spread, point)
-    return ticks
+    from .holdout_guard import enforce_frame
+    return enforce_frame(ticks, source=f"load_ticks({symbol})")
 
 
 def load_bars(symbol: str, tf: str, start: datetime, end: datetime) -> pd.DataFrame:
@@ -254,8 +260,16 @@ def load_bars(symbol: str, tf: str, start: datetime, end: datetime) -> pd.DataFr
         df = pd.read_parquet(p)
         have_start = df["ts"].min()
         have_end = df["ts"].max()
-        if have_start <= start_utc and have_end >= end_utc:
-            return df[(df["ts"] >= start_utc) & (df["ts"] <= end_utc)].reset_index(drop=True)
+        # Coverage-aware: markets close before the requested end (weekend/holiday),
+        # so the last available bar legitimately sits < end_utc. Don't re-pull (which
+        # needs a live MT5 connection that can drop mid-WFO) when the cache already
+        # covers everything realistically available. Matches the tick-cache fix.
+        eff_end = min(end_utc, datetime.now(timezone.utc) - timedelta(days=1))
+        if have_start <= start_utc and have_end >= eff_end:
+            from .holdout_guard import enforce_frame
+            return enforce_frame(
+                df[(df["ts"] >= start_utc) & (df["ts"] <= end_utc)].reset_index(drop=True),
+                source=f"load_bars({symbol},{tf})")
 
     # Pull full range with small buffer on either side (Donchian lookback)
     import MetaTrader5 as mt5
@@ -269,8 +283,22 @@ def load_bars(symbol: str, tf: str, start: datetime, end: datetime) -> pd.DataFr
         mt5.shutdown()
         kill_mt5_terminal()  # user rule: never leave MT5 running
 
+    # MERGE with existing cache rather than overwrite — a narrow re-pull must not
+    # shrink a wider cache (that cascades into misses for every other window and
+    # kills multi-window WFOs when MT5 then can't reconnect). Cache only grows.
+    if p.exists():
+        try:
+            old = pd.read_parquet(p)
+            df = (pd.concat([old, df], ignore_index=True)
+                  .drop_duplicates(subset="ts").sort_values("ts").reset_index(drop=True))
+        except Exception:
+            pass
+    from .holdout_guard import enforce_frame
+    enforce_frame(df, source=f"load_bars:pre-persist({symbol},{tf})")  # gauntlet P1-3: guard BEFORE caching
     df.to_parquet(p, index=False)
-    return df[(df["ts"] >= start_utc) & (df["ts"] <= end_utc)].reset_index(drop=True)
+    return enforce_frame(
+        df[(df["ts"] >= start_utc) & (df["ts"] <= end_utc)].reset_index(drop=True),
+        source=f"load_bars({symbol},{tf})")
 
 
 def symbol_meta(symbol: str) -> dict:

@@ -1,0 +1,18 @@
+{
+  "policy": "forward_lock",
+  "holdout_start": "2026-09-01T00:00:00Z",
+  "holdout_end": null,
+  "lock_timestamp": "2026-08-30T00:00:00+08:00",
+  "locked_by": "fresh-research clean-room project (owner-approved 2026-08-30)",
+  "reason": "All 2026 historical data is selection-contaminated to some degree (weekly WFO reopts Feb-May, gap audit Jun-Jul, CFX screen Jan-Apr). The only holdout with zero contamination is future data. No strategy discovery, parameter selection, WFO-window design, ranking design, or profitability-driven debugging may read data timestamped >= holdout_start without an explicit --release-validation flag.",
+  "secondary_least_touched": {
+    "range": ["2026-08-01", "2026-08-14"],
+    "status": "pulled and sha256-fingerprinted 2026-08-16, no recorded experiment evaluated it; usable as weak pre-lock check only, never claimed untouched"
+  },
+  "pre_lock_data_state": {
+    "fingerprint_source": "cfx_sim/data/validation_stats.json",
+    "ticks_XAUUSD_202608_sha256": "a5bb7b9ca5d6a021d78a6ff583a01135d75501a2c7b0f960a93e73afecc32ae7",
+    "bars_XAUUSD_M1_sha256": "35fb9cd01e4106e6a26a425ce0f19a677adfefb6800086af5a8b87b97b22df72"
+  },
+  "enforcement": "loader-level guard to be added in fresh code (Phase 0.2); violations are P0"
+}
