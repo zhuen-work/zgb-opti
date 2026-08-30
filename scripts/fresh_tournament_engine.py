@@ -147,8 +147,9 @@ def simulate(bars: pd.DataFrame, target: np.ndarray, stop_atr: float,
                 if hour[i] == 1 and minute[i] == 0:
                     continue                  # session gate: no entry 01:00 minute
                 pos = tgt; e_px = o[i]; e_i = i
-                stop = (e_px - stop_atr * atr[i]) if (stop_atr and pos == 1) else \
-                       (e_px + stop_atr * atr[i]) if stop_atr else np.nan
+                # gauntlet fix: ATR ref = bar i-1 (entry bar must not widen its own stop)
+                a_ref = atr[i - 1]
+                stop = (e_px - stop_atr * a_ref) if (stop_atr and pos == 1 and not np.isnan(a_ref)) else ((e_px + stop_atr * a_ref) if (stop_atr and not np.isnan(a_ref)) else np.nan)
     return trades
 
 

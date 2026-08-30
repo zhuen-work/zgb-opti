@@ -1,9 +1,15 @@
-"""Tournament analysis — calibration, rankings, stability, execution stress.
+"""Tournament analysis v2 — gauntlet-remediated.
 
-Consumes steps_*.csv from the harness. DEV = steps < 2025-07-01 (method
-comparison); CONFIRM = steps >= 2025-07-01 (frozen evaluation, reported
-separately, never used to pick the winner). Emits the required CSVs under
-output/fresh_research/ and prints the transparent component tables.
+v2: OOS-horizon-STRATIFIED rankings (no cross-horizon MAE comparison);
+naive-persistence (VN) deltas as the null to beat; balanced directional
+accuracy vs the correct 0.5 null; de-correlated 7-component composite
+(rank_rho & exec-stress duplicates removed; family-dispersion reported as a
+column); seeded 3-step block bootstrap; frozen-confirm discipline — CONFIRM
+metrics are computed ONLY for the mechanically frozen set (top-3 of the 3m
+stratum by DEV composite + benchmarks) and written to a separate file; all
+other cells' CONFIRM stats are not emitted. Execution stress uses the harsher
+all-exit model. PF-bucket calibration counts UNIQUE (family,step,config)
+events. Deterministic (seeded); staged writes.
 
 Run: python scripts/fresh_tournament_analyze.py
 """
@@ -18,177 +24,216 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 TOUR = ROOT / "output" / "fresh_research" / "tournament"
 OUT = ROOT / "output" / "fresh_research"
-DEV_END = "2025-07-01"
-SLIPS = [17, 38, 74, 117]
+DEV_END = "2025-07-01"                      # pre-registered (spec §2)
 PF_CAP = 5.0
+SLIPS = [17, 38, 74, 117]
+COMPLEXITY = {"V0": 1, "VN": 1, "V1": 3, "V2": 3, "V5": 4, "V3": 5, "V4": 6}
+RULE_ADD = {"R1": 0, "R2": 1, "R4": 1, "R5": 1, "-": 0}
+SEED = 20260830
 
-COMPLEXITY = {"V0": 1, "V1": 3, "V2": 3, "V5": 4, "V3": 5, "V4": 6}
-RULE_ADD = {"-": 0, "R1": 0, "R2": 1, "R3": 1, "R4": 1, "R5": 1}
 
-
-def cell_key(df):
+def cellcol(df):
     return df.method + "|" + df.horizon + "|" + df.rule + "|" + df.objective
 
 
-def agg_metrics(g: pd.DataFrame) -> pd.Series:
+def metrics(g: pd.DataFrame) -> pd.Series:
     v = g.dropna(subset=["real_expectancy"])
-    pf_p = v.pred_pf.clip(upper=PF_CAP)
-    pf_r = v.real_pf.clip(upper=PF_CAP)
-    posp = v[v.pred_expectancy > 0]
+    pf_p = v.pred_pf.clip(upper=PF_CAP); pf_r = v.real_pf.clip(upper=PF_CAP)
+    pos = v[v.pred_expectancy > 0]; neg = v[v.pred_expectancy <= 0]
+    hit_p = (pos.real_expectancy > 0).mean() if len(pos) else np.nan
+    hit_n = (neg.real_expectancy <= 0).mean() if len(neg) else np.nan
     dd_ok = v[(v.pred_dd > 0) & (v.real_dd > 0)]
     return pd.Series({
         "steps": len(g), "evaluated": len(v),
-        "no_sel_rate": float((g.sel_config == "NO_SELECTION").mean()),
+        "skip_rate": float((~g.sel_config.str.startswith(("NO_", "WINDOW")) == False).mean())
+        if len(g) else 0.0,
         "exp_mae": float((v.pred_expectancy - v.real_expectancy).abs().mean()),
-        "exp_bias": float((v.pred_expectancy - v.real_expectancy).mean()),
+        "exp_nmae": float((v.pred_expectancy - v.real_expectancy).abs().mean()
+                          / max(v.real_expectancy.abs().mean(), 1e-9)),
         "pf_mae": float((pf_p - pf_r).abs().mean()),
-        "pf_bias": float((pf_p - pf_r).mean()),
         "tpm_mape": float(((v.pred_tpm - v.real_tpm).abs() /
                            v.pred_tpm.clip(lower=0.5)).mean()),
         "wr_mae": float((v.pred_wr - v.real_wr).abs().mean()),
-        "dd_log_err": float(np.abs(np.log(dd_ok.real_dd / dd_ok.pred_dd)).mean())
-                      if len(dd_ok) else np.nan,
-        "dir_hit": float((posp.real_expectancy > 0).mean()) if len(posp) else np.nan,
-        "n_pos_pred": int(len(posp)),
+        "dd_log_err": float(np.abs(np.log(dd_ok.real_dd.clip(lower=1) /
+                                          dd_ok.pred_dd.clip(lower=1))).mean())
+        if len(dd_ok) else np.nan,
+        "balanced_dir": float(np.nanmean([hit_p, hit_n])),
+        "n_pos_pred": int(len(pos)),
         "rank_rho": float(v.rank_rho.mean()),
-        "regret_mean": float(v.regret.mean()),
         "real_exp_mean": float(v.real_expectancy.mean()),
-        "stop_share": float(v.oos_stop_share.mean()),
+        "real_total_sum": float(v.real_total.sum()),
     })
 
 
-def rank_table(cells: pd.DataFrame, extra: dict | None = None) -> pd.DataFrame:
-    comp_cols = {"exp_mae": 1, "pf_mae": 1, "tpm_mape": 1, "wr_mae": 1,
-                 "dd_log_err": 1, "dir_hit": -1, "rank_rho": -1}
+def per_cell(df: pd.DataFrame) -> pd.DataFrame:
+    return df.groupby(["cell", "method", "horizon", "rule", "objective", "oos_h"],
+                      as_index=False).apply(metrics, include_groups=False)
+
+
+def composite(cells: pd.DataFrame) -> pd.DataFrame:
+    comp = {"exp_mae": 1, "pf_mae": 1, "tpm_mape": 1, "wr_mae": 1,
+            "dd_log_err": 1, "balanced_dir": -1}
     t = cells.copy()
-    ranks = {}
-    for c, sgn in comp_cols.items():
-        ranks[f"rk_{c}"] = t[c].rank(ascending=(sgn > 0))
-    t = t.assign(**ranks)
-    t["complexity"] = [COMPLEXITY[m] + RULE_ADD[r]
-                       for m, r in zip(t.method, t.rule)]
+    t["complexity"] = [COMPLEXITY[m] + RULE_ADD[r] for m, r in zip(t.method, t.rule)]
+    for c, sgn in comp.items():
+        t[f"rk_{c}"] = t[c].rank(ascending=(sgn > 0))
     t["rk_complexity"] = t.complexity.rank()
-    if extra:
-        for name, series in extra.items():
-            t[name] = series
-            t[f"rk_{name}"] = t[name].rank()
-    rk_cols = [c for c in t.columns if c.startswith("rk_")]
-    t["composite"] = t[rk_cols].mean(axis=1)
+    rk = [c for c in t.columns if c.startswith("rk_")]
+    t["composite"] = t[rk].mean(axis=1)
     return t.sort_values("composite")
 
 
+def block_boot(dev: pd.DataFrame, cells: list, metric_fn, B=1000, block=3):
+    """Seeded circular block bootstrap over step-dates; returns per-cell arrays."""
+    rng = np.random.default_rng(SEED)
+    dates = sorted(dev.step.unique())
+    n = len(dates)
+    out = {c: [] for c in cells}
+    grp = {(c): dev[dev.cell == c] for c in cells}
+    for _ in range(B):
+        picks = []
+        while len(picks) < n:
+            s = rng.integers(0, n)
+            picks += [dates[(s + k) % n] for k in range(block)]
+        picks = picks[:n]
+        for c in cells:
+            g = grp[c][grp[c].step.isin(set(picks))]
+            out[c].append(metric_fn(g))
+    return {c: np.array(v) for c, v in out.items()}
+
+
 def main() -> None:
-    df = pd.read_csv(TOUR / "steps_main.csv")
-    df["cell"] = cell_key(df)
+    df = pd.read_csv(TOUR / "steps_main2.csv")
+    df["cell"] = cellcol(df)
+    df["oos_h"] = df.horizon.str.split("/").str[1]
     dev = df[df.step < DEV_END]
     conf = df[df.step >= DEV_END]
 
-    # required raw views
-    pred_cols = ["cell", "method", "horizon", "rule", "objective", "family",
-                 "step", "sel_config", "pred_expectancy", "pred_pf", "pred_tpm",
-                 "pred_wr", "pred_dd", "n_train"]
-    real_cols = ["cell", "family", "step", "sel_config", "real_expectancy",
-                 "real_pf", "real_tpm", "real_wr", "real_dd", "n_oos",
-                 "real_total", "oos_stop_share"]
-    df[pred_cols].to_csv(OUT / "methodology_predictions.csv", index=False)
-    df[real_cols].to_csv(OUT / "methodology_realized.csv", index=False)
+    cells = per_cell(dev)
+    tables = []
+    for h, sub in cells.groupby("oos_h"):
+        t = composite(sub)
+        t["stratum"] = h
+        # naive deltas vs the matched-horizon VN persistence cell
+        vn_cell = f"VN|12m/{h}|R1|PERS"
+        if (sub.cell == vn_cell).any():
+            vn = sub[sub.cell == vn_cell].iloc[0]
+            for m in ["exp_mae", "wr_mae", "tpm_mape", "dd_log_err"]:
+                t[f"vs_naive_{m}"] = t[m] - float(vn[m])
+            t["vs_naive_balanced_dir"] = t["balanced_dir"] - float(vn["balanced_dir"])
+        tables.append(t)
+    tbl = pd.concat(tables)
 
-    # per-cell aggregates (across families), DEV and CONFIRM
-    cells_dev = dev.groupby(["cell", "method", "horizon", "rule", "objective"],
-                            as_index=False).apply(agg_metrics, include_groups=False)
-    cells_conf = conf.groupby(["cell", "method", "horizon", "rule", "objective"],
-                              as_index=False).apply(agg_metrics, include_groups=False)
+    # family generalization: dispersion of per-family exp_mae rank
+    fam_rows = []
+    for (cell, fam), g in dev.groupby(["cell", "family"]):
+        m = metrics(g)
+        fam_rows.append(dict(cell=cell, family=fam, exp_mae=m["exp_mae"],
+                             balanced_dir=m["balanced_dir"]))
+    fam = pd.DataFrame(fam_rows)
+    fam["rk"] = fam.groupby("family").exp_mae.rank()
+    disp = fam.groupby("cell").rk.std().rename("family_rank_std")
+    tbl = tbl.join(disp, on="cell")
 
-    # execution stress: adjusted realized expectancy = real - slip*stop_share
-    stress_rows = []
+    # ---- frozen-confirm discipline ----
+    frozen = list(tbl[(tbl.stratum == "3m")].nsmallest(3, "composite").cell)
+    bench = ["V0|fixed/3m|R1|S1", "VN|12m/3m|R1|PERS", "VN|fixed/3m|R1|PERS",
+             "V3|18m/3m|R1|CV"]           # V3 pre-registered directional candidate
+    frozen_set = list(dict.fromkeys(frozen + bench))
+    conf_cells = per_cell(conf[conf.cell.isin(frozen_set)])
+    conf_cells.insert(0, "frozen_reason",
+                      ["DEV_top3" if c in frozen else "benchmark/pre-registered"
+                       for c in conf_cells.cell])
+
+    # ---- block bootstrap: key deltas (3m stratum) ----
+    def bal(g):
+        v = g.dropna(subset=["real_expectancy"])
+        pos = v[v.pred_expectancy > 0]; neg = v[v.pred_expectancy <= 0]
+        return np.nanmean([(pos.real_expectancy > 0).mean() if len(pos) else np.nan,
+                           (neg.real_expectancy <= 0).mean() if len(neg) else np.nan])
+
+    def emae(g):
+        v = g.dropna(subset=["real_expectancy"])
+        return (v.pred_expectancy - v.real_expectancy).abs().mean()
+
+    key = list(dict.fromkeys(frozen + ["V3|18m/3m|R1|CV", "VN|12m/3m|R1|PERS",
+                                       "V0|fixed/3m|R1|S1"]))
+    key = [c for c in key if (dev.cell == c).any()]
+    bb_e = block_boot(dev, key, emae)
+    bb_b = block_boot(dev, key, bal)
+    boots = {}
+    w = frozen[0] if frozen else key[0]
+    for label, other in [("winner_vs_naive_exp_mae", "VN|12m/3m|R1|PERS"),
+                         ("winner_vs_V0_exp_mae", "V0|fixed/3m|R1|S1")]:
+        if other in bb_e:
+            d = bb_e[w] - bb_e[other]
+            boots[label] = {"mean": round(float(np.nanmean(d)), 1),
+                            "ci90": [round(float(np.nanquantile(d, q)), 1)
+                                     for q in (0.05, 0.95)],
+                            "p_worse_than_null": round(float((d >= 0).mean()), 3)}
+    if "V3|18m/3m|R1|CV" in bb_b and "VN|12m/3m|R1|PERS" in bb_b:
+        d = bb_b["V3|18m/3m|R1|CV"] - bb_b["VN|12m/3m|R1|PERS"]
+        boots["V3_vs_naive_balanced_dir"] = {
+            "mean": round(float(np.nanmean(d)), 3),
+            "ci90": [round(float(np.nanquantile(d, q)), 3) for q in (0.05, 0.95)],
+            "p_V3_not_better": round(float((d <= 0).mean()), 3)}
+
+    # ---- calibration with unique-event accounting ----
+    cal = []
+    v = dev.dropna(subset=["real_expectancy"]).copy()
+    v["b"] = pd.cut(v.pred_pf.clip(upper=PF_CAP), [0, 1.0, 1.2, 1.4, np.inf],
+                    labels=["<1.0", "1.0-1.2", "1.2-1.4", ">1.4"])
+    for b, g in v.groupby("b", observed=True):
+        uniq = g.drop_duplicates(["family", "step", "sel_config"])
+        cal.append(dict(period="DEV", bucket=str(b), rows=len(g),
+                        unique_events=len(uniq),
+                        share_real_pf_gt1_unique=round(float((uniq.real_pf > 1).mean()), 3),
+                        med_real_exp_unique=round(float(uniq.real_expectancy.median()), 1)))
+    pd.DataFrame(cal).to_csv(OUT / "methodology_calibration.csv", index=False)
+
+    # ---- execution stress: harsher all-exit model ----
+    st_rows = []
     for s in SLIPS:
         d2 = dev.dropna(subset=["real_expectancy"]).copy()
-        d2["real_adj"] = d2.real_expectancy - s * d2.oos_stop_share
-        g = d2.groupby("cell").agg(
-            adj_exp_mae=("real_adj", lambda x: np.nan),  # placeholder replaced below
-        )
-        by = d2.groupby("cell")
-        for cell, gg in by:
-            flips = float(((gg.real_expectancy > 0) & (gg.real_adj <= 0)).mean())
-            stress_rows.append(dict(cell=cell, slip_pts=s,
-                                    exp_mae_adj=float((gg.pred_expectancy - gg.real_adj).abs().mean()),
-                                    mean_real_adj=float(gg.real_adj.mean()),
-                                    pos_to_neg_fliprate=flips))
-    stress = pd.DataFrame(stress_rows)
-    stress.to_csv(OUT / "methodology_execution_stress.csv", index=False)
-    # method re-ranking under stress (uses exp_mae_adj at p75)
-    s75 = stress[stress.slip_pts == 38].set_index("cell")["exp_mae_adj"]
+        d2["adj"] = d2.real_expectancy - s          # ALL trades slip (worst case)
+        for cell, g in d2.groupby("cell"):
+            st_rows.append(dict(cell=cell, slip_pts=s, model="all_exits",
+                                mean_real_adj=float(g.adj.mean()),
+                                pos_to_neg_fliprate=float(((g.real_expectancy > 0) &
+                                                           (g.adj <= 0)).mean())))
+    pd.DataFrame(st_rows).to_csv(OUT / "methodology_execution_stress.csv", index=False)
 
-    # rank stability view
+    # views + outputs (staged)
+    df.to_csv(OUT / "methodology_predictions.csv", index=False,
+              columns=["cell", "family", "step", "sel_config", "pred_expectancy",
+                       "pred_pf", "pred_tpm", "pred_wr", "pred_dd", "n_train"])
+    df.to_csv(OUT / "methodology_realized.csv", index=False,
+              columns=["cell", "family", "step", "sel_config", "real_expectancy",
+                       "real_pf", "real_tpm", "real_wr", "real_dd", "n_oos",
+                       "real_total"])
     dev.groupby(["cell", "family"], as_index=False)["rank_rho"].mean() \
         .to_csv(OUT / "methodology_rank_stability.csv", index=False)
-
-    # calibration buckets (DEV+CONFIRM separately)
-    cal_rows = []
-    for tag, dd_ in [("DEV", dev), ("CONFIRM", conf)]:
-        v = dd_.dropna(subset=["real_expectancy"]).copy()
-        v["pf_bucket"] = pd.cut(v.pred_pf.clip(upper=PF_CAP),
-                                [0, 1.0, 1.2, 1.4, np.inf],
-                                labels=["<1.0", "1.0-1.2", "1.2-1.4", ">1.4"])
-        for (cell, b), g in v.groupby(["cell", "pf_bucket"], observed=True):
-            cal_rows.append(dict(period=tag, cell=cell, pred_pf_bucket=str(b),
-                                 n=len(g),
-                                 realized_pf_median=float(g.real_pf.clip(upper=PF_CAP).median()),
-                                 realized_exp_median=float(g.real_expectancy.median()),
-                                 share_realized_pf_gt1=float((g.real_pf > 1).mean())))
-    pd.DataFrame(cal_rows).to_csv(OUT / "methodology_calibration.csv", index=False)
-
-    # main tournament table (DEV ranking + CONFIRM columns joined)
-    tbl = rank_table(cells_dev, extra={"exec_stress_mae": cells_dev.cell.map(s75)})
-    conf_small = cells_conf.set_index("cell")[["exp_mae", "pf_mae", "dir_hit",
-                                               "rank_rho", "real_exp_mean"]]
-    conf_small.columns = ["CONF_" + c for c in conf_small.columns]
-    tbl = tbl.join(conf_small, on="cell")
     tbl.to_csv(OUT / "wfo_tournament.csv", index=False)
-
-    # weight sensitivity: drop-one-component + 200 random-weight draws
-    rk_cols = [c for c in tbl.columns if c.startswith("rk_")]
-    base_top3 = set(tbl.nsmallest(3, "composite").cell)
-    sens = {"drop_one_top3_overlap": [], "random_w_top1_share": None}
-    for c in rk_cols:
-        alt = tbl[rk_cols].drop(columns=c).mean(axis=1)
-        top3 = set(tbl.assign(alt=alt).nsmallest(3, "alt").cell)
-        sens["drop_one_top3_overlap"].append(
-            {"dropped": c, "overlap": len(top3 & base_top3)})
-    rng = np.random.default_rng(7)
-    top1 = []
-    for _ in range(200):
-        w = rng.dirichlet(np.ones(len(rk_cols)))
-        alt = (tbl[rk_cols] * w).sum(axis=1)
-        top1.append(tbl.assign(alt=alt).nsmallest(1, "alt").cell.iloc[0])
-    sens["random_w_top1_share"] = pd.Series(top1).value_counts(normalize=True) \
-        .head(5).round(3).to_dict()
-
-    # multiple-testing bootstrap: DEV winner margin vs best-of-N null
-    # resample DEV steps with replacement; how often does the observed winner
-    # stay top-3 (stability) and how big is best-of-N luck on exp_mae?
-    piv = dev.dropna(subset=["real_expectancy"]).copy()
-    piv["err"] = (piv.pred_expectancy - piv.real_expectancy).abs()
-    mat = piv.pivot_table(index="step", columns="cell", values="err", aggfunc="mean")
-    boot_winner = []
-    for _ in range(500):
-        smp = mat.sample(len(mat), replace=True, random_state=None)
-        boot_winner.append(smp.mean().idxmin())
-    winner_stab = pd.Series(boot_winner).value_counts(normalize=True).head(5)
+    conf_cells.to_csv(OUT / "methodology_confirm_frozen.csv", index=False)
 
     summary = {
-        "n_method_cells": int(tbl.shape[0]),
-        "dev_steps_range": [str(dev.step.min()), str(dev.step.max())],
-        "confirm_steps_range": [str(conf.step.min()), str(conf.step.max())],
-        "dev_top10": tbl.head(10)[["cell", "composite", "exp_mae", "pf_mae",
-                                   "dir_hit", "rank_rho", "CONF_exp_mae",
-                                   "CONF_dir_hit"]].to_dict("records"),
-        "baseline_V0": tbl[tbl.method == "V0"][["cell", "composite", "exp_mae",
-                                                "dir_hit", "CONF_exp_mae"]].to_dict("records"),
-        "weight_sensitivity": sens,
-        "bootstrap_exp_mae_winner_share": winner_stab.round(3).to_dict(),
+        "n_cells": int(tbl.shape[0]), "dev_end": DEV_END, "seed": SEED,
+        "frozen_for_confirm": frozen_set,
+        "dev_top5_3m": tbl[tbl.stratum == "3m"].head(5)[
+            ["cell", "composite", "exp_mae", "exp_nmae", "balanced_dir",
+             "vs_naive_exp_mae", "vs_naive_balanced_dir", "family_rank_std",
+             "real_exp_mean"]].round(3).to_dict("records"),
+        "dev_top5_1m": tbl[tbl.stratum == "1m"].head(5)[
+            ["cell", "composite", "exp_mae", "balanced_dir",
+             "vs_naive_exp_mae"]].round(3).to_dict("records"),
+        "benchmarks_3m": tbl[tbl.cell.isin(bench)][
+            ["cell", "composite", "exp_mae", "exp_nmae", "balanced_dir",
+             "real_exp_mean"]].round(3).to_dict("records"),
+        "block_bootstrap": boots,
+        "confirm_frozen": conf_cells.round(3).to_dict("records"),
     }
-    (TOUR / "analysis_summary.json").write_text(json.dumps(summary, indent=1, default=str))
+    (TOUR / "analysis_summary2.json").write_text(json.dumps(summary, indent=1,
+                                                            default=str))
     print(json.dumps(summary, indent=1, default=str))
 
 

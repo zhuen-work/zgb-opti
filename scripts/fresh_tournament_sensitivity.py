@@ -40,13 +40,13 @@ def cell_metrics(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def main() -> None:
-    main_m = cell_metrics(pd.read_csv(TOUR / "steps_main.csv"))
+    main_m = cell_metrics(pd.read_csv(TOUR / "steps_main2.csv"))
     base_rank = main_m.set_index("cell").exp_mae.rank()
     base_top10 = set(main_m.nsmallest(10, "exp_mae").cell)
     base_dir_top5 = set(main_m.nlargest(5, "balanced_dir").cell)
 
     rows = []
-    for tag in ["off7", "off14", "start2", "start3"]:
+    for tag in ["off7b", "off14b", "start2b", "start3b"]:
         p = TOUR / f"steps_{tag}.csv"
         if not p.exists():
             rows.append(dict(variant=tag, status="MISSING"))
