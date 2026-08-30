@@ -58,11 +58,15 @@ balanced-direction +0.163 (CI90 [0.078, 0.247], p<0.001).
 7. **Execution stress cannot reorder calibration rankings** on this panel —
    and the panel itself limits the test (4/6 families never stop out); the
    all-trades worst-case stress is published (`methodology_execution_stress.csv`).
-8. **Robustness**: v1 battery showed DEV rank Spearman 0.885–0.976 across
-   ±7/±14-day anchor shifts and three start dates; v2 battery re-run for the
-   record (`methodology_window_sensitivity.csv`). Family generalization is
-   imperfect for every cell (family_rank_std 6.5–14.9) — no method wins
-   every archetype; conclusions are panel-level.
+8. **Robustness (v2 battery, `methodology_window_sensitivity.csv`)**:
+   cell-level exp_mae rankings are ALIGNMENT-SENSITIVE — Spearman vs main
+   0.663 (+7d anchor) / 0.744 (+14d) / 0.911 / 0.779 (start-date shifts), and
+   the leading cell's rank bounces 2→13. This independently confirms the
+   statistical critic: the #1 cell is noise; only the cluster's shared traits
+   are stable. The V3 sign-gate is the robust survivor: balanced_dir
+   0.601–0.702 across all five alignments, always top-tier, never near 0.5.
+   Family generalization is imperfect for every cell (family_rank_std
+   6.5–14.9) — no method wins every archetype; conclusions are panel-level.
 
 ## 3. THE DECISION — new research source of truth
 

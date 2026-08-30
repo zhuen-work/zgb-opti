@@ -61,8 +61,11 @@ Conclusions in WFO_METHOD_TOURNAMENT.md are v2-only.
 - **Churn-hurts does NOT replicate** at monthly cadence on these archetypes
   (changed-pick steps realized better, p=0.026) — the legacy rotation-churn
   result is regime/architecture-specific, not universal.
-- Alignment/start-date stability (v1 battery): DEV rank Spearman 0.885–0.976
-  across ±7/±14-day anchors and 3 start dates; v2 battery re-run for the record.
+- Alignment/start-date battery (v2, post-fix): V3 balanced_dir 0.601–0.702
+  across all five alignments (robust); cell-level exp_mae rank Spearman vs
+  main only 0.663–0.911 — cell identity confirmed alignment-sensitive, so the
+  adopted protocol deliberately uses cluster traits + the gate, never a
+  crowned cell.
 
 ## Residual P2 register (open, documented)
 
