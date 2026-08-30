@@ -1,0 +1,18 @@
+{
+ "selected_params": {
+  "zLen": 96,
+  "zThr": 2.5,
+  "holdBars": 32,
+  "stopATR": 4.0
+ },
+ "gate_median_fold": 445.9,
+ "folds": [
+  178.0,
+  39.3,
+  445.9,
+  1729.9,
+  1554.0
+ ],
+ "n_trades_18m": 152,
+ "GATE": "PASS"
+}

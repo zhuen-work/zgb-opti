@@ -1,0 +1,60 @@
+{
+ "n_trades": 375,
+ "expectancy_pts": 231.0,
+ "pf": 1.407,
+ "win_rate": 0.52,
+ "total_pts": 86618.0,
+ "max_dd_pts": 17729.0,
+ "blocks_3m_n": 14,
+ "blocks_3m_positive": 9,
+ "block_signs": [
+  -1,
+  -1,
+  -1,
+  1,
+  1,
+  -1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  -1
+ ],
+ "yearly": {
+  "2023": {
+   "sum": -3672.1,
+   "n": 99,
+   "mean": -37.1
+  },
+  "2024": {
+   "sum": 7601.6,
+   "n": 123,
+   "mean": 61.8
+  },
+  "2025": {
+   "sum": 56772.2,
+   "n": 117,
+   "mean": 485.2
+  },
+  "2026": {
+   "sum": 25916.2,
+   "n": 36,
+   "mean": 719.9
+  }
+ },
+ "concentration": {
+  "top1_share_of_wins": 0.037,
+  "top5_share_of_wins": 0.142,
+  "top10_share_of_wins": 0.238
+ },
+ "exit_mix": {
+  "TIME": 0.685,
+  "STOP": 0.251,
+  "FRIDAY": 0.064
+ },
+ "median_bars_held": 32.0,
+ "trades_per_month": 9.1
+}

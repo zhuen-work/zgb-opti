@@ -1,0 +1,23 @@
+{
+ "window": [
+  "2026-02-02",
+  "2026-06-06"
+ ],
+ "py_trades": 27,
+ "mt_trades": 27,
+ "matched": 27,
+ "unmatched_python": [],
+ "extra_mt5": 0,
+ "entry_px_diff_pts": {
+  "p50": 30.0,
+  "max": 35.0
+ },
+ "exit_px_diff_pts": {
+  "p50": 7.0,
+  "max": 95.7
+ },
+ "exit_reason_match": 1.0,
+ "exit_time_match": 1.0,
+ "price_tol_flags": 1,
+ "reason_mismatches": []
+}

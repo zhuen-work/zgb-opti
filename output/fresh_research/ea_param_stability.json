@@ -1,0 +1,29 @@
+{
+ "UEP_v1": {
+  "grid": 81,
+  "evaluable": 81,
+  "grid_positive_share": 1.0,
+  "grid_exp_p25": 88.7,
+  "grid_exp_median": 136.2,
+  "selected_vs_grid_max": 327.5,
+  "plateau_over_max": 0.73
+ },
+ "DLR_v1": {
+  "grid": 54,
+  "evaluable": 54,
+  "grid_positive_share": 0.926,
+  "grid_exp_p25": 15.1,
+  "grid_exp_median": 37.3,
+  "selected_vs_grid_max": 137.4,
+  "plateau_over_max": 0.71
+ },
+ "PDC_v1": {
+  "grid": 18,
+  "evaluable": 18,
+  "grid_positive_share": 1.0,
+  "grid_exp_p25": 130.8,
+  "grid_exp_median": 153.2,
+  "selected_vs_grid_max": 236.5,
+  "plateau_over_max": 0.87
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "daily_corr": {
+  "UEP_v1": {
+   "UEP_v1": 1.0,
+   "DLR_v1": -0.221,
+   "PDC_v1": 0.617
+  },
+  "DLR_v1": {
+   "UEP_v1": -0.221,
+   "DLR_v1": 1.0,
+   "PDC_v1": 0.015
+  },
+  "PDC_v1": {
+   "UEP_v1": 0.617,
+   "DLR_v1": 0.015,
+   "PDC_v1": 1.0
+  }
+ },
+ "weekly_corr": {
+  "UEP_v1": {
+   "UEP_v1": 1.0,
+   "DLR_v1": -0.24,
+   "PDC_v1": 0.65
+  },
+  "DLR_v1": {
+   "UEP_v1": -0.24,
+   "DLR_v1": 1.0,
+   "PDC_v1": -0.061
+  },
+  "PDC_v1": {
+   "UEP_v1": 0.65,
+   "DLR_v1": -0.061,
+   "PDC_v1": 1.0
+  }
+ },
+ "open_time_overlap_shareA": {
+  "DLR_v1&UEP_v1": 0.028,
+  "DLR_v1&PDC_v1": 0.06,
+  "PDC_v1&UEP_v1": 0.567
+ },
+ "note": "all three long-only on one instrument; correlation expected material"
+}

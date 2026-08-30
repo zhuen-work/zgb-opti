@@ -1,0 +1,18 @@
+{
+ "selected_params": {
+  "kATR": 3.0,
+  "usePDL": false,
+  "holdBars": 8,
+  "stopATR": 4.0
+ },
+ "gate_median_fold": 385.9,
+ "folds": [
+  292.8,
+  626.2,
+  134.3,
+  385.9,
+  545.9
+ ],
+ "n_trades_18m": 83,
+ "GATE": "PASS"
+}

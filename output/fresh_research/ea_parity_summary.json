@@ -1,0 +1,56 @@
+{
+ "UEP_v1": {
+  "py_trades": 25,
+  "mt_trades": 25,
+  "matched": 25,
+  "extra_mt5": 0,
+  "entry_px_diff_pts": {
+   "p50": 31.0,
+   "max": 34.0
+  },
+  "exit_px_diff_pts": {
+   "p50": 7.0,
+   "max": 91.9
+  },
+  "exit_reason_match": 1.0,
+  "exit_time_match": 1.0,
+  "price_tol_flags": 1,
+  "unmatched_python_n": 0
+ },
+ "DLR_v1": {
+  "py_trades": 20,
+  "mt_trades": 20,
+  "matched": 20,
+  "extra_mt5": 0,
+  "entry_px_diff_pts": {
+   "p50": 31.0,
+   "max": 37.0
+  },
+  "exit_px_diff_pts": {
+   "p50": 7.0,
+   "max": 109.4
+  },
+  "exit_reason_match": 1.0,
+  "exit_time_match": 1.0,
+  "price_tol_flags": 1,
+  "unmatched_python_n": 0
+ },
+ "PDC_v1": {
+  "py_trades": 27,
+  "mt_trades": 27,
+  "matched": 27,
+  "extra_mt5": 0,
+  "entry_px_diff_pts": {
+   "p50": 30.0,
+   "max": 35.0
+  },
+  "exit_px_diff_pts": {
+   "p50": 7.0,
+   "max": 95.7
+  },
+  "exit_reason_match": 1.0,
+  "exit_time_match": 1.0,
+  "price_tol_flags": 1,
+  "unmatched_python_n": 0
+ }
+}
