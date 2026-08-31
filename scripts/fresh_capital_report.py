@@ -129,6 +129,10 @@ def full_metrics(t: pd.DataFrame, capital: float, m2m: pd.Series | None) -> dict
     roi = (end_eq / capital - 1) * 100
     years = months / 12
     out = dict(
+        period_start=str(pd.to_datetime(t.entry_ts).iloc[0].date()),
+        period_end=str(bal.index[-1].date()),
+        total_days=int((bal.index[-1] - pd.to_datetime(t.entry_ts).iloc[0]).days),
+        total_months=round(months, 1),
         starting_capital=capital, ending_equity=round(end_eq, 2),
         net_profit_usd=round(end_eq - capital, 2), roi_pct=round(roi, 2),
         cagr_pct=round(((end_eq / capital) ** (1 / years) - 1) * 100, 2)

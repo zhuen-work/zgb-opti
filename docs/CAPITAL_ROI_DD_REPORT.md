@@ -1,7 +1,8 @@
 # CAPITAL_ROI_DD_REPORT — frozen UEP_v1 on USD 10,000 (2026-08-31)
 
-**Everything below is HISTORICAL / SIMULATED** (frozen trade record 2023-01 →
-2026-06-05, 368 trades, Track-A costs). Per the RFG tournament, return
+**Everything below is HISTORICAL / SIMULATED** (frozen trade record: first
+entry 2023-01-04 → last exit 2026-06-04 = **1,247 days ≈ 41.0 months**,
+368 trades, Track-A costs). CAGR figures annualize over that span. Per the RFG tournament, return
 magnitude is NOT a decision-grade forecast — historical ROI here is a
 capital-normalization exercise, never an expectation. Forward-predictable
 quantities remain only: trade count, win rate, DD band, edge sign.
@@ -34,7 +35,10 @@ never the constraint). Positive months 62–74%; median month +0.08…+1.73%.
 ## Key structural findings
 
 1. **$10k is min-lot-constrained for risk-based sizing.** At 0.25% risk,
-   **71/368 trades (19%) were unsizeable** (raw volume < 0.01 lot on
+   **71/368 trades (19%) were unsizeable** — and because skips concentrate in
+   the high-ATR era, that model's last executable trade is **2026-01-20**
+   (36.5 of the 41 months): it effectively stopped trading exactly when the
+   2026 vol regime arrived (raw volume < 0.01 lot on
    wide-ATR stops) and 0.50% skipped 9 — the executed subset differs from
    the strategy, degrading PF to 1.31–1.37. Risk-based sizing at $10k only
    expresses the full strategy from ~1% risk upward. Fixed-lot models trade
