@@ -1,0 +1,39 @@
+{
+ "candidate": "UEP_v1",
+ "status": "FORWARD_CONFIRMATION_CANDIDATE",
+ "frozen_at": "2026-08-31",
+ "forward_start": "2026-09-01",
+ "checkpoint": "2026-12-01",
+ "git_commit": "29503b7f7179a206f7f366c21a41b51107bab8dd",
+ "params": {
+  "zLen": 96,
+  "zThr": 2.5,
+  "holdBars": 32,
+  "stopATR": 4.0,
+  "lots": 0.1,
+  "magic": 51001,
+  "maxSpreadPts": 60
+ },
+ "hashes": {
+  "spec": "61f44583b43f3fa3488bf4b970c2b57c2514d6cd0e19ff0f5a326df06e71532e",
+  "common_spec": "60efb421a3d81109c1db2c099b691b55b226901200f669def92093b63a2e2bc0",
+  "python_engine": "1a18907d39d7d62c9b6322485867908cac62c1e90cc9de92b5759e2a6f79f0a5",
+  "mq5": "760ab758f1f22da187d02c6a00d39b25e0bfe71ada3bf42de6ff5b2f0c767869",
+  "ex5": "a6afe9d0a26d430f222e8fcedd2d8f3027e9f8acbdf7bf7ddb5d1f0a781e3e55",
+  "setfile": "61c7eb865c995bdefe4cc26c75ec4d0afd7ba52ca804f790e5e95a893a79f312",
+  "trades_selected": "89956978ec1cfd459c7209e921900de32834cb770d6e909c5335f171b77b1c0a"
+ },
+ "gate_baseline": {
+  "asof": "2026-06-05 (data end)",
+  "median_fold": 445.9,
+  "folds": [
+   178.0,
+   39.3,
+   445.9,
+   1729.9,
+   1554.0
+  ],
+  "state": "GATE_POSITIVE"
+ },
+ "rule": "Any change to entry/exit/SL/session/params/sizing/spread/regime/signal timing => UEP_v2, new forward period required."
+}

@@ -1,0 +1,8 @@
+InpLots=0.10
+InpMagic=51001
+InpMaxSpreadPts=60
+InpLedgerTag=fwd
+InpZLen=96
+InpZThr=2.5
+InpHoldBars=32
+InpStopATR=4.0

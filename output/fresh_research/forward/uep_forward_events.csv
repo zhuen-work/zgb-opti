@@ -1,0 +1,1 @@
+event_id,date,signal_time,server_time,utc_time,bid,ask,spread,signal_strength,gate_state,python_signal,ea_signal,mt5_signal,intended_entry,actual_or_shadow_entry,entry_slippage,sl,tp,exit_time,exit_price,exit_reason,gross_pnl,execution_cost,net_pnl,mfe,mae,market_regime,volatility_percentile
