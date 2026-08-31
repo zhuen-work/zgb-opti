@@ -1,0 +1,18 @@
+
+=== USD 10000 — HISTORICAL/SIMULATED (2023-01..2026-06, frozen UEP_v1) ===
+sizing_model  net_profit_usd  roi_pct  ending_equity  max_dd_usd_balance  max_dd_pct_balance  max_dd_pct_equity_m2m  return_over_dd  win_rate  profit_factor  worst_month_pct  best_month_pct margin_flag
+  fixed_0.01         1205.29    12.05       11205.29              144.46                1.38                   1.48            8.34     0.538          1.628            -0.83            4.49          OK
+  fixed_0.05         6026.45    60.26       16026.45              722.29                5.87                   6.27            8.34     0.538          1.628            -3.97           18.86          OK
+  fixed_0.10        12052.90   120.53       22052.90             1444.59               10.94                  11.37            8.34     0.538          1.628            -7.53           31.46          OK
+risk_0.25pct          652.00     6.52       10652.00              318.07                3.10                   3.19            2.05     0.535          1.311            -1.80            2.09          OK
+risk_0.50pct         1987.64    19.88       11987.64              617.55                5.85                   5.95            3.22     0.532          1.367            -3.94            4.49          OK
+risk_1.00pct         5238.06    52.38       15238.06             1263.53               11.30                  11.49            4.15     0.538          1.410            -8.05            9.82          OK
+
+=== sizing comparison (incl. seeded 10k-path MC risk) ===
+sizing_model  starting_capital  ending_capital  roi_pct  max_dd_usd  max_dd_pct  return_dd  worst_month  best_month  p_dd_gt20  p_end_below_start  p_equity_le80 margin_flag
+  fixed_0.01           10000.0        11205.29    12.05      144.46        1.38       8.34        -0.83        4.49     0.0000                0.0         0.0000          OK
+  fixed_0.05           10000.0        16026.45    60.26      722.29        5.87       8.34        -3.97       18.86     0.0005                0.0         0.0001          OK
+  fixed_0.10           10000.0        22052.90   120.53     1444.59       10.94       8.34        -7.53       31.46     0.2407                0.0         0.0085          OK
+risk_0.25pct           10000.0        10652.00     6.52      318.07        3.10       2.05        -1.80        2.09     0.0000                0.0         0.0000          OK
+risk_0.50pct           10000.0        11987.64    19.88      617.55        5.85       3.22        -3.94        4.49     0.0000                0.0         0.0000          OK
+risk_1.00pct           10000.0        15238.06    52.38     1263.53       11.30       4.15        -8.05        9.82     0.0016                0.0         0.0002          OK
