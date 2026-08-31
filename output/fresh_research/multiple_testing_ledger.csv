@@ -13,4 +13,9 @@ H11,1,[1.0]
 H12,1,[1.0]
 H13,1,[1.0]
 H14,3,"[2.0, 1.6, 2.4]"
-TOTAL,30,14 hypotheses; 1 instrument; 2 TFs; study blocks=43
+RFG_SHORTLIST,12,shortlist gate variants (5 concepts)
+GRID_UEP,81,coarse param grid
+GRID_DLR,54,coarse param grid
+GRID_PDC,18,coarse param grid
+STUDY_BLOCKS,43,Phase A conditional-distribution blocks
+TOTAL,238,"14 hypotheses + 12 gate variants + 153 grid configs + 43 study blocks; 1 instrument, 2 TFs (gauntlet-corrected count)"

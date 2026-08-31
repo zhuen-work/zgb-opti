@@ -20,3 +20,5 @@ PDC_v1,stop_slip,117,201.7,1.338,True
 PDC_v1,entry_delay_all,17,214.0,1.371,True
 PDC_v1,entry_delay_all,38,193.0,1.329,True
 PDC_v1,combined_p75entry_p95stop,-1,163.7,1.266,True
+UEP_v1,delayed_60s_bound_p50,227,100.5,1.158,True
+UEP_v1,delayed_60s_bound_p95,684,-356.5,0.608,False
