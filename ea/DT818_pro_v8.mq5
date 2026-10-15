@@ -163,7 +163,7 @@
 //| per-setup exposure = _RiskPct × 6 when all streams enter together.|
 //+------------------------------------------------------------------+
 #property copyright "ZGB Trading"
-#property version   "8.10"
+#property version   "8.11"
 #property strict
 
 #include <Trade/Trade.mqh>
@@ -818,9 +818,18 @@ void UpdateCapStates()
    }
 
    // ---- per-session caps (real-UTC session windows via TimeGMT) ----
+   // NY MUST be bounded at the broker-day rollover (broker-midnight expressed in UTC).
+   // `today` keys off broker midnight = 21:00 UTC on Vantage (UTC+3); an unbounded NY
+   // window (hour >= NY_start) is therefore already "in NY" at that 21:00 rollover the
+   // evening BEFORE the session, capturing NY's baseline pre-LDN. LDN's loss then bleeds
+   // into NY's cap and falsely locks NY. Bound NY by the rollover hour, like LDN is bound
+   // by NY_start. (Regression: tests/test_cap_state_session_window.py)
    MqlDateTime g; TimeToStruct(TimeGMT(), g);
+   int  broker_off_h   = (int)(((long)TimeCurrent() - (long)TimeGMT()) / 3600);
+   int  day_roll_utc_h = ((24 - broker_off_h) % 24 + 24) % 24;   // =21 for UTC+3
+   if(day_roll_utc_h <= _ORB_NY_StartHour) day_roll_utc_h = 24;  // guard brokers at/behind UTC
    bool in_ldn = (g.hour >= _ORB_LDN_StartHour && g.hour < _ORB_NY_StartHour);
-   bool in_ny  = (g.hour >= _ORB_NY_StartHour);
+   bool in_ny  = (g.hour >= _ORB_NY_StartHour && g.hour < day_roll_utc_h);
 
    if(in_ldn && today != g_ldn_cap_day)
    { g_ldn_cap_day = today; g_ldn_cap_bal_start = bal; g_ldn_cap_lock = false; }
@@ -1552,11 +1561,18 @@ int OnInit()
                _HEDGE_S4_Comment, _HEDGE_S4_ExtPts, _HEDGE_S4_TPMult, _HEDGE_S4_SLMult, _HEDGE_S4_MaxSecondsAfterEntry, _HEDGE_S4_ExpireMinutes,
                _HEDGE_S5_Comment, _HEDGE_S5_ExtPts, _HEDGE_S5_TPMult, _HEDGE_S5_SLMult, _HEDGE_S5_MaxSecondsAfterEntry, _HEDGE_S5_ExpireMinutes,
                _HEDGE_S6_Comment, _HEDGE_S6_ExtPts, _HEDGE_S6_TPMult, _HEDGE_S6_SLMult, _HEDGE_S6_MaxSecondsAfterEntry, _HEDGE_S6_ExpireMinutes);
-   // v8.10: hybrid cap config — per-session (LDN+NY) + whole-day outer
-   PrintFormat("[DT818_pro_v8] v8.10 cap: SESSION=%.1f%% (LDN+NY) DAY-OUTER=%.1f%% TARGET=%.1f%% "
-               "bal_start=$%.2f magics=%d  [per-stream _ORB_S{N}_Daily{Target,Loss}Pct still active]",
-               _SessionCapLossPct, _GlobalDailyLossPct, _GlobalDailyTargetPct,
-               g_global_bal_start, g_ea_magic_count);
+   // v8.11: hybrid cap config — per-session (LDN+NY) + whole-day outer.
+   // v8.11 fix: NY session window bounded at broker rollover (was leaking LDN loss into NY cap).
+   {
+      int _bo_h = (int)(((long)TimeCurrent() - (long)TimeGMT()) / 3600);
+      int _roll = ((24 - _bo_h) % 24 + 24) % 24; if(_roll <= _ORB_NY_StartHour) _roll = 24;
+      PrintFormat("[DT818_pro_v8] v8.11 cap: SESSION=%.1f%% (LDN+NY) DAY-OUTER=%.1f%% TARGET=%.1f%% "
+                  "| LDN=[%02d:00,%02d:00) NY=[%02d:00,%02d:00) UTC  bal_start=$%.2f magics=%d "
+                  "[per-stream _ORB_S{N}_Daily{Target,Loss}Pct still active]",
+                  _SessionCapLossPct, _GlobalDailyLossPct, _GlobalDailyTargetPct,
+                  _ORB_LDN_StartHour, _ORB_NY_StartHour, _ORB_NY_StartHour, _roll,
+                  g_global_bal_start, g_ea_magic_count);
+   }
    return INIT_SUCCEEDED;
 }
 
