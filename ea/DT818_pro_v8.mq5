@@ -163,7 +163,7 @@
 //| per-setup exposure = _RiskPct × 6 when all streams enter together.|
 //+------------------------------------------------------------------+
 #property copyright "ZGB Trading"
-#property version   "8.11"
+#property version   "8.12"
 #property strict
 
 #include <Trade/Trade.mqh>
@@ -309,7 +309,7 @@ input double  _ORB_S6_DailyLossPct         = 0.0;
 // HEDGE_S1r — reverse hedge sub-stream for ORB_S1 (magic 8111)
 // Fires SELL_LIMIT / BUY_LIMIT at parent's original entry (reversion-continuation play)
 //====================================================================
-input bool    _HEDGE_S1_Enabled                = true;
+input bool    _HEDGE_S1_Enabled                = false;
 input int     _HEDGE_S1_Magic                  = 8111;
 input string  _HEDGE_S1_Comment                = "ORB_S1r";
 input int     _HEDGE_S1_ParentMagic            = 1111;
@@ -326,7 +326,7 @@ input double  _HEDGE_S1_TPMult                 = 3.0;   // v6: TP = ExtPts * TPM
 //====================================================================
 // HEDGE_S2r — STOP-ext hedge sub-stream for ORB_S2 (magic 8222)
 //====================================================================
-input bool    _HEDGE_S2_Enabled                = true;
+input bool    _HEDGE_S2_Enabled                = false;
 input int     _HEDGE_S2_Magic                  = 8222;
 input string  _HEDGE_S2_Comment                = "ORB_S2r";
 input int     _HEDGE_S2_ParentMagic            = 2222;
@@ -343,7 +343,7 @@ input double  _HEDGE_S2_TPMult                 = 3.0;
 //====================================================================
 // HEDGE_S3r — STOP-ext hedge sub-stream for ORB_S3 (magic 8333)
 //====================================================================
-input bool    _HEDGE_S3_Enabled                = true;
+input bool    _HEDGE_S3_Enabled                = false;
 input int     _HEDGE_S3_Magic                  = 8333;
 input string  _HEDGE_S3_Comment                = "ORB_S3r";
 input int     _HEDGE_S3_ParentMagic            = 3333;
@@ -360,7 +360,7 @@ input double  _HEDGE_S3_TPMult                 = 3.0;
 //====================================================================
 // HEDGE_S4r — STOP-ext hedge sub-stream for ORB_S4 (magic 8444)
 //====================================================================
-input bool    _HEDGE_S4_Enabled                = true;
+input bool    _HEDGE_S4_Enabled                = false;
 input int     _HEDGE_S4_Magic                  = 8444;
 input string  _HEDGE_S4_Comment                = "ORB_S4r";
 input int     _HEDGE_S4_ParentMagic            = 4444;
@@ -377,7 +377,7 @@ input double  _HEDGE_S4_TPMult                 = 3.0;
 //====================================================================
 // HEDGE_S5r — STOP-ext hedge sub-stream for ORB_S5 (magic 8555)
 //====================================================================
-input bool    _HEDGE_S5_Enabled                = true;
+input bool    _HEDGE_S5_Enabled                = false;
 input int     _HEDGE_S5_Magic                  = 8555;
 input string  _HEDGE_S5_Comment                = "ORB_S5r";
 input int     _HEDGE_S5_ParentMagic            = 5555;
@@ -394,7 +394,7 @@ input double  _HEDGE_S5_TPMult                 = 3.0;
 //====================================================================
 // HEDGE_S6r — STOP-ext hedge sub-stream for ORB_S6 (magic 8666)
 //====================================================================
-input bool    _HEDGE_S6_Enabled                = true;
+input bool    _HEDGE_S6_Enabled                = false;
 input int     _HEDGE_S6_Magic                  = 8666;
 input string  _HEDGE_S6_Comment                = "ORB_S6r";
 input int     _HEDGE_S6_ParentMagic            = 6666;
@@ -1561,12 +1561,13 @@ int OnInit()
                _HEDGE_S4_Comment, _HEDGE_S4_ExtPts, _HEDGE_S4_TPMult, _HEDGE_S4_SLMult, _HEDGE_S4_MaxSecondsAfterEntry, _HEDGE_S4_ExpireMinutes,
                _HEDGE_S5_Comment, _HEDGE_S5_ExtPts, _HEDGE_S5_TPMult, _HEDGE_S5_SLMult, _HEDGE_S5_MaxSecondsAfterEntry, _HEDGE_S5_ExpireMinutes,
                _HEDGE_S6_Comment, _HEDGE_S6_ExtPts, _HEDGE_S6_TPMult, _HEDGE_S6_SLMult, _HEDGE_S6_MaxSecondsAfterEntry, _HEDGE_S6_ExpireMinutes);
-   // v8.11: hybrid cap config — per-session (LDN+NY) + whole-day outer.
-   // v8.11 fix: NY session window bounded at broker rollover (was leaking LDN loss into NY cap).
+   // v8.11: hybrid cap (per-session LDN+NY + whole-day outer); NY window bounded at broker rollover.
+   // v8.12: hedge streams DEFAULT OFF (_HEDGE_S{i}_Enabled=false) — parent-only is the default;
+   //        hybrid setfiles enable hedges explicitly with =true. Makes hedge-off tester-verifiable.
    {
       int _bo_h = (int)(((long)TimeCurrent() - (long)TimeGMT()) / 3600);
       int _roll = ((24 - _bo_h) % 24 + 24) % 24; if(_roll <= _ORB_NY_StartHour) _roll = 24;
-      PrintFormat("[DT818_pro_v8] v8.11 cap: SESSION=%.1f%% (LDN+NY) DAY-OUTER=%.1f%% TARGET=%.1f%% "
+      PrintFormat("[DT818_pro_v8] v8.12 cap: SESSION=%.1f%% (LDN+NY) DAY-OUTER=%.1f%% TARGET=%.1f%% "
                   "| LDN=[%02d:00,%02d:00) NY=[%02d:00,%02d:00) UTC  bal_start=$%.2f magics=%d "
                   "[per-stream _ORB_S{N}_Daily{Target,Loss}Pct still active]",
                   _SessionCapLossPct, _GlobalDailyLossPct, _GlobalDailyTargetPct,
