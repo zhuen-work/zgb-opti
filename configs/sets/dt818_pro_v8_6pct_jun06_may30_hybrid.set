@@ -35,9 +35,11 @@ _ORB_LDN_Enabled=true
 _ORB_LDN_StartHour=4||4||1||4||4||N
 _ORB_NY_Enabled=true
 _ORB_NY_StartHour=10||10||1||10||10||N
-_ORB_FractalConfirm=true                     ; v5/v6: V2 gate ALL streams
+; v5/v6: V2 gate ALL streams
+_ORB_FractalConfirm=true
 _ORB_FractalWidth=5||5||1||3||5||N           ; Bill Williams 5-bar fractal
-_ORB_SMA_CrossExit=true                       ; v7: SMA(8)x(21) cross-exit on post-HTP runner
+; v7: SMA(8)x(21) cross-exit on post-HTP runner
+_ORB_SMA_CrossExit=true
 _ORB_SMA_FastPeriod=8||8||1||8||8||N           ; LOCKED 2026-05-26 (V5 sweep winner)
 _ORB_SMA_SlowPeriod=21||21||1||21||21||N       ; LOCKED 2026-05-26 (V5 sweep winner)
 
