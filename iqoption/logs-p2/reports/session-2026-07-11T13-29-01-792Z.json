@@ -1,0 +1,113 @@
+{
+  "stoppedAt": "2026-07-11T13:29:01.792Z",
+  "reason": "KILL-SWITCH: 6 consecutive losses",
+  "account": "live",
+  "mode": "L6",
+  "durationMin": 22,
+  "trades": 7,
+  "W": 1,
+  "L": 6,
+  "T": 0,
+  "winrate": "14.3%",
+  "startBalance": 100,
+  "endBalance": 0.007899999999992247,
+  "peakBalance": 101.0179,
+  "netPnl": -99.99,
+  "growPct": -99.99,
+  "peakDdPct": 99.99,
+  "perAsset": [
+    {
+      "asset": "INTEL-OTC",
+      "W": 0,
+      "L": 2,
+      "T": 0,
+      "pnl": -12.84
+    },
+    {
+      "asset": "DOTUSD-OTC",
+      "W": 1,
+      "L": 1,
+      "T": 0,
+      "pnl": -24.1
+    },
+    {
+      "asset": "SpaceX-OTC",
+      "W": 0,
+      "L": 3,
+      "T": 0,
+      "pnl": -63.05
+    }
+  ],
+  "ladder": [
+    {
+      "asset": "DOTUSD-OTC",
+      "dir": "HIGHER",
+      "stake": 1.17,
+      "kind": "WIN",
+      "pnl": 1.02,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "INTEL-OTC",
+      "dir": "HIGHER",
+      "stake": 1.17,
+      "kind": "LOSS",
+      "pnl": -1.17,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "SpaceX-OTC",
+      "dir": "LOWER",
+      "stake": 2.52,
+      "kind": "LOSS",
+      "pnl": -2.52,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "SpaceX-OTC",
+      "dir": "HIGHER",
+      "stake": 5.42,
+      "kind": "LOSS",
+      "pnl": -5.42,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "INTEL-OTC",
+      "dir": "HIGHER",
+      "stake": 11.67,
+      "kind": "LOSS",
+      "pnl": -11.67,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "DOTUSD-OTC",
+      "dir": "LOWER",
+      "stake": 25.12,
+      "kind": "LOSS",
+      "pnl": -25.12,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "SpaceX-OTC",
+      "dir": "HIGHER",
+      "stake": 55.11,
+      "kind": "LOSS",
+      "pnl": -55.11,
+      "k": null,
+      "body": null,
+      "opp": false
+    }
+  ]
+}

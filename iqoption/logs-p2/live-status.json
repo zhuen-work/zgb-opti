@@ -1,0 +1,29 @@
+{
+ "ts": "2026-07-11T13:29:00.531Z",
+ "balance": 0.01,
+ "startBalance": 100,
+ "peakBalance": 101.0179,
+ "lossStreak": 6,
+ "maxLossStreak": 6,
+ "nextStake": 0,
+ "wins": 1,
+ "maxWins": 99999,
+ "session": {
+  "W": 1,
+  "L": 6,
+  "T": 0,
+  "pnl": -99.99
+ },
+ "last": {
+  "kind": "LOSS",
+  "asset": "SpaceX-OTC",
+  "dir": "HIGHER",
+  "stake": 55.11,
+  "pnl": -55.11
+ },
+ "target": 150,
+ "strategy": "run-follow",
+ "mode": "L6",
+ "ml": null,
+ "stream": null
+}

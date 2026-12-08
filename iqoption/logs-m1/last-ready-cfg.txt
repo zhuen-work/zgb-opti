@@ -1,0 +1,2 @@
+
+cfg: recovery=seq0 (off) · K(1,3]σ · run 2-3 · σ≥0.5 · alert3/lock4

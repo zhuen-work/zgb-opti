@@ -1,0 +1,2 @@
+
+cfg: RUN-FOLLOW 3 · 3 same-colour closed 1-min candles → enter WITH the run at the boundary (≤10s) · fresh-runs-only · PSAR-opposed breakout · block[HYPE-OTC] · seq0 (pure follow, no flip) · 60s expiry · pay≥87% (payout-ranked) · kill@0

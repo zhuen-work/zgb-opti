@@ -1,0 +1,62 @@
+{
+  "EURUSD": {
+    "W": 0,
+    "L": 2,
+    "T": 0,
+    "trades": 2
+  },
+  "GBPUSD": {
+    "W": 1,
+    "L": 1,
+    "T": 0,
+    "trades": 2
+  },
+  "GBPJPY": {
+    "W": 0,
+    "L": 3,
+    "T": 0,
+    "trades": 3
+  },
+  "USOUSD": {
+    "W": 0,
+    "L": 1,
+    "T": 0,
+    "trades": 1
+  },
+  "GER30": {
+    "W": 0,
+    "L": 1,
+    "T": 0,
+    "trades": 1
+  },
+  "MSFT/AAPL": {
+    "W": 0,
+    "L": 1,
+    "T": 0,
+    "trades": 1
+  },
+  "GS": {
+    "W": 1,
+    "L": 0,
+    "T": 0,
+    "trades": 1
+  },
+  "SNAP": {
+    "W": 1,
+    "L": 0,
+    "T": 0,
+    "trades": 1
+  },
+  "USDMXN": {
+    "W": 0,
+    "L": 1,
+    "T": 0,
+    "trades": 1
+  },
+  "USDIDR": {
+    "W": 1,
+    "L": 1,
+    "T": 0,
+    "trades": 2
+  }
+}

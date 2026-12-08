@@ -1,0 +1,108 @@
+; ORB_TS clean-v1 setfile - 4 ORB (M15) + 4 TS (H4) streams. NO caps, NO hedges.
+; ORB: M15 signal TF, risk 2.25%/stream (9% total). Sessions real-UTC LDN=4 NY=10.
+;   S1=sp30 r1, S2=sp30 r2, S3=sp60 r2*, S4=sp60 r3* (* next-distinct after dedup).
+; TS:  H4 momentum, risk 0.75%/stream (3% total). 2 N-families x top-2 (WFO 5/5 OOS).
+;   T1=N10/sl4.0 T2=N10/sl3.5 (fast)  T3=N30/sl4.0 T4=N27/sl4.0 (slow).
+; Use with ea/ORB_TS.ex5. Total gross risk 12%. Range filter OFF (matches WFO).
+
+; ===== Account / sizing =====
+_CapitalProtectionAmount=0.0||0.0||1||0.0||0.0||N
+_LotMode=1||1||1||1||1||N
+TierBase=2000||2000||1||2000||2000||N
+LotStep=0.01||0.01||1||0.01||0.01||N
+_MaxSpreadPts=60||60||1||60||60||N
+
+; ===== ORB engine globals =====
+_ORB_RiskPct=2.25||2.25||1||2.25||2.25||N
+_ORB_EntryTF=15
+_ORB_MinRangePts=0||0||1||0||0||N
+_ORB_MaxRangePts=999999||999999||1||999999||999999||N
+_ORB_LDN_Enabled=true
+_ORB_LDN_StartHour=4||4||1||4||4||N
+_ORB_NY_Enabled=true
+_ORB_NY_StartHour=10||10||1||10||10||N
+_ORB_SMA_CrossExit=true
+_ORB_SMA_FastPeriod=8||8||1||8||8||N
+_ORB_SMA_SlowPeriod=21||21||1||21||21||N
+
+; ----- ORB S1 (ORB_S1) -----
+_ORB_S1_Enabled=true
+_ORB_S1_Magic=1111||1111||1||1111||1111||N
+_ORB_S1_Comment=ORB_S1
+_ORB_S1_RangeMinutes=90||90||1||90||90||N
+_ORB_S1_FixedSL_Pts=400||400||1||400||400||N
+_ORB_S1_RR_Ratio=4.0||4.0||1||4.0||4.0||N
+_ORB_S1_HalfTP_Ratio=0.0||0.0||1||0.0||0.0||N
+_ORB_S1_PendingExpireMinutes=240||240||1||240||240||N
+_ORB_S1_FractalConfirm=true
+_ORB_S1_FractalWidth=5||5||1||5||5||N
+
+; ----- ORB S2 (ORB_S2) -----
+_ORB_S2_Enabled=true
+_ORB_S2_Magic=2222||2222||1||2222||2222||N
+_ORB_S2_Comment=ORB_S2
+_ORB_S2_RangeMinutes=60||60||1||60||60||N
+_ORB_S2_FixedSL_Pts=550||550||1||550||550||N
+_ORB_S2_RR_Ratio=4.0||4.0||1||4.0||4.0||N
+_ORB_S2_HalfTP_Ratio=0.0||0.0||1||0.0||0.0||N
+_ORB_S2_PendingExpireMinutes=240||240||1||240||240||N
+_ORB_S2_FractalConfirm=true
+_ORB_S2_FractalWidth=5||5||1||5||5||N
+
+; ----- ORB S3 (ORB_S3) -----
+_ORB_S3_Enabled=true
+_ORB_S3_Magic=3333||3333||1||3333||3333||N
+_ORB_S3_Comment=ORB_S3
+_ORB_S3_RangeMinutes=90||90||1||90||90||N
+_ORB_S3_FixedSL_Pts=550||550||1||550||550||N
+_ORB_S3_RR_Ratio=4.0||4.0||1||4.0||4.0||N
+_ORB_S3_HalfTP_Ratio=0.0||0.0||1||0.0||0.0||N
+_ORB_S3_PendingExpireMinutes=240||240||1||240||240||N
+_ORB_S3_FractalConfirm=true
+_ORB_S3_FractalWidth=5||5||1||5||5||N
+
+; ----- ORB S4 (ORB_S4) -----
+_ORB_S4_Enabled=true
+_ORB_S4_Magic=4444||4444||1||4444||4444||N
+_ORB_S4_Comment=ORB_S4
+_ORB_S4_RangeMinutes=90||90||1||90||90||N
+_ORB_S4_FixedSL_Pts=400||400||1||400||400||N
+_ORB_S4_RR_Ratio=3.5||3.5||1||3.5||3.5||N
+_ORB_S4_HalfTP_Ratio=0.4||0.4||1||0.4||0.4||N
+_ORB_S4_PendingExpireMinutes=240||240||1||240||240||N
+_ORB_S4_FractalConfirm=true
+_ORB_S4_FractalWidth=3||3||1||3||3||N
+
+; ===== TS engine globals =====
+_TS_RiskPct=0.75||0.75||1||0.75||0.75||N
+_TS_SignalTF=16388
+_TS_ATRPeriod=14||14||1||14||14||N
+
+; ----- TS S1 (TS_S1) -----
+_TS_S1_Enabled=true
+_TS_S1_Magic=7111||7111||1||7111||7111||N
+_TS_S1_Comment=TS_S1
+_TS_S1_N=10||10||1||10||10||N
+_TS_S1_SLATRMult=4.0||4.0||1||4.0||4.0||N
+
+; ----- TS S2 (TS_S2) -----
+_TS_S2_Enabled=true
+_TS_S2_Magic=7222||7222||1||7222||7222||N
+_TS_S2_Comment=TS_S2
+_TS_S2_N=10||10||1||10||10||N
+_TS_S2_SLATRMult=3.5||3.5||1||3.5||3.5||N
+
+; ----- TS S3 (TS_S3) -----
+_TS_S3_Enabled=true
+_TS_S3_Magic=7333||7333||1||7333||7333||N
+_TS_S3_Comment=TS_S3
+_TS_S3_N=30||30||1||30||30||N
+_TS_S3_SLATRMult=4.0||4.0||1||4.0||4.0||N
+
+; ----- TS S4 (TS_S4) -----
+_TS_S4_Enabled=true
+_TS_S4_Magic=7444||7444||1||7444||7444||N
+_TS_S4_Comment=TS_S4
+_TS_S4_N=27||27||1||27||27||N
+_TS_S4_SLATRMult=4.0||4.0||1||4.0||4.0||N
+

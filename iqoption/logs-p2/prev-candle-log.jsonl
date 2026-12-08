@@ -1,0 +1,7 @@
+{"ts":"2026-07-11T13:09:00.072Z","asset":"DOTUSD-OTC","dir":"HIGHER","prevColours":["GREEN","GREEN"],"result":"WIN","entry":true,"streak":0,"stake":1.17,"pnl":1.02}
+{"ts":"2026-07-11T13:15:00.191Z","asset":"INTEL-OTC","dir":"HIGHER","prevColours":["GREEN","GREEN"],"result":"LOSS","entry":true,"streak":0,"stake":1.17,"pnl":-1.17}
+{"ts":"2026-07-11T13:17:00.580Z","asset":"SpaceX-OTC","dir":"LOWER","prevColours":["RED","RED"],"result":"LOSS","entry":false,"streak":1,"stake":2.52,"pnl":-2.52}
+{"ts":"2026-07-11T13:20:00.590Z","asset":"SpaceX-OTC","dir":"HIGHER","prevColours":["GREEN","GREEN"],"result":"LOSS","entry":false,"streak":2,"stake":5.42,"pnl":-5.42}
+{"ts":"2026-07-11T13:23:00.582Z","asset":"INTEL-OTC","dir":"HIGHER","prevColours":["GREEN","GREEN"],"result":"LOSS","entry":false,"streak":3,"stake":11.67,"pnl":-11.67}
+{"ts":"2026-07-11T13:25:00.912Z","asset":"DOTUSD-OTC","dir":"LOWER","prevColours":["RED","RED"],"result":"LOSS","entry":false,"streak":4,"stake":25.12,"pnl":-25.12}
+{"ts":"2026-07-11T13:29:00.531Z","asset":"SpaceX-OTC","dir":"HIGHER","prevColours":["GREEN","GREEN"],"result":"LOSS","entry":false,"streak":5,"stake":55.11,"pnl":-55.11}

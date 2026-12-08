@@ -1,0 +1,26 @@
+{
+  "INTEL-OTC": {
+    "W": 1,
+    "L": 2,
+    "T": 0,
+    "trades": 3
+  },
+  "DOTUSD-OTC": {
+    "W": 0,
+    "L": 1,
+    "T": 1,
+    "trades": 2
+  },
+  "SpaceX-OTC": {
+    "W": 2,
+    "L": 2,
+    "T": 0,
+    "trades": 4
+  },
+  "OpenAI-OTC": {
+    "W": 1,
+    "L": 5,
+    "T": 0,
+    "trades": 6
+  }
+}

@@ -1,0 +1,29 @@
+{
+ "ts": "2026-07-14T07:27:00.991Z",
+ "balance": 121.71,
+ "startBalance": 111.84,
+ "peakBalance": 123.1549,
+ "lossStreak": 1,
+ "maxLossStreak": 6,
+ "nextStake": 3.1,
+ "wins": 9,
+ "maxWins": 99999,
+ "session": {
+  "W": 9,
+  "L": 9,
+  "T": 0,
+  "pnl": 9.87
+ },
+ "last": {
+  "kind": "LOSS",
+  "asset": "ALIBABA",
+  "dir": "HIGHER",
+  "stake": 1.44,
+  "pnl": -1.44
+ },
+ "target": 150,
+ "strategy": "bb-breakout",
+ "mode": "L6",
+ "ml": null,
+ "stream": null
+}

@@ -119,6 +119,8 @@ def _run_sim(
     sma_cross_exit,                 # bool: enable SMA(3)x(5) cross exit on M5 (V3)
     m5_cross_signal,                # int8[M]: +1 bullish / -1 bearish / 0 none per M5 bar
     sess_cross_enabled,             # bool[n_sessions]: V4 ATR-gate result per session
+    dir_gate, dir_upper, dir_lower, # close_pos directional gate (skip wrong-side pending)
+    fill_mode,                      # int: V2 fill model — 0 optimistic, 1 chase, 2 pullback-limit
 ):
     """JIT ORB sim. sess_* arrays pre-built; iterate ticks, fire on session end."""
     pend_kind = np.zeros(MAX_PENDING, dtype=np.int8)
@@ -272,12 +274,18 @@ def _run_sim(
 
             expire_ns = sess_expire_ns[sid]
 
+            # close_pos directional gate: where price sits in the range at breakout time
+            # (current mid ~= range-close). High -> momentum up (BUY only); low -> SELL only.
+            close_pos = (((bid + ask) * 0.5) - rl) / (rh - rl)
+            place_buy = (not dir_gate) or (close_pos >= dir_lower)
+            place_sell = (not dir_gate) or (close_pos <= dir_upper)
+
             # BuyStop above range_high
             buy_entry = _norm_price(rh + buffer_pts * point, tick_size, digits)
             min_buy = _norm_price(ask + stops_pad, tick_size, digits)
             if buy_entry < min_buy:
                 buy_entry = min_buy
-            if buy_entry > ask:
+            if place_buy and buy_entry > ask:
                 sl = _norm_price(buy_entry - sl_dist_pts * point, tick_size, digits)
                 tp = _norm_price(buy_entry + tp_dist_pts * point, tick_size, digits)
                 if htp_ratio > 0:
@@ -301,7 +309,7 @@ def _run_sim(
             max_sell = _norm_price(bid - stops_pad, tick_size, digits)
             if sell_entry > max_sell:
                 sell_entry = max_sell
-            if sell_entry < bid:
+            if place_sell and sell_entry < bid:
                 sl = _norm_price(sell_entry + sl_dist_pts * point, tick_size, digits)
                 tp = _norm_price(sell_entry - tp_dist_pts * point, tick_size, digits)
                 if htp_ratio > 0:
@@ -368,15 +376,38 @@ def _run_sim(
             fill = 0.0
             k_val = pend_kind[i]
             p_val = pend_price[i]
-            if k_val == K_BUY_STOP and ask >= p_val:
-                triggered = True; direction = 1; fill = p_val
-            elif k_val == K_SELL_STOP and bid <= p_val:
-                triggered = True; direction = -1; fill = p_val
+            fsl = pend_sl[i]
+            ftp = pend_tp[i]
+            # fill_mode applies ONLY to v2 (fractal-confirmed) pendings — by arming
+            # time price is already past p_val, so a stop can't fill at p_val. Plain
+            # (non-v2) resting stops keep the realizable p_val fill regardless.
+            chase = v2 and (fill_mode == 1)
+            limit = v2 and (fill_mode == 2)
+            if k_val == K_BUY_STOP:
+                cond = (ask <= p_val) if limit else (ask >= p_val)
+                if cond:
+                    triggered = True; direction = 1
+                    if chase:
+                        fill = ask + stops_pad                 # chased market fill
+                        fsl = fill - (p_val - pend_sl[i])      # re-anchor SL dist to fill
+                        ftp = fill + (pend_tp[i] - p_val)      # re-anchor TP dist to fill
+                    else:
+                        fill = p_val                           # resting stop / pullback limit
+            elif k_val == K_SELL_STOP:
+                cond = (bid >= p_val) if limit else (bid <= p_val)
+                if cond:
+                    triggered = True; direction = -1
+                    if chase:
+                        fill = bid - stops_pad
+                        fsl = fill + (pend_sl[i] - p_val)
+                        ftp = fill - (p_val - pend_tp[i])
+                    else:
+                        fill = p_val
             if triggered:
                 new_pos_dir[new_pos_count] = direction
                 new_pos_entry[new_pos_count] = fill
-                new_pos_sl[new_pos_count] = pend_sl[i]
-                new_pos_tp[new_pos_count] = pend_tp[i]
+                new_pos_sl[new_pos_count] = fsl
+                new_pos_tp[new_pos_count] = ftp
                 new_pos_lots[new_pos_count] = pend_lots[i]
                 new_pos_session[new_pos_count] = pend_session[i]
                 new_pos_count += 1
@@ -932,6 +963,8 @@ def simulate_fast(
         bool(cfg.sma_cross_exit),
         m5_cross_signal,
         sess_cross_enabled,
+        bool(cfg.dir_gate), float(cfg.dir_upper), float(cfg.dir_lower),
+        int(cfg.fill_mode),
     )
 
     tp_count = sl_count = other_count = 0

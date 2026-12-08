@@ -1,0 +1,200 @@
+{
+  "stoppedAt": "2026-07-11T11:43:01.688Z",
+  "reason": "KILL-SWITCH: 6 consecutive losses",
+  "account": "live",
+  "mode": "L6",
+  "durationMin": 90,
+  "trades": 15,
+  "W": 4,
+  "L": 10,
+  "T": 1,
+  "winrate": "28.6%",
+  "startBalance": 138.74,
+  "endBalance": 0.005800000000036221,
+  "peakBalance": 144.5158,
+  "netPnl": -138.73,
+  "growPct": -100,
+  "peakDdPct": 100,
+  "perAsset": [
+    {
+      "asset": "INTEL-OTC",
+      "W": 1,
+      "L": 2,
+      "T": 0,
+      "pnl": -6.33
+    },
+    {
+      "asset": "DOTUSD-OTC",
+      "W": 0,
+      "L": 1,
+      "T": 1,
+      "pnl": -1.66
+    },
+    {
+      "asset": "SpaceX-OTC",
+      "W": 2,
+      "L": 2,
+      "T": 0,
+      "pnl": -41.28
+    },
+    {
+      "asset": "OpenAI-OTC",
+      "W": 1,
+      "L": 5,
+      "T": 0,
+      "pnl": -89.46
+    }
+  ],
+  "ladder": [
+    {
+      "asset": "OpenAI-OTC",
+      "dir": "LOWER",
+      "stake": 1.62,
+      "kind": "LOSS",
+      "pnl": -1.62,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "INTEL-OTC",
+      "dir": "LOWER",
+      "stake": 3.49,
+      "kind": "WIN",
+      "pnl": 3.04,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "SpaceX-OTC",
+      "dir": "HIGHER",
+      "stake": 1.65,
+      "kind": "WIN",
+      "pnl": 1.44,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "DOTUSD-OTC",
+      "dir": "HIGHER",
+      "stake": 1.66,
+      "kind": "LOSS",
+      "pnl": -1.66,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "OpenAI-OTC",
+      "dir": "HIGHER",
+      "stake": 3.57,
+      "kind": "LOSS",
+      "pnl": -3.57,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "INTEL-OTC",
+      "dir": "HIGHER",
+      "stake": 7.68,
+      "kind": "LOSS",
+      "pnl": -7.68,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "DOTUSD-OTC",
+      "dir": "HIGHER",
+      "stake": 16.53,
+      "kind": "TIE",
+      "pnl": 0,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "OpenAI-OTC",
+      "dir": "LOWER",
+      "stake": 16.53,
+      "kind": "WIN",
+      "pnl": 14.38,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "SpaceX-OTC",
+      "dir": "HIGHER",
+      "stake": 1.67,
+      "kind": "WIN",
+      "pnl": 1.45,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "INTEL-OTC",
+      "dir": "HIGHER",
+      "stake": 1.69,
+      "kind": "LOSS",
+      "pnl": -1.69,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "OpenAI-OTC",
+      "dir": "LOWER",
+      "stake": 3.64,
+      "kind": "LOSS",
+      "pnl": -3.64,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "SpaceX-OTC",
+      "dir": "HIGHER",
+      "stake": 7.84,
+      "kind": "LOSS",
+      "pnl": -7.84,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "OpenAI-OTC",
+      "dir": "HIGHER",
+      "stake": 16.88,
+      "kind": "LOSS",
+      "pnl": -16.88,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "SpaceX-OTC",
+      "dir": "HIGHER",
+      "stake": 36.33,
+      "kind": "LOSS",
+      "pnl": -36.33,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "OpenAI-OTC",
+      "dir": "HIGHER",
+      "stake": 78.13,
+      "kind": "LOSS",
+      "pnl": -78.13,
+      "k": null,
+      "body": null,
+      "opp": false
+    }
+  ]
+}

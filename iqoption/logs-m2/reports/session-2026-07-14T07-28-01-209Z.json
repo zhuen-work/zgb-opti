@@ -1,0 +1,242 @@
+{
+  "stoppedAt": "2026-07-14T07:28:01.209Z",
+  "reason": "KILL-SWITCH: 6 consecutive losses",
+  "account": "live",
+  "mode": "L6",
+  "durationMin": 39,
+  "trades": 15,
+  "W": 4,
+  "L": 11,
+  "T": 0,
+  "winrate": "26.7%",
+  "startBalance": 129.49,
+  "endBalance": 0.0036000000000200316,
+  "peakBalance": 135.04360000000003,
+  "netPnl": -129.49,
+  "growPct": -100,
+  "peakDdPct": 100,
+  "perAsset": [
+    {
+      "asset": "EURUSD",
+      "W": 0,
+      "L": 2,
+      "T": 0,
+      "pnl": -4.95
+    },
+    {
+      "asset": "GBPUSD",
+      "W": 1,
+      "L": 1,
+      "T": 0,
+      "pnl": -31.2
+    },
+    {
+      "asset": "GBPJPY",
+      "W": 0,
+      "L": 3,
+      "T": 0,
+      "pnl": -20.74
+    },
+    {
+      "asset": "USOUSD",
+      "W": 0,
+      "L": 1,
+      "T": 0,
+      "pnl": -3.25
+    },
+    {
+      "asset": "GER30",
+      "W": 0,
+      "L": 1,
+      "T": 0,
+      "pnl": -7.36
+    },
+    {
+      "asset": "MSFT/AAPL",
+      "W": 0,
+      "L": 1,
+      "T": 0,
+      "pnl": -1.51
+    },
+    {
+      "asset": "GS",
+      "W": 1,
+      "L": 0,
+      "T": 0,
+      "pnl": 6.16
+    },
+    {
+      "asset": "SNAP",
+      "W": 1,
+      "L": 0,
+      "T": 0,
+      "pnl": 6.27
+    },
+    {
+      "asset": "USDMXN",
+      "W": 0,
+      "L": 1,
+      "T": 0,
+      "pnl": -72.73
+    },
+    {
+      "asset": "USDIDR",
+      "W": 1,
+      "L": 1,
+      "T": 0,
+      "pnl": -0.17
+    }
+  ],
+  "ladder": [
+    {
+      "asset": "MSFT/AAPL",
+      "dir": "LOWER",
+      "stake": 1.51,
+      "kind": "LOSS",
+      "pnl": -1.51,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "USOUSD",
+      "dir": "HIGHER",
+      "stake": 3.25,
+      "kind": "LOSS",
+      "pnl": -3.25,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "GS",
+      "dir": "HIGHER",
+      "stake": 7,
+      "kind": "WIN",
+      "pnl": 6.16,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "EURUSD",
+      "dir": "HIGHER",
+      "stake": 1.53,
+      "kind": "LOSS",
+      "pnl": -1.53,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "GBPUSD",
+      "dir": "HIGHER",
+      "stake": 3.29,
+      "kind": "WIN",
+      "pnl": 2.9,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "USDIDR",
+      "dir": "LOWER",
+      "stake": 1.54,
+      "kind": "LOSS",
+      "pnl": -1.54,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "GBPJPY",
+      "dir": "HIGHER",
+      "stake": 3.31,
+      "kind": "LOSS",
+      "pnl": -3.31,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "SNAP",
+      "dir": "LOWER",
+      "stake": 7.12,
+      "kind": "WIN",
+      "pnl": 6.27,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "USDIDR",
+      "dir": "HIGHER",
+      "stake": 1.56,
+      "kind": "WIN",
+      "pnl": 1.37,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "GBPJPY",
+      "dir": "LOWER",
+      "stake": 1.59,
+      "kind": "LOSS",
+      "pnl": -1.59,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "EURUSD",
+      "dir": "LOWER",
+      "stake": 3.42,
+      "kind": "LOSS",
+      "pnl": -3.42,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "GER30",
+      "dir": "LOWER",
+      "stake": 7.36,
+      "kind": "LOSS",
+      "pnl": -7.36,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "GBPJPY",
+      "dir": "LOWER",
+      "stake": 15.84,
+      "kind": "LOSS",
+      "pnl": -15.84,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "GBPUSD",
+      "dir": "LOWER",
+      "stake": 34.1,
+      "kind": "LOSS",
+      "pnl": -34.1,
+      "k": null,
+      "body": null,
+      "opp": false
+    },
+    {
+      "asset": "USDMXN",
+      "dir": "LOWER",
+      "stake": 72.73,
+      "kind": "LOSS",
+      "pnl": -72.73,
+      "k": null,
+      "body": null,
+      "opp": false
+    }
+  ]
+}

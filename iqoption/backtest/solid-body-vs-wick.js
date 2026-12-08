@@ -1,0 +1,61 @@
+// BODY-break vs WICK-break comparison (user 2026-07-05). Both = breakout beyond band → 1..MAXF fades → signal
+// candle B closes past the fade cluster's extreme. WICK = past lowest low / highest high (current live rule).
+// BODY = past lowest body-bottom / highest body-top (min/max of open&close) — shallower, fires earlier/more.
+// Both + ADX DI gate. Reports WR IS/OOS, trades/day, L7 kill@6 replay. OTC-20, 15d.
+const fs = require('fs'), path = require('path');
+const D = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'logs', 'solid-candles.json'), 'utf8'));
+const OTC = new Set([2452,2451,2443,2415,2448,2265,1975,2149,2313,2319,1971,2300,2414,2416,2417,2431,2432,2436,2141,2298]);
+const PAY = 0.885, MAXF = 4;
+const wr = a => { const w=a.filter(Boolean).length,n=a.length; return {w,n,pct:n?100*w/n:0,ci:n?196*Math.sqrt(.25/n):0}; };
+function wilderADX(H,L,C,P=14){ const n=H.length; if(n<2*P+1) return null; let trS=0,pS=0,mS=0;
+  const tr=i=>Math.max(H[i]-L[i],Math.abs(H[i]-C[i-1]),Math.abs(L[i]-C[i-1]));
+  const pdm=i=>(H[i]-H[i-1]>L[i-1]-L[i]&&H[i]-H[i-1]>0)?H[i]-H[i-1]:0;
+  const mdm=i=>(L[i-1]-L[i]>H[i]-H[i-1]&&L[i-1]-L[i]>0)?L[i-1]-L[i]:0;
+  for(let i=1;i<=P;i++){trS+=tr(i);pS+=pdm(i);mS+=mdm(i);}
+  let adx=null,dxSum=0,dxN=0,pdi=0,mdi=0;
+  for(let i=P+1;i<n;i++){trS=trS-trS/P+tr(i);pS=pS-pS/P+pdm(i);mS=mS-mS/P+mdm(i);pdi=trS?100*pS/trS:0;mdi=trS?100*mS/trS:0;const dx=(pdi+mdi)?100*Math.abs(pdi-mdi)/(pdi+mdi):0;if(adx==null){dxSum+=dx;dxN++;if(dxN===P)adx=dxSum/P;}else adx=(adx*(P-1)+dx)/P;}
+  return adx==null?null:{adx,plusDI:pdi,minusDI:mdi};
+}
+const WICK=[], BODY=[]; let days=0,tMin=Infinity,tMax=-Infinity;
+for (const idS of Object.keys(D.bars)) {
+  if (!OTC.has(Number(idS))) continue;
+  const raw=D.bars[idS]; if(!raw||raw.length<300) continue;
+  const M=new Map(); for(const b of raw) M.set(b[0],b);
+  const F=raw.map(b=>b[0]),O=raw.map(b=>b[1]),H=raw.map(b=>b[2]),L=raw.map(b=>b[3]),C=raw.map(b=>b[4]);
+  days=Math.max(days,(F[F.length-1]-F[0])/86400);
+  const adxAt=i=>{ const s=Math.max(0,i-99); return wilderADX(H.slice(s,i+1),L.slice(s,i+1),C.slice(s,i+1)); };
+  const bandsAt=t=>{ let up=null,lo=null; for(let k=2;k<=120&&(up==null||lo==null);k++){ const j=t-k*60,a=M.get(j),a1=M.get(j-60),a2=M.get(j-120),p1=M.get(j+60),p2=M.get(j+120); if(!a||!a1||!a2||!p1||!p2)continue; if(up==null&&a[2]>a1[2]&&a[2]>a2[2]&&a[2]>p1[2]&&a[2]>p2[2])up=a[2]; if(lo==null&&a[3]<a1[3]&&a[3]<a2[3]&&a[3]<p1[3]&&a[3]<p2[3])lo=a[3]; } return {up,lo}; };
+  for (let i=125;i<raw.length-1;i++){
+    if (F[i+1]!==F[i]+60||F[i]!==F[i-1]+60) continue;
+    const oB=O[i],cB=C[i],nxt=C[i+1]; if(nxt===cB) continue;
+    const a=adxAt(i); if(!a) continue;
+    const {up,lo}=bandsAt(F[i]);
+    let wickDone=false, bodyDone=false;
+    for(let nf=1;nf<=MAXF && !(wickDone&&bodyDone);nf++){ const oA=O[i-(nf+1)],cA=C[i-(nf+1)]; if(oA==null) break;
+      if(lo!=null&&cA<lo&&cA<oA&&cB<oB&&a.minusDI>a.adx){ let ok=true,lowWick=Infinity,lowBody=Infinity;
+        for(let k=nf;k>=1;k--){const fo=O[i-k],fc=C[i-k],fl=L[i-k]; if(fc<fo){ok=false;break;} if(fl<lowWick)lowWick=fl; if(Math.min(fo,fc)<lowBody)lowBody=Math.min(fo,fc);}
+        if(ok){ const win=nxt<cB;
+          if(!wickDone&&cB<lowWick){WICK.push({t:F[i],win});wickDone=true;}
+          if(!bodyDone&&cB<lowBody){BODY.push({t:F[i],win});bodyDone=true;} } }
+      if(up!=null&&cA>up&&cA>oA&&cB>oB&&a.plusDI>a.adx){ let ok=true,hiWick=-Infinity,hiBody=-Infinity;
+        for(let k=nf;k>=1;k--){const fo=O[i-k],fc=C[i-k],fh=H[i-k]; if(fc>fo){ok=false;break;} if(fh>hiWick)hiWick=fh; if(Math.max(fo,fc)>hiBody)hiBody=Math.max(fo,fc);}
+        if(ok){ const win=nxt>cB;
+          if(!wickDone&&cB>hiWick){WICK.push({t:F[i],win});wickDone=true;}
+          if(!bodyDone&&cB>hiBody){BODY.push({t:F[i],win});bodyDone=true;} } }
+    }
+    if(WICK.length||BODY.length){ tMin=Math.min(tMin,F[i]); tMax=Math.max(tMax,F[i]); }
+  }
+}
+const SPLIT=tMin+(tMax-tMin)*0.6;
+function replayWL(list){ const s=list.slice().sort((a,b)=>a.t-b.t); let busy=0,streak=0,kills=0,tr=0,bal=1,bal0=1,rung=0,W=0,maxLS=0; const m=2.155;
+  for(const x of s){ if(x.t<busy)continue; busy=x.t+120; tr++; const stake=Math.min(bal,0.005476*bal0*Math.pow(m,rung));
+    if(x.win){W++;bal+=PAY*stake;streak=0;rung=0;bal0=bal;} else {bal-=stake;streak++;rung++;if(streak>maxLS)maxLS=streak;if(streak>=6){kills++;streak=0;rung=0;bal0=bal;}} }
+  return {tr,kills,bal:bal.toFixed(2)}; }
+console.log(`\n===== BODY-break vs WICK-break · both + ADX · OTC-20 · ${days.toFixed(1)}d · BE ~53.2% =====\n`);
+for (const [name,list] of [['WICK-break (live rule)',WICK],['BODY-break (shallower)',BODY]]) {
+  const is=list.filter(s=>s.t<SPLIT),oos=list.filter(s=>s.t>=SPLIT);
+  const ri=wr(is.map(s=>s.win)),ro=wr(oos.map(s=>s.win)),ra=wr(list.map(s=>s.win)); const rep=replayWL(list);
+  console.log(`${name}`);
+  console.log(`  WR: all ${ra.pct.toFixed(1)}% ±${ra.ci.toFixed(1)} (${ra.n}) · IS ${ri.pct.toFixed(1)}% (${ri.n}) · OOS ${ro.pct.toFixed(1)}% (${ro.n}) · ${(ra.n/days).toFixed(0)}/day`);
+  console.log(`  L7 replay: ${rep.tr} taken · kills ${rep.kills} (1 per ${(days/Math.max(rep.kills,.5)).toFixed(1)}d) · bal x${rep.bal}\n`);
+}

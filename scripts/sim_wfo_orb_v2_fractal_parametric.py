@@ -38,10 +38,15 @@ WINDOWS_BY_KEY = {
 }
 
 SYMBOL = "XAUUSD"
-RISK_PCT = 6.0
+RISK_PCT = 9.0   # WFO default = 9% (per feedback_hybrid_wfo_workflow); was stale 6.0
 DEPOSIT = 10_000.0
 N_WORKERS = 6
 SIGNAL_TF = "M5"
+# Fill model for V2 (fractal) pendings. 0=optimistic (legacy, UNREALIZABLE range_high
+# fill), 1=chase (realistic = live EA), 2=pullback-limit. Plain (non-fractal) configs
+# are realizable at any setting. Set ZGB_FILL_MODE=1 for a realistic-execution WFO.
+# See project_orb_fill_model_artifact. Default 0 keeps legacy outputs reproducible.
+FILL_MODE = int(os.environ.get("ZGB_FILL_MODE", "0"))
 
 
 def _to_utc(d):
@@ -74,6 +79,11 @@ def build_grid(session: str = "both") -> list[ORBConfig]:
                                 ldn_enabled=ldn_on, ldn_start_hour=7,
                                 ny_enabled=ny_on, ny_start_hour=13,
                                 fractal_confirm=fc, fractal_width=fw,
+                                # SMA(8,21) cross-exit is a FIXED deployment feature (locked
+                                # V5 winner 2026-05-26, always ON live) — rank WITH it so the
+                                # WFO models the real post-HTP runner behavior. (2026-06-05)
+                                sma_cross_exit=True, sma_cross_fast=8, sma_cross_slow=21,
+                                fill_mode=FILL_MODE,
                                 comment="ORB",
                             ))
     return grid
@@ -132,6 +142,7 @@ def select_robust(per_window, top_n=30, max_candidates=20):
             ny_enabled=True, ny_start_hour=13,
             fractal_confirm=bool(r.get("fractal_confirm", False)),
             fractal_width=int(r.get("fractal_width", 5)),
+            fill_mode=FILL_MODE,
             comment="ORB",
         ))
     return cands
@@ -142,11 +153,16 @@ def main():
     ap.add_argument("--window-key", required=True, choices=list(WINDOWS_BY_KEY))
     ap.add_argument("--session", choices=["both", "ldn", "ny"], default="both",
                     help="Session isolation: both (default), ldn-only, or ny-only.")
+    ap.add_argument("--signal-tf", default="M5", choices=["M5", "M15", "M30", "H1"],
+                    help="Signal timeframe for range/fractal/SMA (default M5).")
     args = ap.parse_args()
+    signal_tf = args.signal_tf
     WINDOWS = WINDOWS_BY_KEY[args.window_key]
     spread_env = os.environ.get("ZGB_SPREAD_PTS_OVERRIDE", "60")
     _sfx = "" if args.session == "both" else f"_{args.session}"
-    out_name = f"wfo_orb_v2_{args.window_key}_spread{spread_env}{_sfx}"
+    _tfx = "" if signal_tf == "M5" else f"_{signal_tf.lower()}"
+    _fmx = "" if FILL_MODE == 0 else f"_fm{FILL_MODE}"
+    out_name = f"wfo_orb_v2_{args.window_key}_spread{spread_env}{_sfx}{_tfx}{_fmx}"
     OUT_DIR = ROOT / "output" / out_name
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -167,7 +183,7 @@ def main():
         t0 = time.time()
         df = run_sweep(configs, SYMBOL, _to_utc(is_s), _to_utc(is_e),
                        meta, initial_balance=DEPOSIT, n_workers=N_WORKERS,
-                       cache_path=cache, window_label=f"IS-{label}", signal_tf=SIGNAL_TF)
+                       cache_path=cache, window_label=f"IS-{label}", signal_tf=signal_tf)
         is_per[label] = df
         print(f"[WIN] IS-{label} done in {time.time()-t0:.0f}s ({len(df)} rows)", flush=True)
 
@@ -181,7 +197,7 @@ def main():
         df = run_sweep(cands, SYMBOL, _to_utc(oos_s), _to_utc(oos_e),
                        meta, initial_balance=DEPOSIT,
                        n_workers=min(N_WORKERS, len(cands)),
-                       cache_path=cache, window_label=f"OOS-{label}", signal_tf=SIGNAL_TF)
+                       cache_path=cache, window_label=f"OOS-{label}", signal_tf=signal_tf)
         oos_per[label] = df
         print(f"[OOS] OOS-{label} done in {time.time()-t0:.0f}s", flush=True)
 

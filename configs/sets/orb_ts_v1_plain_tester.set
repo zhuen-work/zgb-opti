@@ -1,0 +1,111 @@
+; ORB_TS PRODUCTION (plain breakout) - 4 ORB (M15, fractal OFF) + 4 TS (H4). BROKER hrs (tester only).
+; ORB = PLAIN breakout (resting stop @ range_high = realizable). Fractal-confirm is a
+;   live-fill LIABILITY and is OFF (see project_orb_fill_model_artifact). Realistic-WFO
+;   plain winners R90/SL700/RR4.0-2.5 (+ S4 SL400). ORB risk 1.125%/stream (4.5%).
+; Caps: session 4.5% + day-outer 9.0% (realized-only, value-additive on plain breakout).
+; TS = H4 momentum - DISABLED in v1 (dragged in the Feb-Jun validation window; re-enable
+;   the _TS_S{i}_Enabled flags for the regime-diversification bet). Use with ea/ORB_TS.ex5.
+
+; ===== Account / sizing =====
+_CapitalProtectionAmount=0.0||0.0||1||0.0||0.0||N
+_LotMode=1||1||1||1||1||N
+TierBase=2000||2000||1||2000||2000||N
+LotStep=0.01||0.01||1||0.01||0.01||N
+_MaxSpreadPts=60||60||1||60||60||N
+_GlobalDailyLossPct=9.0||9.0||1||9.0||9.0||N
+_SessionCapLossPct=4.5||4.5||1||4.5||4.5||N
+
+; ===== ORB engine globals =====
+_ORB_RiskPct=1.125||1.125||1||1.125||1.125||N
+_ORB_EntryTF=15
+_ORB_MinRangePts=0||0||1||0||0||N
+_ORB_MaxRangePts=999999||999999||1||999999||999999||N
+_ORB_LDN_Enabled=true
+_ORB_LDN_StartHour=7||7||1||7||7||N
+_ORB_NY_Enabled=true
+_ORB_NY_StartHour=13||13||1||13||13||N
+_ORB_SMA_CrossExit=true
+_ORB_SMA_FastPeriod=8||8||1||8||8||N
+_ORB_SMA_SlowPeriod=21||21||1||21||21||N
+
+; ----- ORB S1 (ORB_S1) plain breakout -----
+_ORB_S1_Enabled=true
+_ORB_S1_Magic=1111||1111||1||1111||1111||N
+_ORB_S1_Comment=ORB_S1
+_ORB_S1_RangeMinutes=90||90||1||90||90||N
+_ORB_S1_FixedSL_Pts=700||700||1||700||700||N
+_ORB_S1_RR_Ratio=4.0||4.0||1||4.0||4.0||N
+_ORB_S1_HalfTP_Ratio=0.4||0.4||1||0.4||0.4||N
+_ORB_S1_PendingExpireMinutes=240||240||1||240||240||N
+_ORB_S1_FractalConfirm=false
+_ORB_S1_FractalWidth=5||5||1||5||5||N
+
+; ----- ORB S2 (ORB_S2) plain breakout -----
+_ORB_S2_Enabled=true
+_ORB_S2_Magic=2222||2222||1||2222||2222||N
+_ORB_S2_Comment=ORB_S2
+_ORB_S2_RangeMinutes=90||90||1||90||90||N
+_ORB_S2_FixedSL_Pts=700||700||1||700||700||N
+_ORB_S2_RR_Ratio=3.0||3.0||1||3.0||3.0||N
+_ORB_S2_HalfTP_Ratio=0.0||0.0||1||0.0||0.0||N
+_ORB_S2_PendingExpireMinutes=240||240||1||240||240||N
+_ORB_S2_FractalConfirm=false
+_ORB_S2_FractalWidth=5||5||1||5||5||N
+
+; ----- ORB S3 (ORB_S3) plain breakout -----
+_ORB_S3_Enabled=true
+_ORB_S3_Magic=3333||3333||1||3333||3333||N
+_ORB_S3_Comment=ORB_S3
+_ORB_S3_RangeMinutes=90||90||1||90||90||N
+_ORB_S3_FixedSL_Pts=700||700||1||700||700||N
+_ORB_S3_RR_Ratio=2.5||2.5||1||2.5||2.5||N
+_ORB_S3_HalfTP_Ratio=0.0||0.0||1||0.0||0.0||N
+_ORB_S3_PendingExpireMinutes=240||240||1||240||240||N
+_ORB_S3_FractalConfirm=false
+_ORB_S3_FractalWidth=5||5||1||5||5||N
+
+; ----- ORB S4 (ORB_S4) plain breakout -----
+_ORB_S4_Enabled=true
+_ORB_S4_Magic=4444||4444||1||4444||4444||N
+_ORB_S4_Comment=ORB_S4
+_ORB_S4_RangeMinutes=90||90||1||90||90||N
+_ORB_S4_FixedSL_Pts=400||400||1||400||400||N
+_ORB_S4_RR_Ratio=3.5||3.5||1||3.5||3.5||N
+_ORB_S4_HalfTP_Ratio=0.4||0.4||1||0.4||0.4||N
+_ORB_S4_PendingExpireMinutes=240||240||1||240||240||N
+_ORB_S4_FractalConfirm=false
+_ORB_S4_FractalWidth=5||5||1||5||5||N
+
+; ===== TS engine globals =====
+_TS_RiskPct=0.75||0.75||1||0.75||0.75||N
+_TS_SignalTF=16388
+_TS_ATRPeriod=14||14||1||14||14||N
+
+; ----- TS S1 (TS_S1) -----
+_TS_S1_Enabled=false
+_TS_S1_Magic=7111||7111||1||7111||7111||N
+_TS_S1_Comment=TS_S1
+_TS_S1_N=10||10||1||10||10||N
+_TS_S1_SLATRMult=4.0||4.0||1||4.0||4.0||N
+
+; ----- TS S2 (TS_S2) -----
+_TS_S2_Enabled=false
+_TS_S2_Magic=7222||7222||1||7222||7222||N
+_TS_S2_Comment=TS_S2
+_TS_S2_N=10||10||1||10||10||N
+_TS_S2_SLATRMult=3.5||3.5||1||3.5||3.5||N
+
+; ----- TS S3 (TS_S3) -----
+_TS_S3_Enabled=false
+_TS_S3_Magic=7333||7333||1||7333||7333||N
+_TS_S3_Comment=TS_S3
+_TS_S3_N=30||30||1||30||30||N
+_TS_S3_SLATRMult=4.0||4.0||1||4.0||4.0||N
+
+; ----- TS S4 (TS_S4) -----
+_TS_S4_Enabled=false
+_TS_S4_Magic=7444||7444||1||7444||7444||N
+_TS_S4_Comment=TS_S4
+_TS_S4_N=27||27||1||27||27||N
+_TS_S4_SLATRMult=4.0||4.0||1||4.0||4.0||N
+

@@ -1,0 +1,29 @@
+{
+ "ts": "2026-07-14T07:28:00.683Z",
+ "balance": 0,
+ "startBalance": 129.49,
+ "peakBalance": 135.04360000000003,
+ "lossStreak": 6,
+ "maxLossStreak": 6,
+ "nextStake": 0,
+ "wins": 4,
+ "maxWins": 99999,
+ "session": {
+  "W": 4,
+  "L": 11,
+  "T": 0,
+  "pnl": -129.49
+ },
+ "last": {
+  "kind": "LOSS",
+  "asset": "USDMXN",
+  "dir": "LOWER",
+  "stake": 72.73,
+  "pnl": -72.73
+ },
+ "target": 150,
+ "strategy": "run-follow",
+ "mode": "L6",
+ "ml": null,
+ "stream": null
+}

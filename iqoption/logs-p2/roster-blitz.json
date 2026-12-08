@@ -1,0 +1,22 @@
+{
+  "76": "EURUSD-OTC",
+  "1971": "SP500-OTC",
+  "1975": "SHIBUSD-OTC",
+  "2045": "FR40-OTC",
+  "2098": "INTEL-OTC",
+  "2103": "MCDON-OTC",
+  "2105": "NIKE-OTC",
+  "2113": "AUDJPY-OTC",
+  "2117": "EURCAD-OTC",
+  "2123": "USDSEK-OTC",
+  "2141": "JUPUSD-OTC",
+  "2149": "DOTUSD-OTC",
+  "2186": "USDARS-OTC",
+  "2188": "USDDOP-OTC",
+  "2415": "COFFEE-OTC",
+  "2430": "LUNA-OTC",
+  "2443": "SpaceX-OTC",
+  "2448": "HYPE-OTC",
+  "2451": "Anthropic-OTC",
+  "2452": "OpenAI-OTC"
+}

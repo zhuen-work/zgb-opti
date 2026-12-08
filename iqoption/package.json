@@ -1,0 +1,21 @@
+{
+  "name": "zgb-iqoption",
+  "private": true,
+  "description": "CDP/WS tooling, auto-trader, and backtests for the IQ Option canvas trade room",
+  "scripts": {
+    "live": "ACCOUNT=live MART_MODE=L6 node src/autotrader.js",
+    "live-resume": "ACCOUNT=live MART_MODE=L6 RESUME=1 node src/autotrader.js",
+    "demo": "ACCOUNT=demo MART_MODE=L6 node src/autotrader.js",
+    "demo-resume": "ACCOUNT=demo MART_MODE=L6 RESUME=1 node src/autotrader.js",
+    "dry": "DRY_RUN=1 node src/autotrader.js",
+    "watchdog": "node tools/watchdog.js",
+    "continuum": "node tools/continuum.js",
+    "recent": "node tools/recent.js",
+    "reconcile": "node tools/reconcile.js",
+    "check-feed": "node tools/check-feed.js",
+    "check-price": "node tools/check-price.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.60.0"
+  }
+}

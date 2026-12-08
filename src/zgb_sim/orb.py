@@ -90,6 +90,21 @@ class ORBConfig:
     # Defaults preserve V3 behavior (3, 5). Constraint: fast < slow, fast >= 2.
     sma_cross_fast: int = 3
     sma_cross_slow: int = 5
+    # close_pos directional gate: place only the side indicated by where price sits in
+    # the range at close. close_pos>=dir_upper -> BUY-only; <=dir_lower -> SELL-only;
+    # in between -> both (no clear signal). dir_gate=False -> place both (current behaviour).
+    dir_gate: bool = False
+    dir_upper: float = 0.66
+    dir_lower: float = 0.34
+    # Fill model for V2 (fractal-confirm) pendings. By arming time price is already
+    # PAST the entry, so a stop can't fill at range_high. (Plain resting stops are
+    # unaffected — they keep the realizable range_high fill.)
+    #   0 = optimistic/legacy: fill at range_high (UNREALIZABLE — inflates the edge).
+    #   1 = chase: fill at market (ask/bid) once armed, SL/TP re-anchored to the fill
+    #       (reproduces the live EA — the realistic worst case).
+    #   2 = pullback-limit: fill at range_high only if price retraces to it before
+    #       expiry (the realizable favorable-fill variant; skips no-pullback breakouts).
+    fill_mode: int = 0
     comment: str = "ORB"
 
 

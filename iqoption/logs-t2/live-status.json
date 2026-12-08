@@ -1,0 +1,29 @@
+{
+ "ts": "2026-07-11T12:47:00.482Z",
+ "balance": 151.39,
+ "startBalance": 136.74,
+ "peakBalance": 151.38940000000005,
+ "lossStreak": 0,
+ "maxLossStreak": 6,
+ "nextStake": 1.78,
+ "wins": 10,
+ "maxWins": 99999,
+ "session": {
+  "W": 10,
+  "L": 11,
+  "T": 1,
+  "pnl": 14.65
+ },
+ "last": {
+  "kind": "WIN",
+  "asset": "OpenAI-OTC",
+  "dir": "HIGHER",
+  "stake": 1.75,
+  "pnl": 1.52
+ },
+ "target": 150,
+ "strategy": "run-follow",
+ "mode": "L6",
+ "ml": null,
+ "stream": null
+}

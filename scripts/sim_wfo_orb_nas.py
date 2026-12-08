@@ -48,19 +48,19 @@ PENDING_EXPIRE_MIN = 240
 MIN_RANGE_PTS = 600
 MAX_RANGE_PTS = 15000
 
-from zgb_sim.wfo_helpers import (WINDOWS_MAY9 as WINDOWS, rank_with_p0,
+from zgb_sim.wfo_helpers import (WINDOWS_JUN06 as WINDOWS, rank_with_p0,
                                   print_phase_d_with_p0, select_winner_with_p0,
                                   check_winner_boundaries, print_boundary_check)
 
-PREWARM_START = date(2026, 2, 19)   # 2-day pad before W1 IS start (Feb 21)
-PREWARM_END   = date(2026, 5,  9)
+PREWARM_START = date(2026, 3, 19)   # 2-day pad before W1 IS start (Mar 21)
+PREWARM_END   = date(2026, 6,  6)
 
 
 def session_flags(session: str):
     return (session in ("ldn", "both"), session in ("ny", "both"))
 
 
-DATE_TAG = "may9"
+DATE_TAG = "jun06"
 
 def out_dir_for(session: str) -> Path:
     if session == "both":
@@ -212,10 +212,10 @@ def sanity_et(cfg: ORBConfig, meta: SymbolMeta, session_label: str = "ORB"):
     print("\n" + "=" * 72)
     from zgb_sim.tick_loader import SYMBOL_DEFAULT_SPREAD_PTS
     sp = SYMBOL_DEFAULT_SPREAD_PTS.get(SYMBOL, "?")
-    print(f"  SANITY ET {session_label} (Apr 1 -> May 9, $10k, 3% risk, {sp}pt friction)")
+    print(f"  SANITY ET {session_label} (May 2 -> Jun 6, $10k, 3% risk, {sp}pt friction)")
     print("=" * 72)
-    full_start = _to_utc(date(2026, 4, 1))
-    full_end = _to_utc(date(2026, 5, 9))
+    full_start = _to_utc(date(2026, 5, 2))
+    full_end = _to_utc(date(2026, 6, 6))
     ticks = load_ticks(SYMBOL, full_start, full_end)
     m1 = load_bars(SYMBOL, "M1", full_start, full_end)
     m5 = load_bars(SYMBOL, "M5", full_start, full_end)

@@ -1,0 +1,1199 @@
+[lock] acquired (PID 41160)
+autotrader [LIVE] starting (no-reload, 20 assets)...
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[self-subscribe] candle subs sent for 20 assets (BLITZ: payouts via initialization-data)
+[rf-psar] SP500-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] INTEL-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+SEED EURUSD-OTC=601 SP500-OTC=601 SHIBUSD-OTC=601 FR40-OTC=601 INTEL-OTC=601 MCDON-OTC=601 NIKE-OTC=601 AUDJPY-OTC=601 EURCAD-OTC=601 USDSEK-OTC=601 JUPUSD-OTC=601 DOTUSD-OTC=601 USDARS-OTC=601 USDDOP-OTC=601 COFFEE-OTC=601 LUNA-OTC=601 SpaceX-OTC=601 HYPE-OTC=601 Anthropic-OTC=601 OpenAI-OTC=601 balance=$100
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] AUDJPY-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDARS-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] Anthropic-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 174.34819
+SIGNAL [run-follow] Anthropic-OTC HIGHER payout=88% close=174.348  stake=$1.17
+PAPER PLACE Anthropic-OTC HIGHER $1.17 entryFrom=1783750080 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN Anthropic-OTC HIGHER $1.17 +$1.03 · bal $101.03 · streak 0/6 next $1.17 · session 1W/0L +$1.03 · wins 1/99999 · ~40 to $150
+[resub] Anthropic-OTC no instrument_index — skip
+[run-follow] USDSEK-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 9.44253
+SIGNAL [run-follow] USDSEK-OTC HIGHER payout=87% close=9.443  stake=$1.17
+PAPER PLACE USDSEK-OTC HIGHER $1.17 entryFrom=1783750200 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=1 lossStreak=0 bal~$101.03 stake=$1.17 pos=USDSEK-OTC HIGHER · flow: 1500 evals 2 sigs 0 skips /5min
+RESULT LOSS USDSEK-OTC HIGHER $1.17 $-1.17 · bal $99.86 · streak 1/6 next $2.52 · session 1W/1L $-0.14 · wins 1/99999 · ~41 to $150
+[resub] USDSEK-OTC no instrument_index — skip
+[run-follow] AUDJPY-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 111.92046
+SIGNAL [run-follow] AUDJPY-OTC HIGHER payout=87% close=111.920  stake=$2.52
+PAPER PLACE AUDJPY-OTC HIGHER $2.52 entryFrom=1783750320 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS AUDJPY-OTC HIGHER $2.52 $-2.52 · bal $97.34 · streak 2/6 next $5.42 · session 1W/2L $-2.66 · wins 1/99999 · ~44 to $150
+[resub] AUDJPY-OTC no instrument_index — skip
+[rf-psar] SHIBUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] NIKE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] JUPUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] USDDOP-OTC LOWER · 3 consecutive RED candles · boundary · live 61.40065
+[skip USDDOP-OTC] LOWER payout=86% blitzFresh=true edgeOK=true
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SP500-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] EURUSD-OTC LOWER · 3 consecutive RED candles · boundary · live 1.15206
+[rf-psar] MCDON-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+SIGNAL [run-follow] EURUSD-OTC LOWER payout=87% close=1.152  stake=$5.42
+PAPER PLACE EURUSD-OTC LOWER $5.42 entryFrom=1783750560 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=1 lossStreak=2 bal~$97.34 stake=$5.42 pos=EURUSD-OTC LOWER · flow: 2440 evals 3 sigs 1 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN EURUSD-OTC LOWER $5.42 +$4.72 · bal $102.06 · streak 0/6 next $1.19 · session 2W/2L +$2.06 · wins 2/99999 · ~39 to $150
+[resub] EURUSD-OTC no instrument_index — skip
+[rf-psar] FR40-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] COFFEE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] AUDJPY-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] INTEL-OTC LOWER · 3 consecutive RED candles · boundary · live 63.00750
+[run-follow] MCDON-OTC LOWER · 3 consecutive RED candles · boundary · live 398.97500
+[rf-psar] USDDOP-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] OpenAI-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+SIGNAL [run-follow] INTEL-OTC LOWER payout=87% close=63.008  stake=$1.19
+PAPER PLACE INTEL-OTC LOWER $1.19 entryFrom=1783750800 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=2 lossStreak=0 bal~$102.06 stake=$1.19 pos=INTEL-OTC LOWER · flow: 2400 evals 2 sigs 0 skips /5min
+RESULT WIN INTEL-OTC LOWER $1.19 +$1.04 · bal $103.09 · streak 0/6 next $1.20 · session 3W/2L +$3.09 · wins 3/99999 · ~38 to $150 · ETA ~17:23 MYT (182m)
+[resub] INTEL-OTC no instrument_index — skip
+[rf-psar] SpaceX-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] Anthropic-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] FR40-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] AUDJPY-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 111.68608
+SIGNAL [run-follow] AUDJPY-OTC HIGHER payout=87% close=111.686  stake=$1.20
+PAPER PLACE AUDJPY-OTC HIGHER $1.20 entryFrom=1783750980 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN AUDJPY-OTC HIGHER $1.20 +$1.04 · bal $104.13 · streak 0/6 next $1.22 · session 4W/2L +$4.13 · wins 4/99999 · ~36 to $150 · ETA ~17:11 MYT (166m)
+[resub] AUDJPY-OTC no instrument_index — skip
+[rf-psar] USDSEK-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] JUPUSD-OTC LOWER · 3 consecutive RED candles · boundary · live 0.15019
+SIGNAL [run-follow] JUPUSD-OTC LOWER payout=87% close=0.150  stake=$1.22
+PAPER PLACE JUPUSD-OTC LOWER $1.22 entryFrom=1783751100 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=4 lossStreak=0 bal~$104.13 stake=$1.22 pos=JUPUSD-OTC LOWER · flow: 1220 evals 2 sigs 0 skips /5min
+RESULT LOSS JUPUSD-OTC LOWER $1.22 $-1.22 · bal $102.91 · streak 1/6 next $2.63 · session 4W/3L +$2.91 · wins 4/99999 · ~38 to $150 · ETA ~19:01 MYT (274m)
+[resub] JUPUSD-OTC no instrument_index — skip
+[rf-psar] Anthropic-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] EURUSD-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung1) · boundary · live 1.15135
+[rf-psar] SP500-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] SHIBUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] NIKE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+SIGNAL [run-follow] EURUSD-OTC LOWER payout=87% close=1.151  stake=$2.63
+PAPER PLACE EURUSD-OTC LOWER $2.63 entryFrom=1783751280 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS EURUSD-OTC LOWER $2.63 $-2.63 · bal $100.28 · streak 2/6 next $5.66 · session 4W/4L +$0.28 · wins 4/99999 · ~40 to $150 · ETA ~23:42 MYT (3432m)
+[resub] EURUSD-OTC no instrument_index — skip
+[rf-psar] FR40-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] INTEL-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] JUPUSD-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 0.15124
+[rf-psar] DOTUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDDOP-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] SpaceX-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 122.71841
+SIGNAL [run-follow] SpaceX-OTC HIGHER payout=88% close=122.718  stake=$5.66
+PAPER PLACE SpaceX-OTC HIGHER $5.66 entryFrom=1783751460 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=4 lossStreak=2 bal~$100.28 stake=$5.66 pos=SpaceX-OTC HIGHER · flow: 2420 evals 3 sigs 0 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN SpaceX-OTC HIGHER $5.66 +$4.98 · bal $105.27 · streak 0/6 next $1.23 · session 5W/4L +$5.27 · wins 5/99999 · ~36 to $150 · ETA ~17:48 MYT (195m)
+[resub] SpaceX-OTC no instrument_index — skip
+[rf-psar] USDARS-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] JUPUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] DOTUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] COFFEE-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 319.72737
+[skip COFFEE-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] EURUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] LUNA-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=5 lossStreak=0 bal~$105.27 stake=$1.23 pos=flat · flow: 4760 evals 1 sigs 1 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] JUPUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] SpaceX-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SHIBUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] NIKE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] EURCAD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] EURUSD-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 1.15224
+[rf-psar] AUDJPY-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDSEK-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] OpenAI-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+SIGNAL [run-follow] EURUSD-OTC HIGHER payout=87% close=1.152  stake=$1.23
+PAPER PLACE EURUSD-OTC HIGHER $1.23 entryFrom=1783752060 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=5 lossStreak=0 bal~$105.27 stake=$1.23 pos=EURUSD-OTC HIGHER · flow: 4780 evals 1 sigs 0 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS EURUSD-OTC HIGHER $1.23 $-1.23 · bal $104.04 · streak 1/6 next $2.65 · session 5W/5L +$4.04 · wins 5/99999 · ~37 to $150 · ETA ~20:58 MYT (376m)
+[resub] EURUSD-OTC no instrument_index — skip
+[rf-psar] SHIBUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDARS-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] SpaceX-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] EURUSD-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 1.15182
+[rf-psar] NIKE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDDOP-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] COFFEE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+SIGNAL [run-follow] EURUSD-OTC HIGHER payout=87% close=1.152  stake=$2.65
+PAPER PLACE EURUSD-OTC HIGHER $2.65 entryFrom=1783752240 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN EURUSD-OTC HIGHER $2.65 +$2.31 · bal $106.34 · streak 0/6 next $1.25 · session 6W/5L +$6.34 · wins 6/99999 · ~34 to $150 · ETA ~18:53 MYT (248m)
+[resub] EURUSD-OTC no instrument_index — skip
+[rf-psar] INTEL-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] EURCAD-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 1.60963
+SIGNAL [run-follow] EURCAD-OTC HIGHER payout=87% close=1.610  stake=$1.25
+PAPER PLACE EURCAD-OTC HIGHER $1.25 entryFrom=1783752360 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=6 lossStreak=0 bal~$106.34 stake=$1.25 pos=EURCAD-OTC HIGHER · flow: 1240 evals 2 sigs 0 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN EURCAD-OTC HIGHER $1.25 +$1.09 · bal $107.43 · streak 0/6 next $1.25 · session 7W/5L +$7.43 · wins 7/99999 · ~34 to $150 · ETA ~18:25 MYT (218m)
+[resub] EURCAD-OTC no instrument_index — skip
+[rf-psar] EURUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] JUPUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] Anthropic-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] OpenAI-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 133.97628
+SIGNAL [run-follow] OpenAI-OTC HIGHER payout=88% close=133.976  stake=$1.25
+PAPER PLACE OpenAI-OTC HIGHER $1.25 entryFrom=1783752480 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS OpenAI-OTC HIGHER $1.25 $-1.25 · bal $106.18 · streak 1/6 next $2.69 · session 7W/6L +$6.18 · wins 7/99999 · ~35 to $150 · ETA ~19:33 MYT (283m)
+[resub] OpenAI-OTC no instrument_index — skip
+[rf-psar] SHIBUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDSEK-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] LUNA-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SP500-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] FR40-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDARS-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=7 lossStreak=1 bal~$106.18 stake=$2.69 pos=flat · flow: 2400 evals 1 sigs 0 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] NIKE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] AUDJPY-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 111.76382
+[rf-psar] JUPUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+SIGNAL [run-follow] AUDJPY-OTC HIGHER payout=87% close=111.764  stake=$2.69
+PAPER PLACE AUDJPY-OTC HIGHER $2.69 entryFrom=1783752780 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN AUDJPY-OTC HIGHER $2.69 +$2.34 · bal $108.52 · streak 0/6 next $1.26 · session 8W/6L +$8.52 · wins 8/99999 · ~33 to $150 · ETA ~18:33 MYT (219m)
+[resub] AUDJPY-OTC no instrument_index — skip
+[run-follow] SpaceX-OTC LOWER · 3 consecutive RED candles · boundary · live 128.44117
+SIGNAL [run-follow] SpaceX-OTC LOWER payout=88% close=128.441  stake=$1.26
+PAPER PLACE SpaceX-OTC LOWER $1.26 entryFrom=1783752900 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=8 lossStreak=0 bal~$108.52 stake=$1.26 pos=SpaceX-OTC LOWER · flow: 1240 evals 2 sigs 0 skips /5min
+RESULT WIN SpaceX-OTC LOWER $1.26 +$1.11 · bal $109.63 · streak 0/6 next $1.28 · session 9W/6L +$9.63 · wins 9/99999 · ~32 to $150 · ETA ~18:13 MYT (197m)
+[resub] SpaceX-OTC no instrument_index — skip
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SHIBUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] MCDON-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 404.46500
+[rf-psar] DOTUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDDOP-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+SIGNAL [run-follow] MCDON-OTC HIGHER payout=87% close=404.465  stake=$1.28
+PAPER PLACE MCDON-OTC HIGHER $1.28 entryFrom=1783753080 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN MCDON-OTC HIGHER $1.28 +$1.11 · bal $110.74 · streak 0/6 next $1.29 · session 10W/6L +$10.74 · wins 10/99999 · ~31 to $150 · ETA ~18:02 MYT (183m)
+[resub] MCDON-OTC no instrument_index — skip
+[rf-psar] EURCAD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] SpaceX-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 127.99753
+SIGNAL [run-follow] SpaceX-OTC HIGHER payout=88% close=127.998  stake=$1.29
+PAPER PLACE SpaceX-OTC HIGHER $1.29 entryFrom=1783753200 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=10 lossStreak=0 bal~$110.74 stake=$1.29 pos=SpaceX-OTC HIGHER · flow: 1220 evals 2 sigs 0 skips /5min
+RESULT WIN SpaceX-OTC HIGHER $1.29 +$1.14 · bal $111.88 · streak 0/6 next $1.31 · session 11W/6L +$11.88 · wins 11/99999 · ~29 to $150 · ETA ~17:48 MYT (167m)
+[resub] SpaceX-OTC no instrument_index — skip
+[run-follow] INTEL-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 62.83550
+[rf-psar] USDSEK-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] USDDOP-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 61.85235
+[skip USDDOP-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[rf-psar] COFFEE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+SIGNAL [run-follow] INTEL-OTC HIGHER payout=87% close=62.836  stake=$1.31
+PAPER PLACE INTEL-OTC HIGHER $1.31 entryFrom=1783753320 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS INTEL-OTC HIGHER $1.31 $-1.31 · bal $110.57 · streak 1/6 next $2.82 · session 11W/7L +$10.57 · wins 11/99999 · ~31 to $150 · ETA ~18:25 MYT (201m)
+[resub] INTEL-OTC no instrument_index — skip
+[rf-psar] FR40-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] JUPUSD-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung1) · boundary · live 0.14191
+SIGNAL [run-follow] JUPUSD-OTC LOWER payout=87% close=0.142  stake=$2.82
+PAPER PLACE JUPUSD-OTC LOWER $2.82 entryFrom=1783753440 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN JUPUSD-OTC LOWER $2.82 +$2.45 · bal $113.02 · streak 0/6 next $1.32 · session 12W/7L +$13.02 · wins 12/99999 · ~29 to $150 · ETA ~17:45 MYT (159m)
+[resub] JUPUSD-OTC no instrument_index — skip
+[rf-psar] SP500-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] SHIBUSD-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 0.00263
+[rf-psar] SpaceX-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] OpenAI-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 134.33197
+SIGNAL [run-follow] OpenAI-OTC HIGHER payout=88% close=134.332  stake=$1.32
+PAPER PLACE OpenAI-OTC HIGHER $1.32 entryFrom=1783753560 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=12 lossStreak=0 bal~$113.02 stake=$1.32 pos=OpenAI-OTC HIGHER · flow: 60 evals 5 sigs 1 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS OpenAI-OTC HIGHER $1.32 $-1.32 · bal $111.70 · streak 1/6 next $2.84 · session 12W/8L +$11.70 · wins 12/99999 · ~30 to $150 · ETA ~18:17 MYT (190m)
+[resub] OpenAI-OTC no instrument_index — skip
+[run-follow] AUDJPY-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 111.64007
+[rf-psar] LUNA-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+SIGNAL [run-follow] AUDJPY-OTC HIGHER payout=87% close=111.640  stake=$2.84
+PAPER PLACE AUDJPY-OTC HIGHER $2.84 entryFrom=1783753680 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN AUDJPY-OTC HIGHER $2.84 +$2.47 · bal $114.17 · streak 0/6 next $1.34 · session 13W/8L +$14.17 · wins 13/99999 · ~27 to $150 · ETA ~17:41 MYT (152m)
+[resub] AUDJPY-OTC no instrument_index — skip
+[rf-psar] NIKE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] DOTUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SP500-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] EURCAD-OTC LOWER · 3 consecutive RED candles · boundary · live 1.60997
+SIGNAL [run-follow] EURCAD-OTC LOWER payout=87% close=1.610  stake=$1.34
+PAPER PLACE EURCAD-OTC LOWER $1.34 entryFrom=1783753860 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=13 lossStreak=0 bal~$114.17 stake=$1.34 pos=EURCAD-OTC LOWER · flow: 1220 evals 2 sigs 0 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS EURCAD-OTC LOWER $1.34 $-1.34 · bal $112.83 · streak 1/6 next $2.88 · session 13W/9L +$12.83 · wins 13/99999 · ~29 to $150 · ETA ~18:15 MYT (182m)
+[resub] EURCAD-OTC no instrument_index — skip
+[rf-psar] LUNA-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] EURUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] AUDJPY-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] NIKE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] INTEL-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] SpaceX-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=13 lossStreak=1 bal~$112.83 stake=$2.88 pos=flat · flow: 4760 evals 0 sigs 0 skips /5min
+[rf-psar] SHIBUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] MCDON-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] Anthropic-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung1) · boundary · live 173.17945
+SIGNAL [run-follow] Anthropic-OTC LOWER payout=88% close=173.179  stake=$2.88
+PAPER PLACE Anthropic-OTC LOWER $2.88 entryFrom=1783754220 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS Anthropic-OTC LOWER $2.88 $-2.88 · bal $109.95 · streak 2/6 next $6.20 · session 13W/10L +$9.95 · wins 13/99999 · ~31 to $150 · ETA ~19:56 MYT (278m)
+[resub] Anthropic-OTC no instrument_index — skip
+[rf-psar] INTEL-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] JUPUSD-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 0.14497
+SIGNAL [run-follow] JUPUSD-OTC HIGHER payout=87% close=0.145  stake=$6.20
+PAPER PLACE JUPUSD-OTC HIGHER $6.20 entryFrom=1783754400 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=13 lossStreak=2 bal~$109.95 stake=$6.20 pos=JUPUSD-OTC HIGHER · flow: 1240 evals 2 sigs 0 skips /5min
+RESULT WIN JUPUSD-OTC HIGHER $6.20 +$5.39 · bal $115.34 · streak 0/6 next $1.35 · session 14W/10L +$15.34 · wins 14/99999 · ~26 to $150 · ETA ~18:04 MYT (163m)
+[resub] JUPUSD-OTC no instrument_index — skip
+[rf-psar] NIKE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] USDSEK-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 9.45073
+[run-follow] COFFEE-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 323.84042
+[skip COFFEE-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+SIGNAL [run-follow] USDSEK-OTC HIGHER payout=87% close=9.451  stake=$1.35
+PAPER PLACE USDSEK-OTC HIGHER $1.35 entryFrom=1783754520 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS USDSEK-OTC HIGHER $1.35 $-1.35 · bal $113.99 · streak 1/6 next $2.91 · session 14W/11L +$13.99 · wins 14/99999 · ~27 to $150 · ETA ~18:34 MYT (190m)
+[resub] USDSEK-OTC no instrument_index — skip
+[rf-psar] SpaceX-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SHIBUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] INTEL-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 64.80150
+[run-follow] JUPUSD-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 0.14261
+[rf-psar] USDARS-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] LUNA-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] Anthropic-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+SIGNAL [run-follow] INTEL-OTC HIGHER payout=87% close=64.802  stake=$2.91
+PAPER PLACE INTEL-OTC HIGHER $2.91 entryFrom=1783754700 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=14 lossStreak=1 bal~$113.99 stake=$2.91 pos=INTEL-OTC HIGHER · flow: 1240 evals 4 sigs 1 skips /5min
+RESULT WIN INTEL-OTC HIGHER $2.91 +$2.53 · bal $116.53 · streak 0/6 next $1.37 · session 15W/11L +$16.53 · wins 15/99999 · ~25 to $150 · ETA ~18:02 MYT (156m)
+[resub] INTEL-OTC no instrument_index — skip
+[rf-psar] COFFEE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] INTEL-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 65.36250
+[rf-psar] NIKE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] Anthropic-OTC LOWER · 3 consecutive RED candles · boundary · live 173.53442
+[rf-psar] OpenAI-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+SIGNAL [run-follow] Anthropic-OTC LOWER payout=88% close=173.534  stake=$1.37
+PAPER PLACE Anthropic-OTC LOWER $1.37 entryFrom=1783754880 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS Anthropic-OTC LOWER $1.37 $-1.37 · bal $115.16 · streak 1/6 next $2.95 · session 15W/12L +$15.16 · wins 15/99999 · ~27 to $150 · ETA ~18:33 MYT (184m)
+[resub] Anthropic-OTC no instrument_index — skip
+[run-follow] SP500-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 7542.71325
+[rf-psar] EURCAD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] DOTUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] LUNA-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+SIGNAL [run-follow] SP500-OTC HIGHER payout=87% close=7542.713  stake=$2.95
+PAPER PLACE SP500-OTC HIGHER $2.95 entryFrom=1783755000 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=15 lossStreak=1 bal~$115.16 stake=$2.95 pos=SP500-OTC HIGHER · flow: 1240 evals 3 sigs 0 skips /5min
+RESULT WIN SP500-OTC HIGHER $2.95 +$2.57 · bal $117.72 · streak 0/6 next $1.38 · session 16W/12L +$17.72 · wins 16/99999 · ~24 to $150 · ETA ~18:01 MYT (149m)
+[resub] SP500-OTC no instrument_index — skip
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] INTEL-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] SP500-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 7552.30786
+[rf-psar] EURCAD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+SIGNAL [run-follow] SP500-OTC HIGHER payout=87% close=7552.308  stake=$1.38
+PAPER PLACE SP500-OTC HIGHER $1.38 entryFrom=1783755240 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN SP500-OTC HIGHER $1.38 +$1.20 · bal $118.92 · streak 0/6 next $1.40 · session 17W/12L +$18.92 · wins 17/99999 · ~23 to $150 · ETA ~17:57 MYT (141m)
+[resub] SP500-OTC no instrument_index — skip
+[rf-psar] USDARS-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=17 lossStreak=0 bal~$118.92 stake=$1.40 pos=flat · flow: 3580 evals 1 sigs 0 skips /5min
+[rf-psar] DOTUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] COFFEE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] SpaceX-OTC LOWER · 3 consecutive RED candles · boundary · live 126.24765
+[rf-psar] Anthropic-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+SIGNAL [run-follow] SpaceX-OTC LOWER payout=88% close=126.248  stake=$1.40
+PAPER PLACE SpaceX-OTC LOWER $1.40 entryFrom=1783755420 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS SpaceX-OTC LOWER $1.40 $-1.40 · bal $117.52 · streak 1/6 next $3.01 · session 17W/13L +$17.52 · wins 17/99999 · ~25 to $150 · ETA ~18:23 MYT (165m)
+[resub] SpaceX-OTC no instrument_index — skip
+[rf-psar] INTEL-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] LUNA-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] MCDON-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=17 lossStreak=1 bal~$117.52 stake=$3.01 pos=flat · flow: 3600 evals 1 sigs 0 skips /5min
+[rf-psar] EURUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] FR40-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDSEK-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] JUPUSD-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung1) · boundary · live 0.14597
+[rf-psar] Anthropic-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+SIGNAL [run-follow] JUPUSD-OTC LOWER payout=87% close=0.146  stake=$3.01
+PAPER PLACE JUPUSD-OTC LOWER $3.01 entryFrom=1783755720 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN JUPUSD-OTC LOWER $3.01 +$2.62 · bal $120.14 · streak 0/6 next $1.41 · session 18W/13L +$20.14 · wins 18/99999 · ~22 to $150 · ETA ~18:03 MYT (139m)
+[resub] JUPUSD-OTC no instrument_index — skip
+[rf-psar] SP500-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] AUDJPY-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] COFFEE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] OpenAI-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] MCDON-OTC LOWER · 3 consecutive RED candles · boundary · live 404.80500
+[rf-psar] USDSEK-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+SIGNAL [run-follow] MCDON-OTC LOWER payout=87% close=404.805  stake=$1.41
+PAPER PLACE MCDON-OTC LOWER $1.41 entryFrom=1783755900 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=18 lossStreak=0 bal~$120.14 stake=$1.41 pos=MCDON-OTC LOWER · flow: 1240 evals 2 sigs 0 skips /5min
+RESULT LOSS MCDON-OTC LOWER $1.41 $-1.41 · bal $118.73 · streak 1/6 next $3.04 · session 18W/14L +$18.73 · wins 18/99999 · ~24 to $150 · ETA ~18:28 MYT (162m)
+[resub] MCDON-OTC no instrument_index — skip
+[run-follow] FR40-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 7682.66633
+[rf-psar] INTEL-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDARS-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+SIGNAL [run-follow] FR40-OTC HIGHER payout=87% close=7682.666  stake=$3.04
+PAPER PLACE FR40-OTC HIGHER $3.04 entryFrom=1783756020 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS FR40-OTC HIGHER $3.04 $-3.04 · bal $115.69 · streak 2/6 next $6.54 · session 18W/15L +$15.69 · wins 18/99999 · ~26 to $150 · ETA ~19:25 MYT (216m)
+[resub] FR40-OTC no instrument_index — skip
+[rf-psar] SHIBUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] EURCAD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] COFFEE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SP500-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] JUPUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDARS-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] OpenAI-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 134.20106
+SIGNAL [run-follow] OpenAI-OTC HIGHER payout=88% close=134.201  stake=$6.54
+PAPER PLACE OpenAI-OTC HIGHER $6.54 entryFrom=1783756200 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=18 lossStreak=2 bal~$115.69 stake=$6.54 pos=OpenAI-OTC HIGHER · flow: 1240 evals 2 sigs 0 skips /5min
+RESULT LOSS OpenAI-OTC HIGHER $6.54 $-6.54 · bal $109.15 · streak 3/6 next $14.08 · session 18W/16L +$9.15 · wins 18/99999 · ~32 to $150 · ETA ~23:26 MYT (455m)
+[resub] OpenAI-OTC no instrument_index — skip
+[danger] lossStreak 3/6 · 3 from wipe · next $14.08 · bal $109.15
+[rf-psar] NIKE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDDOP-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] SP500-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung3) · boundary · live 7560.67703
+[run-follow] FR40-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung3) · boundary · live 7659.07841
+[rf-psar] COFFEE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] LUNA-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung3) · boundary · live 0.07336
+[skip LUNA-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[rf-psar] OpenAI-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+SIGNAL [run-follow] SP500-OTC LOWER payout=87% close=7560.677  stake=$14.08
+PAPER PLACE SP500-OTC LOWER $14.08 entryFrom=1783756380 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN SP500-OTC LOWER $14.08 +$12.25 · bal $121.40 · streak 0/6 next $1.42 · session 19W/16L +$21.40 · wins 19/99999 · ~21 to $150 · ETA ~18:15 MYT (140m)
+[resub] SP500-OTC no instrument_index — skip
+[rf-psar] INTEL-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] SpaceX-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] USDSEK-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] JUPUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDDOP-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=19 lossStreak=0 bal~$121.40 stake=$1.42 pos=flat · flow: 3580 evals 3 sigs 1 skips /5min
+[rf-psar] LUNA-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] OpenAI-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 133.90303
+SIGNAL [run-follow] OpenAI-OTC HIGHER payout=88% close=133.903  stake=$1.42
+PAPER PLACE OpenAI-OTC HIGHER $1.42 entryFrom=1783756620 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN OpenAI-OTC HIGHER $1.42 +$1.25 · bal $122.65 · streak 0/6 next $1.44 · session 20W/16L +$22.65 · wins 20/99999 · ~20 to $150 · ETA ~18:10 MYT (132m)
+[resub] OpenAI-OTC no instrument_index — skip
+[rf-psar] EURUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] INTEL-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SHIBUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] MCDON-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] JUPUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] AUDJPY-OTC LOWER · 3 consecutive RED candles · boundary · live 111.78108
+[run-follow] USDARS-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 1488.75450
+[run-follow] COFFEE-OTC LOWER · 3 consecutive RED candles · boundary · live 323.91785
+[skip COFFEE-OTC] LOWER payout=86% blitzFresh=true edgeOK=true
+SIGNAL [run-follow] AUDJPY-OTC LOWER payout=87% close=111.781  stake=$1.44
+PAPER PLACE AUDJPY-OTC LOWER $1.44 entryFrom=1783756860 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=20 lossStreak=0 bal~$122.65 stake=$1.44 pos=AUDJPY-OTC LOWER · flow: 2440 evals 4 sigs 1 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN AUDJPY-OTC LOWER $1.44 +$1.25 · bal $123.90 · streak 0/6 next $1.45 · session 21W/16L +$23.90 · wins 21/99999 · ~19 to $150 · ETA ~18:06 MYT (123m)
+[resub] AUDJPY-OTC no instrument_index — skip
+[run-follow] USDDOP-OTC LOWER · 3 consecutive RED candles · boundary · live 61.94525
+[skip USDDOP-OTC] LOWER payout=86% blitzFresh=true edgeOK=true
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] FR40-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] MCDON-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDARS-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] COFFEE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] Anthropic-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SP500-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] SHIBUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] SpaceX-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=21 lossStreak=0 bal~$123.90 stake=$1.45 pos=flat · flow: 4760 evals 1 sigs 1 skips /5min
+[rf-psar] DOTUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SP500-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] OpenAI-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] JUPUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] Anthropic-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] DOTUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] SpaceX-OTC LOWER · 3 consecutive RED candles · boundary · live 128.73645
+SIGNAL [run-follow] SpaceX-OTC LOWER payout=88% close=128.736  stake=$1.45
+PAPER PLACE SpaceX-OTC LOWER $1.45 entryFrom=1783757460 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=21 lossStreak=0 bal~$123.90 stake=$1.45 pos=SpaceX-OTC LOWER · flow: 4780 evals 1 sigs 0 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN SpaceX-OTC LOWER $1.45 +$1.28 · bal $125.18 · streak 0/6 next $1.47 · session 22W/16L +$25.18 · wins 22/99999 · ~18 to $150 · ETA ~18:09 MYT (117m)
+[resub] SpaceX-OTC no instrument_index — skip
+[rf-psar] EURUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] EURCAD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] Anthropic-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 172.38488
+SIGNAL [run-follow] Anthropic-OTC HIGHER payout=88% close=172.385  stake=$1.47
+PAPER PLACE Anthropic-OTC HIGHER $1.47 entryFrom=1783757580 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS Anthropic-OTC HIGHER $1.47 $-1.47 · bal $123.71 · streak 1/6 next $3.16 · session 22W/17L +$23.71 · wins 22/99999 · ~20 to $150 · ETA ~18:11 MYT (117m)
+[resub] Anthropic-OTC no instrument_index — skip
+[rf-psar] SP500-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] AUDJPY-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] USDSEK-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 9.67871
+SIGNAL [run-follow] USDSEK-OTC HIGHER payout=87% close=9.679  stake=$3.16
+PAPER PLACE USDSEK-OTC HIGHER $3.16 entryFrom=1783757700 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=22 lossStreak=1 bal~$123.71 stake=$3.16 pos=USDSEK-OTC HIGHER · flow: 40 evals 2 sigs 0 skips /5min
+RESULT LOSS USDSEK-OTC HIGHER $3.16 $-3.16 · bal $120.55 · streak 2/6 next $6.80 · session 22W/18L +$20.55 · wins 22/99999 · ~22 to $150 · ETA ~18:47 MYT (151m)
+[resub] USDSEK-OTC no instrument_index — skip
+[rf-psar] FR40-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] MCDON-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] LUNA-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 0.06127
+[skip LUNA-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] INTEL-OTC LOWER · 3 consecutive RED candles · boundary · live 108.17250
+SIGNAL [run-follow] INTEL-OTC LOWER payout=87% close=108.172  stake=$6.80
+PAPER PLACE INTEL-OTC LOWER $6.80 entryFrom=1783757880 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN INTEL-OTC LOWER $6.80 +$5.92 · bal $126.47 · streak 0/6 next $1.48 · session 23W/18L +$26.47 · wins 23/99999 · ~17 to $150 · ETA ~18:13 MYT (114m)
+[resub] INTEL-OTC no instrument_index — skip
+[run-follow] NIKE-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 45.17950
+[rf-psar] AUDJPY-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] LUNA-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] Anthropic-OTC LOWER · 3 consecutive RED candles · boundary · live 172.22850
+SIGNAL [run-follow] Anthropic-OTC LOWER payout=88% close=172.228  stake=$1.48
+PAPER PLACE Anthropic-OTC LOWER $1.48 entryFrom=1783758000 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=23 lossStreak=0 bal~$126.47 stake=$1.48 pos=Anthropic-OTC LOWER · flow: 1220 evals 4 sigs 1 skips /5min
+RESULT LOSS Anthropic-OTC LOWER $1.48 $-1.48 · bal $124.99 · streak 1/6 next $3.19 · session 23W/19L +$24.99 · wins 23/99999 · ~19 to $150 · ETA ~18:35 MYT (134m)
+[resub] Anthropic-OTC no instrument_index — skip
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] EURCAD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDSEK-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] JUPUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDARS-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] FR40-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 8280.49840
+[run-follow] USDDOP-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung1) · boundary · live 58.76445
+[skip USDDOP-OTC] LOWER payout=86% blitzFresh=true edgeOK=true
+[rf-psar] LUNA-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] OpenAI-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung1) · boundary · live 134.36716
+SIGNAL [run-follow] OpenAI-OTC LOWER payout=88% close=134.367  stake=$3.19
+PAPER PLACE OpenAI-OTC LOWER $3.19 entryFrom=1783758240 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS OpenAI-OTC LOWER $3.19 $-3.19 · bal $121.80 · streak 2/6 next $6.87 · session 23W/20L +$21.80 · wins 23/99999 · ~21 to $150 · ETA ~19:35 MYT (190m)
+[resub] OpenAI-OTC no instrument_index — skip
+[rf-psar] SP500-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] USDSEK-OTC LOWER · 3 consecutive RED candles · boundary · live 9.62054
+[run-follow] Anthropic-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 172.48505
+SIGNAL [run-follow] Anthropic-OTC HIGHER payout=88% close=172.485  stake=$6.87
+PAPER PLACE Anthropic-OTC HIGHER $6.87 entryFrom=1783758360 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=23 lossStreak=2 bal~$121.80 stake=$6.87 pos=Anthropic-OTC HIGHER · flow: 2420 evals 5 sigs 1 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN Anthropic-OTC HIGHER $6.87 +$6.05 · bal $127.84 · streak 0/6 next $1.50 · session 24W/20L +$27.84 · wins 24/99999 · ~16 to $150 · ETA ~18:12 MYT (105m)
+[resub] Anthropic-OTC no instrument_index — skip
+[run-follow] AUDJPY-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 112.60585
+[rf-psar] SpaceX-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+SIGNAL [run-follow] AUDJPY-OTC HIGHER payout=87% close=112.606  stake=$1.50
+PAPER PLACE AUDJPY-OTC HIGHER $1.50 entryFrom=1783758480 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN AUDJPY-OTC HIGHER $1.50 +$1.31 · bal $129.15 · streak 0/6 next $1.51 · session 25W/20L +$29.15 · wins 25/99999 · ~15 to $150 · ETA ~17:54 MYT (84m)
+[resub] AUDJPY-OTC no instrument_index — skip
+[run-follow] FR40-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 8305.17772
+[run-follow] DOTUSD-OTC LOWER · 3 consecutive RED candles · boundary · live 0.86196
+[rf-psar] USDDOP-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+SIGNAL [run-follow] FR40-OTC HIGHER payout=87% close=8305.178  stake=$1.51
+PAPER PLACE FR40-OTC HIGHER $1.51 entryFrom=1783758600 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=25 lossStreak=0 bal~$129.15 stake=$1.51 pos=FR40-OTC HIGHER · flow: 40 evals 3 sigs 0 skips /5min
+RESULT WIN FR40-OTC HIGHER $1.51 +$1.31 · bal $130.46 · streak 0/6 next $1.53 · session 26W/20L +$30.46 · wins 26/99999 · ~14 to $150 · ETA ~17:49 MYT (77m)
+[resub] FR40-OTC no instrument_index — skip
+[rf-psar] NIKE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] EURCAD-OTC LOWER · 3 consecutive RED candles · boundary · live 1.61488
+SIGNAL [run-follow] EURCAD-OTC LOWER payout=87% close=1.615  stake=$1.53
+PAPER PLACE EURCAD-OTC LOWER $1.53 entryFrom=1783758720 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS EURCAD-OTC LOWER $1.53 $-1.53 · bal $128.93 · streak 1/6 next $3.29 · session 26W/21L +$28.93 · wins 26/99999 · ~15 to $150 · ETA ~18:12 MYT (99m)
+[resub] EURCAD-OTC no instrument_index — skip
+[rf-psar] INTEL-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] MCDON-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung1) · boundary · live 275.70500
+[rf-psar] COFFEE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] LUNA-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung1) · boundary · live 0.05949
+[skip LUNA-OTC] LOWER payout=86% blitzFresh=true edgeOK=true
+[rf-psar] OpenAI-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+SIGNAL [run-follow] MCDON-OTC LOWER payout=87% close=275.705  stake=$3.29
+PAPER PLACE MCDON-OTC LOWER $3.29 entryFrom=1783758840 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS MCDON-OTC LOWER $3.29 $-3.29 · bal $125.64 · streak 2/6 next $7.08 · session 26W/22L +$25.64 · wins 26/99999 · ~18 to $150 · ETA ~18:51 MYT (135m)
+[resub] MCDON-OTC no instrument_index — skip
+[rf-psar] EURCAD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] USDARS-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 1487.90750
+[rf-psar] Anthropic-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+SIGNAL [run-follow] USDARS-OTC HIGHER payout=87% close=1487.908  stake=$7.08
+PAPER PLACE USDARS-OTC HIGHER $7.08 entryFrom=1783758960 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=26 lossStreak=2 bal~$125.64 stake=$7.08 pos=USDARS-OTC HIGHER · flow: 60 evals 4 sigs 1 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS USDARS-OTC HIGHER $7.08 $-7.08 · bal $118.56 · streak 3/6 next $15.24 · session 26W/23L +$18.56 · wins 26/99999 · ~24 to $150 · ETA ~21:09 MYT (272m)
+[resub] USDARS-OTC no instrument_index — skip
+[danger] lossStreak 3/6 · 3 from wipe · next $15.24 · bal $118.56
+[rf-psar] FR40-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] DOTUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] COFFEE-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung3) · boundary · live 325.80136
+[skip COFFEE-OTC] LOWER payout=86% blitzFresh=true edgeOK=true
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] EURUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] LUNA-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] MCDON-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] NIKE-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung3) · boundary · live 43.89950
+SIGNAL [run-follow] NIKE-OTC LOWER payout=87% close=43.900  stake=$15.24
+PAPER PLACE NIKE-OTC LOWER $15.24 entryFrom=1783759200 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=26 lossStreak=3 bal~$118.56 stake=$15.24 pos=NIKE-OTC LOWER · flow: 2400 evals 2 sigs 1 skips /5min
+RESULT WIN NIKE-OTC LOWER $15.24 +$13.26 · bal $131.82 · streak 0/6 next $1.54 · session 27W/23L +$31.82 · wins 27/99999 · ~13 to $150 · ETA ~18:03 MYT (81m)
+[resub] NIKE-OTC no instrument_index — skip
+[rf-psar] SHIBUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] AUDJPY-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] EURCAD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] USDDOP-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 58.74095
+[skip USDDOP-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[run-follow] COFFEE-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 326.79149
+[skip COFFEE-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[run-follow] Anthropic-OTC LOWER · 3 consecutive RED candles · boundary · live 172.73419
+SIGNAL [run-follow] Anthropic-OTC LOWER payout=88% close=172.734  stake=$1.54
+PAPER PLACE Anthropic-OTC LOWER $1.54 entryFrom=1783759320 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS Anthropic-OTC LOWER $1.54 $-1.54 · bal $130.28 · streak 1/6 next $3.31 · session 27W/24L +$30.28 · wins 27/99999 · ~14 to $150 · ETA ~18:12 MYT (89m)
+[resub] Anthropic-OTC no instrument_index — skip
+[rf-psar] EURUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] SpaceX-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] AUDJPY-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] DOTUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDDOP-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] COFFEE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] INTEL-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDSEK-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] OpenAI-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=27 lossStreak=1 bal~$130.28 stake=$3.31 pos=flat · flow: 3600 evals 3 sigs 2 skips /5min
+[rf-psar] NIKE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDARS-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] SpaceX-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] EURUSD-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 1.14023
+[run-follow] SP500-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung1) · boundary · live 7529.79788
+[run-follow] USDDOP-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung1) · boundary · live 58.77845
+[skip USDDOP-OTC] LOWER payout=86% blitzFresh=true edgeOK=true
+SIGNAL [run-follow] EURUSD-OTC HIGHER payout=87% close=1.140  stake=$3.31
+PAPER PLACE EURUSD-OTC HIGHER $3.31 entryFrom=1783759680 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN EURUSD-OTC HIGHER $3.31 +$2.88 · bal $133.16 · streak 0/6 next $1.56 · session 28W/24L +$33.16 · wins 28/99999 · ~12 to $150 · ETA ~18:01 MYT (72m)
+[resub] EURUSD-OTC no instrument_index — skip
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] EURCAD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDSEK-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] USDARS-OTC LOWER · 3 consecutive RED candles · boundary · live 1487.75350
+SIGNAL [run-follow] USDARS-OTC LOWER payout=87% close=1487.754  stake=$1.56
+PAPER PLACE USDARS-OTC LOWER $1.56 entryFrom=1783759860 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=28 lossStreak=0 bal~$133.16 stake=$1.56 pos=USDARS-OTC LOWER · flow: 2400 evals 4 sigs 1 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN USDARS-OTC LOWER $1.56 +$1.36 · bal $134.52 · streak 0/6 next $1.57 · session 29W/24L +$34.52 · wins 29/99999 · ~11 to $150 · ETA ~17:57 MYT (64m)
+[resub] USDARS-OTC no instrument_index — skip
+[rf-psar] MCDON-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] NIKE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] COFFEE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] OpenAI-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] SP500-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 7522.79337
+[rf-psar] SHIBUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] FR40-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDARS-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] USDDOP-OTC LOWER · 3 consecutive RED candles · boundary · live 58.78825
+[skip USDDOP-OTC] LOWER payout=86% blitzFresh=true edgeOK=true
+SIGNAL [run-follow] SP500-OTC HIGHER payout=87% close=7522.793  stake=$1.57
+PAPER PLACE SP500-OTC HIGHER $1.57 entryFrom=1783760100 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=29 lossStreak=0 bal~$134.52 stake=$1.57 pos=SP500-OTC HIGHER · flow: 2400 evals 2 sigs 1 skips /5min
+RESULT LOSS SP500-OTC HIGHER $1.57 $-1.57 · bal $132.95 · streak 1/6 next $3.38 · session 29W/25L +$32.95 · wins 29/99999 · ~12 to $150 · ETA ~18:22 MYT (86m)
+[resub] SP500-OTC no instrument_index — skip
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] FR40-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDSEK-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] INTEL-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] Anthropic-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] SHIBUSD-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 0.00238
+[rf-psar] AUDJPY-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDARS-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] LUNA-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+SIGNAL [run-follow] SHIBUSD-OTC HIGHER payout=87% close=0.002  stake=$3.38
+PAPER PLACE SHIBUSD-OTC HIGHER $3.38 entryFrom=1783760400 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=29 lossStreak=1 bal~$132.95 stake=$3.38 pos=SHIBUSD-OTC HIGHER · flow: 3600 evals 1 sigs 0 skips /5min
+RESULT LOSS SHIBUSD-OTC HIGHER $3.38 $-3.38 · bal $129.57 · streak 2/6 next $7.28 · session 29W/26L +$29.57 · wins 29/99999 · ~15 to $150 · ETA ~19:18 MYT (136m)
+[resub] SHIBUSD-OTC no instrument_index — skip
+[rf-psar] SpaceX-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] FR40-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] MCDON-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] USDSEK-OTC LOWER · 3 consecutive RED candles · boundary · live 9.56373
+[rf-psar] USDDOP-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+SIGNAL [run-follow] USDSEK-OTC LOWER payout=87% close=9.564  stake=$7.28
+PAPER PLACE USDSEK-OTC LOWER $7.28 entryFrom=1783760580 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS USDSEK-OTC LOWER $7.28 $-7.28 · bal $122.29 · streak 3/6 next $15.67 · session 29W/27L +$22.29 · wins 29/99999 · ~21 to $150 · ETA ~21:46 MYT (281m)
+[resub] USDSEK-OTC no instrument_index — skip
+[danger] lossStreak 3/6 · 3 from wipe · next $15.67 · bal $122.29
+[rf-psar] EURUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] JUPUSD-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung3) · boundary · live 0.14039
+SIGNAL [run-follow] JUPUSD-OTC HIGHER payout=87% close=0.140  stake=$15.67
+PAPER PLACE JUPUSD-OTC HIGHER $15.67 entryFrom=1783760700 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=29 lossStreak=3 bal~$122.29 stake=$15.67 pos=JUPUSD-OTC HIGHER · flow: 1240 evals 2 sigs 0 skips /5min
+RESULT LOSS JUPUSD-OTC HIGHER $15.67 $-15.67 · bal $106.62 · streak 4/6 next $33.73 · session 29W/28L +$6.62 · wins 29/99999 · ~34 to $150
+[resub] JUPUSD-OTC no instrument_index — skip
+[danger] lossStreak 4/6 · 2 from wipe · next $33.73 · bal $106.62
+[run-follow] MCDON-OTC LOWER · 3 consecutive RED candles · boundary · live 283.51500
+[rf-psar] NIKE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] AUDJPY-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] DOTUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] LUNA-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] OpenAI-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+SIGNAL [run-follow] MCDON-OTC LOWER payout=87% close=283.515  stake=$33.73
+PAPER PLACE MCDON-OTC LOWER $33.73 entryFrom=1783760820 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN MCDON-OTC LOWER $33.73 +$29.35 · bal $135.96 · streak 0/6 next $1.59 · session 30W/28L +$35.96 · wins 30/99999 · ~10 to $150 · ETA ~18:17 MYT (69m)
+[resub] MCDON-OTC no instrument_index — skip
+[run-follow] USDDOP-OTC LOWER · 3 consecutive RED candles · boundary · live 58.84445
+[skip USDDOP-OTC] LOWER payout=86% blitzFresh=true edgeOK=true
+[rf-psar] Anthropic-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hook-watchdog] slow eval 1505ms — Chrome may be degrading
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SpaceX-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] USDSEK-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] COFFEE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=30 lossStreak=0 bal~$135.96 stake=$1.59 pos=flat · flow: 3600 evals 2 sigs 1 skips /5min
+[rf-psar] DOTUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDARS-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SP500-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] JUPUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] LUNA-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] SpaceX-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 130.29644
+SIGNAL [run-follow] SpaceX-OTC HIGHER payout=88% close=130.296  stake=$1.59
+PAPER PLACE SpaceX-OTC HIGHER $1.59 entryFrom=1783761180 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT LOSS SpaceX-OTC HIGHER $1.59 $-1.59 · bal $134.37 · streak 1/6 next $3.42 · session 30W/29L +$34.37 · wins 30/99999 · ~11 to $150 · ETA ~18:39 MYT (84m)
+[resub] SpaceX-OTC no instrument_index — skip
+[rf-psar] USDSEK-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDDOP-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=30 lossStreak=1 bal~$134.37 stake=$3.42 pos=flat · flow: 3560 evals 1 sigs 0 skips /5min
+[run-follow] EURUSD-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung1) · boundary · live 1.14054
+[skip EURUSD-OTC] LOWER payout=86% blitzFresh=true edgeOK=true
+[rf-psar] INTEL-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] NIKE-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 41.31850
+[skip NIKE-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[rf-psar] JUPUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] COFFEE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] SpaceX-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] SP500-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 7521.20626
+[skip SP500-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[run-follow] FR40-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 8194.62805
+[skip FR40-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[rf-psar] MCDON-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] AUDJPY-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] USDARS-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 1487.73650
+[skip USDARS-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SHIBUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] EURCAD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] OpenAI-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] EURUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] Anthropic-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] JUPUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] DOTUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=30 lossStreak=1 bal~$134.37 stake=$3.42 pos=flat · flow: 5960 evals 5 sigs 5 skips /5min
+[rf-psar] NIKE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] MCDON-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] LUNA-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 0.06123
+[skip LUNA-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[rf-psar] SpaceX-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] COFFEE-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 339.54372
+[skip COFFEE-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] EURUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] FR40-OTC LOWER · 3 consecutive GREEN candles · FLIP-INVERSE(seq1·rung1) · boundary · live 8231.80927
+[skip FR40-OTC] LOWER payout=86% blitzFresh=true edgeOK=true
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] MCDON-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 295.20500
+[skip MCDON-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[rf-psar] USDSEK-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDDOP-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[run-follow] OpenAI-OTC HIGHER · 3 consecutive RED candles · FLIP-INVERSE(seq1·rung1) · boundary · live 134.31562
+SIGNAL [run-follow] OpenAI-OTC HIGHER payout=87% close=134.316  stake=$3.42
+PAPER PLACE OpenAI-OTC HIGHER $3.42 entryFrom=1783761960 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=30 lossStreak=1 bal~$134.37 stake=$3.42 pos=OpenAI-OTC HIGHER · flow: 4800 evals 5 sigs 4 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+RESULT WIN OpenAI-OTC HIGHER $3.42 +$2.98 · bal $137.35 · streak 0/6 next $1.60 · session 31W/29L +$37.35 · wins 31/99999 · ~9 to $150 · ETA ~18:37 MYT (70m)
+[resub] OpenAI-OTC no instrument_index — skip
+[rf-psar] SHIBUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] NIKE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] EURCAD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDARS-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] Anthropic-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 171.77653
+[skip Anthropic-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] INTEL-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] MCDON-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] SP500-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 7513.68570
+[skip SP500-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[run-follow] SHIBUSD-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 0.00255
+[skip SHIBUSD-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[run-follow] EURCAD-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 1.61536
+[skip EURCAD-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[run-follow] LUNA-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 0.06098
+[skip LUNA-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=31 lossStreak=0 bal~$137.35 stake=$1.60 pos=flat · flow: 4760 evals 5 sigs 5 skips /5min
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] MCDON-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] NIKE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] OpenAI-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] FR40-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SP500-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] COFFEE-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 337.28451
+[skip COFFEE-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[rf-psar] SpaceX-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] OpenAI-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=31 lossStreak=0 bal~$137.35 stake=$1.60 pos=flat · flow: 5940 evals 1 sigs 1 skips /5min
+[rf-psar] INTEL-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDARS-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] NIKE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] DOTUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SHIBUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] AUDJPY-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDSEK-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] USDARS-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 1487.77450
+[skip USDARS-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=31 lossStreak=0 bal~$137.35 stake=$1.60 pos=flat · flow: 5860 evals 1 sigs 1 skips /5min
+[rf-psar] INTEL-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] EURCAD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] COFFEE-OTC LOWER · 3 consecutive RED candles · boundary · live 337.58312
+[skip COFFEE-OTC] LOWER payout=86% blitzFresh=true edgeOK=true
+[rf-psar] OpenAI-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] AUDJPY-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] USDARS-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] USDDOP-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] LUNA-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] DOTUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=31 lossStreak=0 bal~$137.35 stake=$1.60 pos=flat · flow: 6060 evals 1 sigs 1 skips /5min
+[rf-psar] NIKE-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] MCDON-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] INTEL-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[run-follow] EURCAD-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 1.61407
+[skip EURCAD-OTC] HIGHER payout=86% blitzFresh=true edgeOK=true
+[rf-psar] JUPUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] DOTUSD-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDARS-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] USDDOP-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] LUNA-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] SP500-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[rf-psar] MCDON-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=31 lossStreak=0 bal~$137.35 stake=$1.60 pos=flat · flow: 5940 evals 1 sigs 1 skips /5min
+[rf-psar] USDSEK-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] JUPUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] DOTUSD-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] OpenAI-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] FR40-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] NIKE-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[run-follow] INTEL-OTC HIGHER · 3 consecutive GREEN candles · boundary · live 107.81050
+SIGNAL [run-follow] INTEL-OTC HIGHER payout=87% close=107.811  stake=$1.60
+PAPER PLACE INTEL-OTC HIGHER $1.60 entryFrom=1783763700 (settles +2 candles)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hb] wins=31 lossStreak=0 bal~$137.35 stake=$1.60 pos=INTEL-OTC HIGHER · flow: 3600 evals 1 sigs 0 skips /5min
+RESULT WIN INTEL-OTC HIGHER $1.60 +$1.39 · bal $138.74 · streak 0/6 next $1.62 · session 32W/29L +$38.74 · wins 32/99999 · ~8 to $150 · ETA ~18:59 MYT (62m)
+[resub] INTEL-OTC no instrument_index — skip
+[rf-psar] OpenAI-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[rf-psar] AUDJPY-OTC RED run skipped — PSAR already bearish (need opposed for breakout)
+[rf-psar] SpaceX-OTC GREEN run skipped — PSAR already bullish (need opposed for breakout)
+[blitz-pos-sub] subscribed portfolio.position-changed blitz-option (user 122426377)
+[hook-watchdog-err] streak=1 eval-timeout-3s
+[hook-watchdog-err] streak=2 eval-timeout-3s
+[hook-watchdog-err] streak=3 eval-timeout-3s
